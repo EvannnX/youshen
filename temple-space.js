@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import { deityRows, hall } from './temple-layout.js?v=20261111-fix';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261111-fix';
-import { createEntrance } from './temple-entrance.js?v=20261111-fix';
+import { deityRows, hall } from './temple-layout.js?v=20261115-soffit';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261115-soffit';
+import { createEntrance } from './temple-entrance.js?v=20261115-soffit';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { deities } from './temple-space-data.js';
-import { templeProps } from './temple-props.js?v=20261111-fix';
+import { templeProps } from './temple-props.js?v=20261115-soffit';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261111-fix';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261111-fix';
-import { createGlobeIntro } from './temple-intro.js?v=20261111-fix';
-import { createSoundscape } from './temple-sound.js?v=20261111-fix';
+import { agedTempleMaterial } from './temple-materials.js?v=20261115-soffit';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261115-soffit';
+import { createGlobeIntro } from './temple-intro.js?v=20261115-soffit';
+import { createSoundscape } from './temple-sound.js?v=20261115-soffit';
 
 const $ = id => document.getElementById(id);
 const isEnglish = new URLSearchParams(location.search).get('lang') === 'en';

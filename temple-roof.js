@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261111-fix';
+import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261115-soffit';
 
 // Curved Chinese roofs: a slope that sags between ridge and eave, widens toward
 // the eave, and lifts at the corners. Built for the frontal views of the
@@ -9,6 +9,7 @@ const SEGMENTS = { across: 56, down: 14 };
 const TILE_REPEAT_METRES = 2.2;
 const FULL_SIZE_DEPTH = 8; // roofs shallower than this get proportionally finer trim
 const FULL_SIZE_RISE = 2.6;
+const SOFFIT_DROP = .2; // the boarded underside sits just below the eave line
 
 /**
  * @typedef {object} RoofTier
@@ -52,6 +53,28 @@ function slopeGeometry(tier, side) {
   return geometry;
 }
 
+/**
+ * Boarded underside following the eave line, so the roof is not a hollow shell
+ * when seen from the ground. Spans eave to eave, or eave to wall on a single slope.
+ */
+function soffitGeometry(tier, drop) {
+  const positions = [], indices = [];
+  const backZ = tier.hasRear ? tier.z - tier.depth : tier.z;
+  for (let i = 0; i <= SEGMENTS.across; i++) {
+    const eave = slopePoint(tier, i / SEGMENTS.across * 2 - 1, 1);
+    positions.push(eave.x, eave.y - drop, eave.z, eave.x, eave.y - drop, backZ);
+  }
+  for (let i = 0; i < SEGMENTS.across; i++) {
+    const front = i * 2, back = front + 1;
+    indices.push(front, back, front + 2, back, back + 2, front + 2);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function tube(points, radius, material) {
   return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), points.length * 2, radius, 8), material);
 }
@@ -68,6 +91,7 @@ export function addRoofTier(parent, tier) {
   const trim = agedTempleMaterial('gold', 'column');
   const hip = agedTempleMaterial('tile', 'column');
   const scale = Math.min(1, tier.depth / FULL_SIZE_DEPTH);
+  parent.add(new THREE.Mesh(soffitGeometry(tier, SOFFIT_DROP * scale), agedTempleMaterial('timber')));
   for (const side of tier.hasRear ? [1, -1] : [1]) {
     parent.add(new THREE.Mesh(slopeGeometry(tier, side), tile));
     // Eave edge: a gilt lip over a dark timber fascia.

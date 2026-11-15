@@ -33,7 +33,7 @@
   <div id="fatal" class="fatal" hidden><h2>暂时无法开启三维神殿</h2><p id="fatalMessage">请使用支持 WebGL 的浏览器访问。</p><a href="gallery.html">前往神像馆</a></div>
   <noscript><div class="fatal">请启用 JavaScript，或<a href="gallery.html">前往神像馆</a>。</div></noscript>
   <script type="module">
-    import('./temple-space.js?v=20261111-fix').catch(error => {
+    import('./temple-space.js?v=20261115-soffit').catch(error => {
       console.error(error);
       document.getElementById('fatal').hidden = false;
       if (location.protocol === 'file:') document.getElementById('fatalMessage').textContent = new URLSearchParams(location.search).get('lang') === 'en'

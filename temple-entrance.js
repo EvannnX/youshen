@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261111-fix';
+import { hall } from './temple-layout.js?v=20261115-soffit';
 import { narration } from './temple-narration.js';
-import { agedTempleMaterial } from './temple-materials.js?v=20261111-fix';
-import { buildFacade } from './temple-facade.js?v=20261111-fix';
+import { agedTempleMaterial } from './temple-materials.js?v=20261115-soffit';
+import { buildFacade } from './temple-facade.js?v=20261115-soffit';
 
 const GATE_Z = 11.8;
 const LEAF = { width: 3.48, height: 6.4, thickness: .24 };

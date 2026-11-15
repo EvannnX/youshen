@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { fbm, makeCanvas, normalMapFromHeight, seededRandom } from './temple-texture-tools.js?v=20261111-fix';
+import { fbm, makeCanvas, normalMapFromHeight, seededRandom } from './temple-texture-tools.js?v=20261115-soffit';
 
 // Temple surface materials.
 //

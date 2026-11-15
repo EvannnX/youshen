@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261111-fix';
-import { agedTempleMaterial } from './temple-materials.js?v=20261111-fix';
-import { addRidge, addRoofTier } from './temple-roof.js?v=20261111-fix';
-import { buildPrecinct, PLAZA_Y } from './temple-precinct.js?v=20261111-fix';
+import { hall } from './temple-layout.js?v=20261115-soffit';
+import { agedTempleMaterial } from './temple-materials.js?v=20261115-soffit';
+import { addRidge, addRoofTier } from './temple-roof.js?v=20261115-soffit';
+import { buildPrecinct, PLAZA_Y } from './temple-precinct.js?v=20261115-soffit';
 
 // The great hall seen from its plaza at night, in the manner of a large
 // Fuzhou monastery hall: a stone terrace and wide stair, a ten-column porch of
@@ -21,6 +21,7 @@ const WING_HALF = 29; // the front wall continues past the visitor's hall
 const LOWER_ROOF = { z: 13.2, topY: 14.9, topHalf: 29.5, depth: 8.6, eaveY: 10.9, eaveHalf: 32, lift: 2.6, sag: .8 };
 const UPPER_STOREY = { z: 13, bottom: 14.4, top: 19, half: 22, columnsX: [2.8, 8.3, 13.8, 19.3] };
 const UPPER_ROOF = { z: 9.5, topY: 27.2, topHalf: 14.5, depth: 9.2, eaveY: 19.3, eaveHalf: 27, lift: 3, sag: 1.4, hasRear: true };
+const SOFFIT_OVERLAP = .4;
 const LANTERNS = { xs: [7.5, 18.7], y: 5.2, scale: 2.4, height: 1.3 };
 const WINDOWS = { xs: [9.6, 21.2], y: 2.0, scaleX: 1.5, scaleY: 1.15 };
 const BALUSTRADE = { spacing: 2.2, height: 1.15 };
@@ -88,7 +89,8 @@ function buildPorch(scene, box, cylinder, surfaces) {
 function buildUpperStorey(scene, box, cylinder) {
   const { z, bottom, top, half, columnsX } = UPPER_STOREY;
   const height = top - bottom, centreY = (top + bottom) / 2;
-  box(scene, 0, centreY, z - .6, half * 2, height, .5, agedTempleMaterial('vermilion'));
+  // The wall runs up into the roof's soffit so no gap opens under the eave.
+  box(scene, 0, centreY + SOFFIT_OVERLAP / 2, z - .6, half * 2, height + SOFFIT_OVERLAP, .5, agedTempleMaterial('vermilion'));
   box(scene, 0, top - .25, z, half * 2 + .6, .45, .5, agedTempleMaterial('jade'));
   box(scene, 0, top - .25, z + .26, half * 2 + .6, .05, .02, agedTempleMaterial('gold'));
   // Dark lattice band between the short columns.
