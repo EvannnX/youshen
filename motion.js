@@ -1,58 +1,26 @@
 import * as THREE from 'three';
-import { PoseTracker, POSE_CONNECTIONS } from './src/pose/PoseTracker.js?v=20260531-13';
-import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20260531-13';
-import { HumanoidRetargeter } from './src/avatar/HumanoidRetargeter.js?v=20260531-13';
+import { PoseTracker, POSE_CONNECTIONS } from './src/pose/PoseTracker.js?v=20261110-hands';
+import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20261110-1';
+import { HumanoidRetargeter } from './src/avatar/HumanoidRetargeter.js?v=20261110-hands';
+import { RETARGET_OPTIONS } from './src/avatar/retargetConfig.js?v=20261110-1';
+import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261110-2';
+import { computeFacingYaw } from './src/avatar/avatarFacing.js?v=20261110-2';
+import { demoLandmarks } from './src/sim/DemoPoseGenerator.js?v=20261111-guide';
 
-const DEITIES = [
- {
- name: '七爷',
- english: "Seventh Lord, Xie Bi'an",
- role: 'Underworld Messenger',
- code: 'Tall frame, white face, long tongue',
- movement: 'Weighted, ceremonial, slow',
- story: '七爷是福州游神中最经典的塔骨形象之一，承担巡捕、护境与驱邪的仪式角色。白面长舌、高大塔骨与稳重步伐，让它成为游神队伍中极具辨识度的存在。',
- storyHref: 'deities.html#section3',
- modelUrl: 'assets/实时渲染模型/七爷动作.glb',
- motionEnabled: true,
- supportLabel: '可动捕',
- },
- {
- name: '武判官',
- english: 'Martial Judge',
- role: 'Ritual Officer',
- code: 'Judge figure, martial presence, procession authority',
- movement: 'Firm, upright, commanding',
- story: '武判官在巡游系统中带有审判、押解与护卫意味。它的动作应更沉稳有力，像是在把人的身体动作转译成塔骨中的仪式姿态。',
- storyHref: 'deities.html#section8',
- modelUrl: 'assets/实时渲染模型/武判官动作.glb',
- motionEnabled: true,
- supportLabel: '可动捕',
- },
-];
+// 顶塔骨 — museum-style flow: the deity is already standing on the stage,
+// the visitor picks a name, presses 顶起, and their body drives the figure.
+// Until then a small figure performs a few gestures and the deity follows it,
+// so the page explains itself by example.
 
-const AUTO_MIRROR = true;
-const RETARGET_OPTIONS = {
- // Match the mirrored selfie preview: screen-left/screen-right motion on
- // the camera should read the same on the deity model.
- mirror: true,
- screenSpaceMirror: true,
- flipX: false,
- flipY: true,
- // MediaPipe depth is opposite to the avatar stage depth in this scene:
- // a hand reaching toward the camera needs to become a forward reach.
- flipZ: true,
- humanForward: new THREE.Vector3(0, 0, 1),
- // After avatarStage rotates this GLB for display, +Z is the deity face
- // direction. This is the model's front axis for retargeting.
- avatarForward: new THREE.Vector3(0, 0, 1),
- smoothing: 0.38,
- drive: {
- arms: true,
- legs: true,
- spine: true,
- head: true,
- },
-};
+const AVATAR_HEIGHT = 2.35;
+const POSE_LINE_COLOR = 'rgba(192, 57, 43, 0.9)';
+const POSE_LINE_WIDTH = 2.5;
+// Demo figure: metres → fraction of the canvas height, and where its hips sit.
+const DEMO_SCALE = .44;
+const DEMO_HIP_Y = .55;
+const DEMO_HEAD_RADIUS = .09; // metres
+const FIRST_BODY_LANDMARK = 11; // lower indices are face points
+const MAX_PIXEL_RATIO = 2;
 
 const els = {
  page: document.getElementById('motionPage'),
@@ -61,42 +29,27 @@ const els = {
  video: document.getElementById('cameraVideo'),
  poseCanvas: document.getElementById('poseCanvas'),
  rigCanvas: document.getElementById('rigCanvas'),
- deitySelector: document.getElementById('deitySelector'),
- deityName: document.getElementById('deityName'),
- deityEnglish: document.getElementById('deityEnglish'),
- deityRole: document.getElementById('deityRole'),
- deityCode: document.getElementById('deityCode'),
- deityMovement: document.getElementById('deityMovement'),
- deityStory: document.getElementById('deityStory'),
- deitySupport: document.getElementById('deitySupport'),
- storyLink: document.getElementById('storyLink'),
- enterSelectionButton: document.getElementById('enterSelectionButton'),
- showGuideButton: document.getElementById('showGuideButton'),
- tryCarryButton: document.getElementById('tryCarryButton'),
- enableCameraButton: document.getElementById('enableCameraButton'),
- renderLabel: document.getElementById('renderLabel'),
- cameraPane: document.querySelector('.motion-camera'),
- renderPane: document.querySelector('.motion-render'),
+ deityChoices: document.getElementById('deitySelector'),
+ carryButton: document.getElementById('carryButton'),
+ demoCanvas: document.getElementById('demoCanvas'),
+ cameraPane: document.getElementById('cameraPane'),
 };
 
 const poseCtx = els.poseCanvas.getContext('2d');
+const demoCtx = els.demoCanvas.getContext('2d');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x000000);
+scene.background = new THREE.Color(0x080000);
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
 camera.position.set(0, 0.04, 4.9);
 camera.lookAt(0, 0.02, 0);
 
-const renderer = new THREE.WebGLRenderer({
- canvas: els.rigCanvas,
- antialias: true,
- alpha: false,
-});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const renderer = new THREE.WebGLRenderer({ canvas: els.rigCanvas, antialias: true, alpha: false });
+renderer.setPixelRatio(pixelRatio());
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
+// Rotated per model in loadAvatar so every figure faces the viewer.
 const avatarStage = new THREE.Group();
-avatarStage.rotation.y = -Math.PI / 2;
 scene.add(avatarStage);
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x2b0800, 1.5));
@@ -104,260 +57,209 @@ const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
 keyLight.position.set(2.8, 4.8, 4.2);
 scene.add(keyLight);
 
-let poseTracker;
-let retargeter;
-let currentAvatarRoot = null;
-let currentSkeletonHelper = null;
-let selectedDeityIndex = 0;
-let cameraStarted = false;
-let experienceRequested = false;
-let lastDrivenCount = -1;
+const state = {
+ selectedIndex: 0,
+ poseTracker: null,
+ retargeter: null,
+ avatarRoot: null,
+ isCameraOn: false,
+ isStarting: false,
+ isTracking: null,
+ loadToken: 0,
+};
 
 init();
 
-async function init() {
- setStatus('请先选择一尊可动捕神明');
- resizeRenderer();
- resizePoseCanvas();
- window.addEventListener('resize', () => {
- resizeRenderer();
- resizePoseCanvas();
- });
-
- if (AUTO_MIRROR) els.cameraPane.classList.add('is-mirrored');
-
- setupDeitySelector();
- els.enterSelectionButton.addEventListener('click', enterSelection);
- els.showGuideButton.addEventListener('click', showGuide);
- els.tryCarryButton.addEventListener('click', showCalibration);
- els.enableCameraButton.addEventListener('click', startCameraAutomatically);
-
- animate();
- loadAvatar(selectedDeityIndex);
+function init() {
+ renderDeityChoices();
+ els.carryButton.addEventListener('click', startCarrying);
+ window.addEventListener('resize', resizeCanvases);
+ resizeCanvases();
+ requestAnimationFrame(animate);
+ loadAvatar(state.selectedIndex);
 }
 
-function setupDeitySelector() {
- els.deitySelector.innerHTML = '';
- DEITIES.forEach((deity, index) => {
+// ------------------------------------------------------------ deity choice
+function renderDeityChoices() {
+ els.deityChoices.replaceChildren(...DEITIES.map((deity, index) => {
  const button = document.createElement('button');
- const isReady = deity.motionEnabled && deity.modelUrl;
- button.className = `deity-option${index === selectedDeityIndex ? ' is-active' : ''}${isReady ? '' : ' is-unavailable'}`;
  button.type = 'button';
- button.disabled = !isReady;
- button.setAttribute('aria-label', `${deity.name}，${isReady ? '可动捕' : '动作适配中'}`);
- button.innerHTML = `
- <span class="deity-option-copy"><strong>${deity.name}</strong><span>${deity.english}</span></span>
- <em>${isReady ? deity.supportLabel : '适配中'}</em>
- `;
- if (isReady) button.addEventListener('click', () => selectDeity(index));
- els.deitySelector.appendChild(button);
- });
-
- const futureSlot = document.createElement('div');
- futureSlot.className = 'deity-option future-slot';
- futureSlot.innerHTML = '<span class="deity-option-copy"><strong>更多神明</strong><span>Future avatar slots</span></span><em>待加入</em>';
- els.deitySelector.appendChild(futureSlot);
- updateDeityCopy();
-}
-
-function enterSelection() {
- els.page.classList.add('has-entered');
- els.page.classList.remove('showing-guide');
- els.status.textContent = '请选择一尊可动捕神明';
- window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function showGuide() {
- els.page.classList.add('showing-guide');
- window.scrollTo({ top: 0, behavior: 'smooth' });
+ button.textContent = deity.name;
+ button.setAttribute('aria-pressed', String(index === state.selectedIndex));
+ button.addEventListener('click', () => selectDeity(index));
+ return button;
+ }));
 }
 
 function selectDeity(index) {
- if (index === selectedDeityIndex) return;
- selectedDeityIndex = index;
- experienceRequested = false;
- cameraStarted = false;
- poseTracker?.stopCamera();
- poseTracker = null;
- retargeter = null;
- lastDrivenCount = -1;
- els.page.classList.remove('is-calibrating', 'is-live');
- els.renderLabel.textContent = 'Digital Tǎgǔ Preview';
- setupDeitySelector();
- loadAvatar(selectedDeityIndex);
+ if (index === state.selectedIndex) return;
+ state.selectedIndex = index;
+ renderDeityChoices();
+ // The camera keeps running: the visitor stays in place, only the figure changes.
+ loadAvatar(index);
 }
 
-function updateDeityCopy() {
- const deity = DEITIES[selectedDeityIndex];
- els.deityName.textContent = deity.name;
- els.deityEnglish.textContent = deity.english;
- els.deityRole.textContent = deity.role;
- els.deityCode.textContent = deity.code;
- els.deityMovement.textContent = deity.movement;
- els.deityStory.textContent = deity.story;
- els.deitySupport.textContent = deity.motionEnabled ? '可动捕 — MOTION READY' : '动作适配中 — COMING SOON';
- els.deitySupport.classList.toggle('is-pending', !deity.motionEnabled);
- els.storyLink.href = deity.storyHref;
- els.tryCarryButton.disabled = !deity.motionEnabled;
-}
-
-function showCalibration() {
- experienceRequested = true;
- els.page.classList.add('is-calibrating');
- els.status.textContent = '请站入互动区域，并允许摄像头权限';
- els.enableCameraButton.focus();
-}
-
-async function loadAvatar(index = selectedDeityIndex) {
- try {
+async function loadAvatar(index) {
+ const token = ++state.loadToken;
  const deity = DEITIES[index];
- els.renderPane.classList.remove('is-ready');
- setModelStatus(`${deity.name} 模型加载中`);
+ state.retargeter = null;
  clearAvatar();
+ setModelStatus(deity.name);
 
- const loader = new AvatarLoader({
- modelUrl: new URL(deity.modelUrl, import.meta.url).href,
- targetHeight: 2.35,
- });
+ try {
+ const loader = new AvatarLoader({ modelUrl: new URL(deity.modelUrl, import.meta.url).href, targetHeight: AVATAR_HEIGHT });
  const avatar = await loader.load();
- currentAvatarRoot = avatar.root;
- avatarStage.add(currentAvatarRoot);
+ if (token !== state.loadToken) return;
+
+ state.avatarRoot = avatar.root;
+ avatarStage.rotation.y = 0;
+ avatarStage.add(avatar.root);
  avatarStage.updateMatrixWorld(true);
-
- // Keep the real GLB skeleton available in the console/debug tooling,
- // but do not show extra UI on the page.
- currentSkeletonHelper = new THREE.SkeletonHelper(avatar.root);
- currentSkeletonHelper.visible = false;
- scene.add(currentSkeletonHelper);
-
- retargeter = new HumanoidRetargeter({
- avatarRoot: avatarStage,
- boneNameMap: avatar.boneNameMap,
- ...RETARGET_OPTIONS,
- });
-
- console.table(loader.getBoneDebugRows());
- console.table(loader.getMappingRows());
- els.renderPane.classList.add('is-ready');
- setModelStatus(`${deity.name} 模型已加载`);
- setStatus(cameraStarted ? '摄像头运行中，正在同步动作' : `已选择 ${deity.name}`);
+ avatarStage.rotation.y = computeFacingYaw(avatarStage, avatar.boneNameMap);
+ avatarStage.updateMatrixWorld(true);
+ state.retargeter = new HumanoidRetargeter({ avatarRoot: avatarStage, boneNameMap: avatar.boneNameMap, ...RETARGET_OPTIONS });
+ setModelStatus('');
  } catch (error) {
- console.error(error);
- setModelStatus('3D 神像加载失败');
- setStatus('请检查实时渲染模型路径');
+ console.error(`Failed to load deity model: ${deity.modelUrl}`, error);
+ if (token === state.loadToken) setModelStatus('神像暂时无法显示');
  }
 }
 
 function clearAvatar() {
- if (currentAvatarRoot) {
- avatarStage.remove(currentAvatarRoot);
- currentAvatarRoot = null;
- }
-
- if (currentSkeletonHelper) {
- scene.remove(currentSkeletonHelper);
- currentSkeletonHelper = null;
- }
+ if (!state.avatarRoot) return;
+ avatarStage.remove(state.avatarRoot);
+ state.avatarRoot = null;
 }
 
-async function startCameraAutomatically() {
- if (cameraStarted) return;
+// ------------------------------------------------------------ camera
+async function startCarrying() {
+ if (state.isCameraOn || state.isStarting) return;
+ state.isStarting = true;
+ els.page.classList.add('is-starting');
+ setStatus('');
 
  try {
- setStatus('正在请求摄像头权限');
- poseTracker = new PoseTracker({ video: els.video });
- await poseTracker.init();
- await poseTracker.startCamera();
- cameraStarted = true;
- els.page.classList.remove('is-calibrating');
+ state.poseTracker = new PoseTracker({ video: els.video });
+ await state.poseTracker.init();
+ await state.poseTracker.startCamera();
+ state.isCameraOn = true;
+ matchCameraAspect();
  els.page.classList.add('is-live');
- els.renderLabel.textContent = '3D Retargeted Tǎgǔ';
- setStatus(retargeter ? '摄像头运行中，正在同步动作' : '摄像头已启动，正在加载 3D 神像');
+ resizeCanvases();
  } catch (error) {
- console.error(error);
+ console.error('Camera or pose model failed to start', error);
+ state.poseTracker?.stopCamera();
+ state.poseTracker = null;
  setStatus(getCameraErrorMessage(error));
+ } finally {
+ state.isStarting = false;
+ els.page.classList.remove('is-starting');
  }
 }
 
-function animate(timestamp = performance.now()) {
- resizeRenderer();
- resizePoseCanvas();
+// The self-view shows the whole camera frame, never a crop of it.
+function matchCameraAspect() {
+ const { videoWidth, videoHeight } = els.video;
+ if (videoWidth && videoHeight) els.cameraPane.style.aspectRatio = `${videoWidth} / ${videoHeight}`;
+}
 
- if (poseTracker && cameraStarted && experienceRequested) {
- const frame = poseTracker.detect(timestamp);
- if (frame) {
- drawCameraPose(frame);
+function getCameraErrorMessage(error) {
+ if (error?.name === 'NotAllowedError') return '需要允许使用摄像头';
+ if (error?.name === 'NotFoundError') return '没有找到摄像头';
+ if (error?.name === 'NotReadableError') return '摄像头正被其他程序使用';
+ return '摄像头暂时无法开启';
+}
 
- if (retargeter && frame.worldLandmarks) {
- retargeter.update(frame.worldLandmarks, frame.validWorldLandmarks);
- const drivenCount = retargeter.lastUpdateStats?.driven?.length ?? 0;
- if (drivenCount !== lastDrivenCount) {
- setStatus(drivenCount > 0 ? `动作同步中 — ${drivenCount} 根骨骼` : '等待可靠人体关键点');
- lastDrivenCount = drivenCount;
- }
- } else {
- setStatus('等待人体进入画面');
- }
- }
- }
-
+// ------------------------------------------------------------ loop
+function animate(timestamp) {
+ if (state.isCameraOn) driveFromCamera(timestamp);
+ else playDemo(timestamp);
  renderer.render(scene, camera);
  requestAnimationFrame(animate);
 }
 
+function driveFromCamera(timestamp) {
+ const frame = state.poseTracker.detect(timestamp);
+ if (!frame) return;
+ drawCameraPose(frame);
+
+ const hasBody = Boolean(frame.hasPose && state.retargeter);
+ if (hasBody) state.retargeter.update(frame.worldLandmarks, frame.validWorldLandmarks, timestamp);
+
+ // Only speak up when the visitor needs to do something.
+ if (hasBody !== state.isTracking) {
+ state.isTracking = hasBody;
+ setStatus(hasBody || !state.retargeter ? '' : '请站到镜头前');
+ }
+}
+
+// ------------------------------------------------------------ demo
+function playDemo(timestamp) {
+ const landmarks = demoLandmarks(timestamp / 1000);
+ state.retargeter?.update(landmarks, {}, timestamp);
+ drawDemoFigure(landmarks);
+}
+
+/** The performer, drawn as seen in a mirror so it lines up with the deity. */
+function drawDemoFigure(landmarks) {
+ const { width, height } = els.demoCanvas;
+ const unit = height * DEMO_SCALE;
+ const toCanvas = (point) => [width / 2 - point.x * unit, height * DEMO_HIP_Y + point.y * unit];
+ demoCtx.clearRect(0, 0, width, height);
+ demoCtx.lineWidth = POSE_LINE_WIDTH * pixelRatio();
+ demoCtx.lineCap = 'round';
+ demoCtx.strokeStyle = POSE_LINE_COLOR;
+ POSE_CONNECTIONS.forEach(([a, b]) => {
+ if (a < FIRST_BODY_LANDMARK || b < FIRST_BODY_LANDMARK) return;
+ demoCtx.beginPath();
+ demoCtx.moveTo(...toCanvas(landmarks[a]));
+ demoCtx.lineTo(...toCanvas(landmarks[b]));
+ demoCtx.stroke();
+ });
+ const [headX, headY] = toCanvas(landmarks[0]);
+ demoCtx.beginPath();
+ demoCtx.arc(headX, headY, DEMO_HEAD_RADIUS * unit, 0, Math.PI * 2);
+ demoCtx.stroke();
+}
+
 function drawCameraPose(frame) {
- poseCtx.clearRect(0, 0, els.poseCanvas.width, els.poseCanvas.height);
- const landmarks = frame.landmarks;
- if (!landmarks) return;
+ const { width, height } = els.poseCanvas;
+ poseCtx.clearRect(0, 0, width, height);
+ if (!frame.landmarks) return;
 
- poseCtx.lineWidth = 4;
+ poseCtx.lineWidth = POSE_LINE_WIDTH * pixelRatio();
  poseCtx.lineCap = 'round';
- poseCtx.strokeStyle = 'rgba(192, 57, 43, 0.9)';
- poseCtx.fillStyle = 'rgba(192, 57, 43, 0.96)';
-
+ poseCtx.strokeStyle = POSE_LINE_COLOR;
  POSE_CONNECTIONS.forEach(([a, b]) => {
  if (!frame.validLandmarks[a] || !frame.validLandmarks[b]) return;
- const pa = landmarks[a];
- const pb = landmarks[b];
+ const pa = frame.landmarks[a];
+ const pb = frame.landmarks[b];
  poseCtx.beginPath();
- poseCtx.moveTo(pa.x * els.poseCanvas.width, pa.y * els.poseCanvas.height);
- poseCtx.lineTo(pb.x * els.poseCanvas.width, pb.y * els.poseCanvas.height);
+ poseCtx.moveTo(pa.x * width, pa.y * height);
+ poseCtx.lineTo(pb.x * width, pb.y * height);
  poseCtx.stroke();
- });
-
- landmarks.forEach((landmark, index) => {
- if (!frame.validLandmarks[index]) return;
- poseCtx.beginPath();
- poseCtx.arc(
- landmark.x * els.poseCanvas.width,
- landmark.y * els.poseCanvas.height,
- 5,
- 0,
- Math.PI * 2
- );
- poseCtx.fill();
  });
 }
 
-function resizeRenderer() {
- const rect = els.rigCanvas.parentElement.getBoundingClientRect();
- const width = Math.max(Math.floor(rect.width), 1);
- const height = Math.max(Math.floor(rect.height), 1);
- if (els.rigCanvas.width !== width || els.rigCanvas.height !== height) {
+function resizeCanvases() {
+ const stage = els.rigCanvas.parentElement.getBoundingClientRect();
+ const width = Math.max(Math.floor(stage.width), 1);
+ const height = Math.max(Math.floor(stage.height), 1);
  renderer.setSize(width, height, false);
  camera.aspect = width / height;
  camera.updateProjectionMatrix();
- }
+
+ const pane = els.poseCanvas.parentElement.getBoundingClientRect();
+ const demo = els.demoCanvas.getBoundingClientRect();
+ els.demoCanvas.width = Math.max(Math.floor(demo.width * pixelRatio()), 1);
+ els.demoCanvas.height = Math.max(Math.floor(demo.height * pixelRatio()), 1);
+ // Backing store at device resolution so the skeleton lines stay sharp.
+ els.poseCanvas.width = Math.max(Math.floor(pane.width * pixelRatio()), 1);
+ els.poseCanvas.height = Math.max(Math.floor(pane.height * pixelRatio()), 1);
 }
 
-function resizePoseCanvas() {
- const rect = els.poseCanvas.parentElement.getBoundingClientRect();
- const width = Math.max(Math.floor(rect.width), 1);
- const height = Math.max(Math.floor(rect.height), 1);
- if (els.poseCanvas.width !== width || els.poseCanvas.height !== height) {
- els.poseCanvas.width = width;
- els.poseCanvas.height = height;
- }
+function pixelRatio() {
+ return Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
 }
 
 function setStatus(text) {
@@ -366,11 +268,4 @@ function setStatus(text) {
 
 function setModelStatus(text) {
  els.modelStatus.textContent = text;
-}
-
-function getCameraErrorMessage(error) {
- if (error?.name === 'NotAllowedError') return '摄像头权限被拒绝，请允许浏览器访问摄像头';
- if (error?.name === 'NotFoundError') return '未找到摄像头';
- if (error?.name === 'NotReadableError') return '摄像头被其他程序占用';
- return '摄像头或识别模型启动失败';
 }

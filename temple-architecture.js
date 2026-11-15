@@ -1,18 +1,30 @@
 import * as THREE from 'three';
-import { columnRows, hall, horizontalScale, aisleInset } from './temple-layout.js?v=20261009-plaque-1';
-import { templeMaterial, agedTempleMaterial } from './temple-materials.js?v=20261009-plaque-1';
+import { columnRows, hall, horizontalScale, aisleInset } from './temple-layout.js?v=20261111-fix';
+import { agedTempleMaterial, remapped, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261111-fix';
+
+const FLOOR_PAVERS = 2; // slabs per texture repeat edge
+const FLOOR_REPEAT_METRES = 2.4; // → 1.2 m square paving
+const MURAL_TINT = '#8d7c69'; // murals read as lamplit and smoke-darkened, not freshly printed
 
 // Repeated timber work is instanced: a layered roof without hundreds of draw calls.
 export function buildTempleArchitecture(scene) {
+  const stone = stoneMaterial({ metres: 1.8, grime: .35 });
   const materials = {
     timber: agedTempleMaterial('timber'),
     vermilion: agedTempleMaterial('vermilion'),
     jade: agedTempleMaterial('jade'),
     gold: agedTempleMaterial('gold'),
-    stone: templeMaterial('slate_floor_03', [1, 1], '#817765', .5),
-    floor: templeMaterial('slate_floor_03', [8, 21], '#bdb5a2', .32),
-    wall: templeMaterial('plastered_wall', [18, 3], '#675647', .65),
-    ceiling: templeMaterial('dark_wood', [5, 12], '#a18969', .35)
+    stone,
+    floor: stoneMaterial({ tiles: FLOOR_PAVERS, metres: FLOOR_REPEAT_METRES }),
+    wall: scannedMaterial('plastered_wall', { color: '#4d4037', metres: 3, normalStrength: .65, grime: .5 }),
+    ceiling: scannedMaterial('dark_wood', { color: '#5e4a38', metres: 2.5, normalStrength: .35 })
+  };
+  // Cylinders wrap their texture around the shaft instead of projecting through it.
+  const columnMaterials = {
+    vermilion: agedTempleMaterial('vermilion', 'column'),
+    jade: agedTempleMaterial('jade', 'column'),
+    gold: agedTempleMaterial('gold', 'column'),
+    stone: remapped(stone, { metres: 1.8, mode: 'column', grime: .35 })
   };
   const batches = new Map();
   const cube = new THREE.BoxGeometry(1, 1, 1);
@@ -47,14 +59,17 @@ export function buildTempleArchitecture(scene) {
   b('wall',0,10.55,12,24,5.5,.45);
   const muralMap = new THREE.TextureLoader().load('assets/temple-textures/taoist-mural-aged-v1.jpg');
   muralMap.colorSpace = THREE.SRGBColorSpace; muralMap.anisotropy = 8;
-  const muralPlaster = templeMaterial('plastered_wall', [2, 2], '#e1d3b9', .23);
-  muralPlaster.map.dispose(); muralPlaster.map = muralMap;
-  muralPlaster.roughness = 1;
+  // Panels are unit planes showing the whole painting, so they keep their own UVs.
+  const plasterNormal = new THREE.TextureLoader().load('assets/temple-textures/plastered_wall-normal.jpg');
+  plasterNormal.wrapS = plasterNormal.wrapT = THREE.RepeatWrapping; plasterNormal.repeat.set(2, 2);
+  const muralPlaster = new THREE.MeshStandardMaterial({ color: MURAL_TINT, map: muralMap, roughness: 1,
+    normalMap: plasterNormal, normalScale: new THREE.Vector2(.25, .25) });
   const muralPlane = new THREE.PlaneGeometry(1, 1);
   // Mural panels are fixed to the wall, with real timber surrounds and a stone dado.
-  for (let i = 0; i < columnRows.length - 1; i++) {
-    const z = (columnRows[i] + columnRows[i + 1]) / 2;
-    const width = columnRows[i] - columnRows[i + 1] - .7;
+  const wallSections = [12, ...columnRows, (columnRows.at(-1)+hall.back)/2, hall.back];
+  for (let i = 0; i < wallSections.length - 1; i++) {
+    const z = (wallSections[i] + wallSections[i + 1]) / 2;
+    const width = wallSections[i] - wallSections[i + 1] - .35;
     for (const side of [-1, 1]) {
       const panel = new THREE.Mesh(muralPlane, muralPlaster);
       panel.position.set(side * (hall.wallX - .23), 5.9, z);
@@ -69,6 +84,15 @@ export function buildTempleArchitecture(scene) {
       }
     }
   }
+  // Clad the entrance's inside face, including the strip above the doorway.
+  for (const side of [-1,1]) {
+    const panel = new THREE.Mesh(muralPlane,muralPlaster);
+    panel.position.set(side*(hall.wallX+3.85)/2,4.25,11.43);
+    panel.rotation.y = Math.PI; panel.scale.set(hall.wallX-4,7.5,1); scene.add(panel);
+  }
+  const overdoor = new THREE.Mesh(muralPlane,muralPlaster);
+  overdoor.position.set(0,10.5,11.72); overdoor.rotation.y=Math.PI;
+  overdoor.scale.set(hall.wallX*2-.5,4.5,1);scene.add(overdoor);
   for (const x of [-9.5,0,9.5]) {
     const panel = new THREE.Mesh(muralPlane,muralPlaster);
     panel.position.set(x,6,hall.back+.23); panel.scale.set(9.1,9.1,1); scene.add(panel);
@@ -137,8 +161,11 @@ export function buildTempleArchitecture(scene) {
   const geometry = {box:cube,column:cylinder,arm};
   for(const [key,matrices] of batches){
     const [shape,material]=key.split('/');
-    const mesh=new THREE.InstancedMesh(geometry[shape],materials[material],matrices.length);
+    const surface=shape==='column'?columnMaterials[material]:materials[material];
+    const mesh=new THREE.InstancedMesh(geometry[shape],surface,matrices.length);
     matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));
     mesh.instanceMatrix.needsUpdate=true; scene.add(mesh);
   }
+  // Shared with the forecourt and altar so every stone and wall matches.
+  return { surfaces: { stone, stoneRound: columnMaterials.stone, floor: materials.floor, wall: materials.wall } };
 }

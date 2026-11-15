@@ -41,6 +41,8 @@ export const DEFAULT_BONE_MAP = {
     rightFoot: ['RightFoot', 'foot.R', 'R_Foot'],
 };
 
+const COLLAPSED_BONE_EPSILON = 1e-10;
+
 export class AvatarLoader {
     constructor(options = {}) {
         this.modelUrl = options.modelUrl;
@@ -70,6 +72,8 @@ export class AvatarLoader {
         if (!this.skinnedMeshes.length) {
             throw new Error('No SkinnedMesh was found in the GLB. The avatar must already be rigged.');
         }
+
+        this.restoreCollapsedBindPose();
 
         if (this.normalize) this.normalizeAvatar(this.root);
         this.boneNameMap = this.resolveBoneNameMap(this.boneMapConfig);
@@ -106,6 +110,45 @@ export class AvatarLoader {
 
         this.bones = [...unique.values()];
         this.bonesByName = new Map(this.bones.map((bone) => [bone.name, bone]));
+    }
+
+    /**
+     * Some exports (e.g. Tripo) store identity transforms on every joint and
+     * keep the real rest pose only in the inverse bind matrices. All bones
+     * then sit on one point and retargeting has no directions to work with.
+     *
+     * three's skeleton.pose() can't be used here: these rigs have plain
+     * Object3D nodes (e.g. "Hip") between bones, which pose() treats as a
+     * skeleton root and so applies the ancestors' transform twice. Instead,
+     * restore top-down, solving each bone's local matrix against its parent's
+     * real world matrix.
+     */
+    restoreCollapsedBindPose() {
+        const isCollapsed = this.bones.length > 1
+            && this.bones.every((bone) => bone.position.lengthSq() < COLLAPSED_BONE_EPSILON);
+        if (!isCollapsed) return false;
+
+        const bindWorld = new Map();
+        this.skinnedMeshes.forEach(({ skeleton }) => {
+            skeleton.bones.forEach((bone, index) => {
+                if (!bindWorld.has(bone)) bindWorld.set(bone, skeleton.boneInverses[index].clone().invert());
+            });
+        });
+
+        const parentInverse = new THREE.Matrix4();
+        [...bindWorld.keys()]
+            .sort((a, b) => depthOf(a) - depthOf(b))
+            .forEach((bone) => {
+                bone.parent?.updateWorldMatrix(true, false);
+                parentInverse.copy(bone.parent?.matrixWorld ?? new THREE.Matrix4()).invert();
+                bone.matrix.multiplyMatrices(parentInverse, bindWorld.get(bone));
+                bone.matrix.decompose(bone.position, bone.quaternion, bone.scale);
+                bone.updateMatrixWorld(true);
+            });
+
+        this.root.updateMatrixWorld(true);
+        this.logger.info?.('[AvatarLoader] Rebuilt collapsed joint transforms from inverse bind matrices.');
+        return true;
     }
 
     normalizeAvatar(root) {
@@ -188,6 +231,12 @@ export class AvatarLoader {
         this.logger.groupEnd?.();
         this.logger.table?.(this.getMappingRows());
     }
+}
+
+function depthOf(object) {
+    let depth = 0;
+    for (let node = object.parent; node; node = node.parent) depth += 1;
+    return depth;
 }
 
 function normalizeBoneName(name) {

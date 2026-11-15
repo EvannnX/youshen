@@ -1,0 +1,47 @@
+/* Shared, restrained exhibition typography. Loaded after page styles. */
+:root{--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--serif-en:Georgia,"Times New Roman",serif}
+body{font-family:var(--sans);font-weight:400}
+h1,h2,h3,.nav-logo .cn,.statement-text{font-family:var(--serif-cn);font-weight:400}
+*,*::before,*::after{text-shadow:none!important;box-shadow:none!important}
+.site-nav,.site-nav.scrolled{background:transparent;border-bottom:0;padding-top:24px;padding-bottom:24px}
+.site-nav.scrolled{background:rgba(8,0,0,.92)}
+.nav-logo{font-weight:400}.nav-logo .cn{font-size:24px}.nav-logo .en{color:var(--vermilion);font-style:normal;letter-spacing:.04em}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:.05em}
+.nav-links a:hover{color:var(--vermilion)}.nav-links a::after{background:currentColor;transition:transform .18s}
+.nav-cta,.nav-cta:hover{border:0!important;padding:8px 0!important;background:none!important;color:var(--text)!important;letter-spacing:.05em!important}
+.hero-video{filter:brightness(.40) saturate(1.2)}
+.hero-gradient{background:linear-gradient(to top,var(--bg) 0%,transparent 50%)}.hero-vignette{display:none}
+.hero-content{top:auto;bottom:16%;transform:none;max-width:80%}
+.hero-title{display:flex;gap:.08em;margin-bottom:24px}
+.hero-title .char-you,.hero-title .char-shen{font-size:clamp(76px,10vw,144px);line-height:1.15;font-weight:400;color:var(--text);letter-spacing:0}
+.hero-title .char-shen{color:var(--vermilion)}
+.hero-kicker{font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:.16em;color:var(--vermilion);margin-bottom:24px}
+.hero-subtitle{font-family:var(--sans);font-style:normal;font-size:clamp(15px,1.6vw,20px);letter-spacing:.01em;color:var(--text)}
+.scroll-mouse{display:none}.scroll-hint span{writing-mode:horizontal-tb;color:var(--text-muted);letter-spacing:.1em}
+.section-divider{background:var(--border);opacity:1}
+.chapters{gap:32px;padding:0 clamp(24px,6vw,80px)}
+.chapter-entry{padding:56px 0;min-height:340px;border:0;justify-content:flex-start;overflow:visible}
+.chapter-entry::before,.chapter-deco{display:none}.chapter-entry:hover{background:none}
+.chapter-number{font-family:var(--sans);font-style:normal;color:var(--vermilion);letter-spacing:0}
+.chapter-title-cn{font-size:clamp(26px,2.8vw,38px);font-weight:400;line-height:1.4}
+.chapter-title-en{font-family:var(--sans);font-style:normal;font-size:14px;line-height:1.5}
+.chapter-desc{font-size:14px;line-height:1.9}.chapter-arrow{opacity:1;transform:none;color:var(--vermilion);letter-spacing:.04em;margin-top:auto;padding-top:24px;transition:color .18s}
+.chapter-arrow svg{stroke:currentColor}.chapter-entry:hover .chapter-title-cn{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.statement{border-top:1px solid var(--border)}.statement-line{display:none}.statement-text em{color:var(--vermilion);font-style:normal}
+.history-title-main,.history-title-sub{font-weight:400;line-height:1.2}.history-title-sub{color:var(--vermilion);font-size:clamp(36px,6vw,72px)}
+.history-kicker{color:var(--vermilion);letter-spacing:.12em}.history-hero-desc{font-family:var(--sans)}
+.deity-card,.strategy-card,.factor-card,.theory-card,.prince-card,.duo-card,.general-card,.gallery-card,.flow-item,.child-card,.model-card{border:0!important;border-bottom:1px solid var(--border)!important;background:transparent;transform:none!important;transition:color .18s}
+.prince-tag{border:0;padding-left:0;color:var(--text-muted)}
+.temple-altar-glow,.temple-gate-lines{display:none}.temple-beam{background:var(--border)}
+.procession-context,.selection-note,.temple-index,.altar-frame,.altar-plinth span{border:0;background:rgba(139,0,0,.08)}
+.temple-enter{border:0;background:var(--vermilion);color:var(--text)}.temple-enter:hover{background:var(--deep-red);color:var(--text);transform:none}
+.model-card-figure{background:rgba(139,0,0,.08)}.temple-procession,.temple-gallery{background:var(--bg)}
+.guide-grid,.motion-debug,.deity-panel,.calibration-panel,.motion-camera,.motion-render,.carry-guide,.bone-panel{border:0;background:rgba(139,0,0,.08)}
+.motion-label,.motion-model-status,.motion-support{border:0;background:rgba(139,0,0,.08)}
+.motion-button,.deity-option,.manual-mapping select{border-color:var(--border);background:rgba(139,0,0,.08)}
+.deity-option.is-active{border-color:var(--text-muted);background:rgba(139,0,0,.18)}
+.reveal{transform:none!important;transition:opacity .3s ease!important}
+:focus-visible{outline:2px solid var(--text);outline-offset:5px}
+@media(max-width:900px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-entry{padding:36px 0;min-height:300px}.site-nav{padding-top:18px;padding-bottom:18px}}
+@media(max-width:600px){.hero-content{bottom:20%;max-width:calc(100% - 48px)}.hero-title .char-you,.hero-title .char-shen{font-size:80px}.chapters{grid-template-columns:1fr;gap:0}.chapter-entry{min-height:0;border-bottom:1px solid var(--border)}.chapter-arrow{margin-top:0}.nav-logo .en{display:none}.nav-links a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important}}

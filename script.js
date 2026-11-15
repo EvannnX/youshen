@@ -22,12 +22,12 @@
 
     // ——— Hero entrance animation (staggered fade-up) ———
     const heroEls = [kicker, charYou, charShen, heroSub, heritage, scrollH];
-    const delays = [0.3, 0.6, 1.1, 1.6, 2.0, 2.2];
+    const delays = [0, 0, 0, 0, 0, 0];
 
     heroEls.forEach((el, i) => {
         if (!el) return;
         setTimeout(() => {
-            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            el.style.transition = 'opacity 0.3s ease';
             el.style.opacity = '1';
             el.style.transform = el === heritage ? 'none' : 'translateY(0)';
         }, delays[i] * 1000);
@@ -51,10 +51,10 @@
                     const parent = entry.target.parentElement;
                     const siblings = parent.querySelectorAll('.reveal');
                     const idx = Array.from(siblings).indexOf(entry.target);
-                    const delay = idx * 150;
+                    const delay = 0;
 
                     setTimeout(() => {
-                        entry.target.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+                        entry.target.style.transition = 'opacity 0.3s ease';
                         entry.target.style.opacity = '1';
                         entry.target.style.transform = 'translateY(0)';
                     }, delay);
@@ -88,24 +88,5 @@
         }
     });
 
-    // ——— Subtle parallax on hero content ———
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-            const scrollY = window.scrollY;
-            const heroH = hero ? hero.offsetHeight : 0;
-            if (scrollY < heroH) {
-                const ratio = scrollY / heroH;
-                const content = document.querySelector('.hero-content');
-                if (content) {
-                    content.style.transform = `translateY(calc(-50% + ${scrollY * 0.15}px))`;
-                    content.style.opacity = 1 - ratio * 0.8;
-                }
-            }
-            ticking = false;
-        });
-    }, { passive: true });
 
 })();

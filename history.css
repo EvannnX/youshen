@@ -282,18 +282,6 @@
     font-size: clamp(20px, 2.5vw, 30px);
     font-weight: 700;
     margin-bottom: 1rem;
-    position: relative;
-    padding-left: 16px;
-}
-
-.content-text h3::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.15em;
-    width: 3px;
-    height: 1em;
-    background: var(--vermilion);
 }
 
 .content-text p {
@@ -317,7 +305,6 @@
 /* ---- Blockquotes ---- */
 .content-text blockquote,
 .conclusion-quote {
-    border-left: 3px solid var(--vermilion);
     padding: 1.2rem 1.5rem;
     margin: 1.5rem 0;
     background: rgba(139, 0, 0, 0.06);
@@ -343,8 +330,8 @@
 .content-text blockquote cite {
     display: block;
     margin-top: 0.8rem;
-    font-size: 13px;
-    color: var(--text-faint);
+    font-size: 14px;
+    color: var(--text-muted);
     font-style: normal;
     letter-spacing: 0.05em;
 }

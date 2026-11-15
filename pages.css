@@ -1,0 +1,44 @@
+/* ========================================
+   游神 YÓUSHÉN — shared pieces for the procession and statue-gallery pages.
+   Loaded after editorial.css; same plain exhibition style as History and
+   Deities: no boxes, no numbered cards, vermilion only for accents.
+   ======================================== */
+
+.quiet-note { margin-top: 1.6rem; color: var(--text-muted); font-size: 13px; line-height: 1.9; }
+.history-intro .quiet-note { max-width: 620px; margin-left: auto; margin-right: auto; }
+.see-also { max-width: var(--layout-max); margin: 2.5rem auto 0; color: var(--text-muted); font-size: 14px; }
+.see-also a, .conclusion-text a, .page-link { color: var(--text); border-bottom: 1px solid var(--vermilion); padding-bottom: 2px; transition: color .18s; }
+.see-also a:hover, .conclusion-text a:hover, .page-link:hover { color: var(--vermilion); }
+.page-link { font-family: var(--serif-cn); font-size: 20px; letter-spacing: .12em; border: 0; color: var(--vermilion); }
+.page-link:hover { color: var(--text); }
+
+/* ---- procession ---- */
+.journey { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 28px); margin-top: clamp(28px, 4vw, 48px);
+  color: var(--vermilion); font-size: 13px; letter-spacing: .18em; }
+.journey i { flex: 0 1 120px; height: 1px; background: var(--border); }
+.role-list { margin: 2rem 0 0; }
+.role-list div { display: grid; grid-template-columns: minmax(7em, 10em) 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+.role-list dt { font-family: var(--serif-cn); font-size: 20px; color: var(--text); }
+.role-list dd { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.8; }
+
+/* ---- statue gallery: the viewer and list sit directly on the page ---- */
+.statue-viewer .sanctum-layout { margin-top: 0; }
+.statue-viewer .temple-index, .statue-viewer .altar-frame, .statue-viewer .altar-view, .statue-viewer .altar-meta { border: 0; background: none; }
+.statue-viewer .index-heading { border: 0; padding-left: 0; color: var(--text-muted); }
+.statue-viewer .index-heading span { color: var(--vermilion); letter-spacing: .12em; }
+.statue-viewer .index-heading strong, .statue-viewer .index-number { color: var(--text-muted); font-family: var(--sans); font-weight: 400; }
+.statue-viewer .index-button { border: 0; border-bottom: 1px solid var(--border); background: none; padding-left: 0; }
+.statue-viewer .index-button:hover .index-name, .statue-viewer .index-button.is-active .index-name { color: var(--vermilion); }
+.statue-viewer .index-button.is-active { background: none; border-color: var(--vermilion); }
+.statue-viewer .index-name { font-family: var(--serif-cn); font-weight: 400; }
+.statue-viewer .index-role, .temple-corridor .model-card-info span { font-family: var(--sans); color: var(--text-muted); }
+.statue-viewer .altar-eyebrow, .temple-corridor .model-card-info small { color: var(--vermilion); letter-spacing: .1em; }
+.statue-viewer .altar-meta h3, .temple-corridor .model-card-info h3 { font-family: var(--serif-cn); font-weight: 400; }
+.temple-corridor .model-card { cursor: pointer; }
+.temple-corridor .model-card:hover h3 { color: var(--vermilion); }
+
+@media (max-width: 600px) {
+  .journey { flex-direction: column; gap: 10px; }
+  .journey i { flex: 0 0 24px; width: 1px; height: 24px; }
+  .role-list div { grid-template-columns: 1fr; gap: 6px; }
+}

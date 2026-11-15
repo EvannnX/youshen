@@ -1,13 +1,16 @@
 import * as THREE from 'three';
-import { deityRows, hall } from './temple-layout.js?v=20261009-plaque-1';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261009-plaque-1';
-import { createEntrance } from './temple-entrance.js?v=20261009-plaque-1';
+import { deityRows, hall } from './temple-layout.js?v=20261111-fix';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261111-fix';
+import { createEntrance } from './temple-entrance.js?v=20261111-fix';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { deities } from './temple-space-data.js';
-import { templeProps } from './temple-props.js?v=20261009-plaque-1';
+import { templeProps } from './temple-props.js?v=20261111-fix';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { templeMaterial, agedTempleMaterial } from './temple-materials.js?v=20261009-plaque-1';
+import { agedTempleMaterial } from './temple-materials.js?v=20261111-fix';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261111-fix';
+import { createGlobeIntro } from './temple-intro.js?v=20261111-fix';
+import { createSoundscape } from './temple-sound.js?v=20261111-fix';
 
 const $ = id => document.getElementById(id);
 const isEnglish = new URLSearchParams(location.search).get('lang') === 'en';
@@ -15,31 +18,20 @@ const templeAudio = $('templeAudio');
 const audioToggle = $('audioToggle');
 templeAudio.volume = 0.32;
 
+const sound = createSoundscape(templeAudio);
+
 function syncAudioControl() {
-  const playing = !templeAudio.paused;
+  const playing = !sound.muted;
   audioToggle.setAttribute('aria-pressed', String(playing));
   audioToggle.textContent = isEnglish ? (playing ? 'Sound on' : 'Sound off') : (playing ? '音乐开' : '音乐关');
   audioToggle.setAttribute('aria-label', isEnglish
-    ? (playing ? 'Pause temple music' : 'Play temple music')
-    : (playing ? '关闭神殿音乐' : '播放神殿音乐'));
+    ? (playing ? 'Turn sound off' : 'Turn sound on')
+    : (playing ? '关闭神殿声音' : '开启神殿声音'));
 }
 
-function beginTempleMusic() {
-  // Do not wait for loadeddata or canplaythrough. The browser may begin as soon
-  // as it has enough of the M4A stream, while the remainder continues loading.
-  templeAudio.play().catch(() => syncAudioControl());
-}
-
-templeAudio.addEventListener('play', syncAudioControl);
-templeAudio.addEventListener('pause', syncAudioControl);
-audioToggle.addEventListener('click', () => {
-  if (templeAudio.paused) beginTempleMusic();
-  else templeAudio.pause();
-});
-for (const eventName of ['pointerdown', 'keydown', 'touchstart']) {
-  addEventListener(eventName, beginTempleMusic, { once: true, passive: true });
-}
-beginTempleMusic();
+// One switch for everything the visitor hears: opening score, effects, hall music.
+audioToggle.addEventListener('click', () => { sound.setMuted(!sound.muted); syncAudioControl(); });
+syncAudioControl();
 const englishNames = {
   '保长公': 'Procession Leader', '马夫': 'Horse Handler', '赵世子': 'Prince Zhao',
   '张大世子': 'Elder Prince Zhang', '张二世子': 'Second Prince Zhang', '华光大世子': 'Prince Huaguang',
@@ -87,20 +79,19 @@ function localizeStaticInterface() {
   $('scene').setAttribute('aria-label', 'Interactive Youshen immersive temple');
   renderer.domElement.setAttribute('aria-label', 'Immersive temple. Drag to look around and use arrow keys to walk.');
   const brand = document.querySelector('.brand');
-  brand.href = 'en/index.html'; brand.textContent = '神殿';
-  document.querySelector('.topbar nav a').href = 'en/temple.html#sanctum';
-  document.querySelector('.topbar nav a').textContent = 'Text Temple';
+  brand.href = 'en/index.html'; brand.setAttribute('aria-label', 'Youshen home');
+  document.querySelector('.topbar nav a').href = 'en/gallery.html';
+  document.querySelector('.topbar nav a').textContent = 'Statue Gallery';
   $('helpOpen').setAttribute('aria-label', 'Visitor guide');
   $('detail').setAttribute('aria-label', 'Selected deity details');
   $('detailClose').setAttribute('aria-label', 'Close details');
   document.querySelector('#story summary').textContent = 'Deity story';
   document.querySelector('#story small').textContent = 'This display follows a curatorial sequence. Procession orders vary by locality.';
   $('rotate').textContent = 'Rotate figure'; $('retry').textContent = 'Retry loading';
-  $('classicLink').textContent = 'View in text temple';
   document.querySelector('.drawer-title h2').textContent = 'Deity index';
   $('directoryClose').setAttribute('aria-label', 'Close deity index');
   document.querySelector('.location .eyebrow').textContent = 'You are here';
-  $('zone').textContent = 'Entrance Hall'; $('roomStatus').textContent = 'Lighting the temple...';
+  $('zone').textContent = 'Entrance Hall';
   $('directoryOpen').innerHTML = 'Deity index <span id="count">21</span>';
   $('previous').setAttribute('aria-label', 'Previous figure'); $('next').setAttribute('aria-label', 'Next figure');
   $('home').textContent = 'Entrance'; $('altar').textContent = 'Main Altar';
@@ -118,14 +109,14 @@ function localizeStaticInterface() {
   $('helpDone').textContent = 'Begin visiting'; $('helpClose').setAttribute('aria-label', 'Close visitor guide');
   document.querySelector('#fatal h2').textContent = 'The immersive temple cannot open right now';
   $('fatalMessage').textContent = 'Please use a browser that supports WebGL.';
-  document.querySelector('#fatal a').href = 'en/temple.html#sanctum';
-  document.querySelector('#fatal a').textContent = 'Open text temple';
+  document.querySelector('#fatal a').href = 'en/gallery.html';
+  document.querySelector('#fatal a').textContent = 'Open the statue gallery';
 }
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#19130f');
-scene.fog = new THREE.FogExp2('#30271e', 0.005);
-const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.08, 240);
+scene.background = new THREE.Color(TEMPLE_COLORS.background);
+scene.fog = new THREE.FogExp2(TEMPLE_COLORS.fog, TEMPLE_COLORS.fogDensity);
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.08, 900); // far enough for the hills and sky outside
 camera.position.set(0, 2.5, 10);
 camera.rotation.order = 'YXZ';
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -133,42 +124,42 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
+renderer.toneMappingExposure = TEMPLE_COLORS.exposure;
 $('scene').appendChild(renderer.domElement);
 renderer.domElement.tabIndex = 0;
 renderer.domElement.setAttribute('aria-label', '三维神殿，拖动环顾，方向键行走');
 localizeStaticInterface();
-const hemi = new THREE.HemisphereLight('#ffddad', '#32313e', 2.3);
-scene.add(hemi);
-const sunlight = new THREE.DirectionalLight('#ffd6a0', 3.2);
-sunlight.position.set(1, 7, 8);
-scene.add(sunlight);
-const fill = new THREE.DirectionalLight('#9dafcf', 1.2);
-fill.position.set(-6, 3, -25);
-scene.add(fill);
+lightHall(scene);
 
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: .65, ...extra });
 const wood = agedTempleMaterial('timber');
 const red = agedTempleMaterial('vermilion');
 const gold = agedTempleMaterial('gold');
-const stone = templeMaterial('slate_floor_03', [2, 2], '#756b5d', .35);
+// Cylinders need the wrap-around mapping of the same surfaces.
+const woodRound = agedTempleMaterial('timber', 'column');
+const redRound = agedTempleMaterial('vermilion', 'column');
+const goldRound = agedTempleMaterial('gold', 'column');
 const black = mat('#100d0b');
-const glow = new THREE.MeshBasicMaterial({ color: '#ed734b' });
+const marker = new THREE.MeshBasicMaterial({ color: TEMPLE_COLORS.vermilion });
 const cube = new THREE.BoxGeometry(1, 1, 1);
+const roundGeometries = new Map();
 function box(parent, x, y, z, w, h, d, material) {
   const m = new THREE.Mesh(cube, material);
   m.position.set(x, y, z); m.scale.set(w, h, d); parent.add(m); return m;
 }
+// Unit cylinders scaled to size, so metre-mapped materials can read the radius.
 function cylinder(parent, x, y, z, radius, height, material, sides = 16) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, sides), material);
-  m.position.set(x, y, z); parent.add(m); return m;
+  if (!roundGeometries.has(sides)) roundGeometries.set(sides, new THREE.CylinderGeometry(1, 1, 1, sides));
+  const m = new THREE.Mesh(roundGeometries.get(sides), material);
+  m.position.set(x, y, z); m.scale.set(radius, height, radius); parent.add(m); return m;
 }
 function canvasTexture(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-buildTempleArchitecture(scene);
+const { surfaces } = buildTempleArchitecture(scene);
+const stone = surfaces.stone;
 
 const loader = new GLTFLoader();
 const draco = new DRACOLoader();
@@ -183,13 +174,13 @@ function prop(type, x, y, z, yaw = 0) {
   propInstances.get(type).push({ root, placeholder });
   if (type === 'lantern') {
     cylinder(placeholder, 0, .68, 0, .34, .76, mat('#ba4020', { emissive: '#e84a17', emissiveIntensity: .8 }), 6);
-    for (const y of [.27, 1.08]) cylinder(placeholder, 0, y, 0, .42, .09, wood, 6);
+    for (const y of [.27, 1.08]) cylinder(placeholder, 0, y, 0, .42, .09, woodRound, 6);
     for (let i = 0; i < 6; i++) {
       const a = i * Math.PI / 3;
       box(placeholder, Math.sin(a) * .345, .68, Math.cos(a) * .345, .035, .82, .035, gold);
     }
-    cylinder(placeholder, 0, .12, 0, .024, .25, gold);
-    cylinder(placeholder, 0, 1.23, 0, .018, .26, gold);
+    cylinder(placeholder, 0, .12, 0, .024, .25, goldRound);
+    cylinder(placeholder, 0, 1.23, 0, .018, .26, goldRound);
   } else if (type === 'banner') {
     const bannerTexture = canvasTexture(256, 768, (c, w, h) => {
       c.fillStyle = '#60160e'; c.fillRect(0, 0, w, h);
@@ -238,11 +229,11 @@ for (const z of deityRows) {
     prop('lantern', side * (hall.wallX - 1.4), 7.3, z).scale.setScalar(2);
     // Ceiling cross rail and suspension rod connect the lantern to the frame.
     box(scene, side * (hall.wallX - 1.4), 10.7, z, .14, .18, 5.4, wood);
-    cylinder(scene, side * (hall.wallX - 1.4), 10.25, z, .035, .7, gold);
+    cylinder(scene, side * (hall.wallX - 1.4), 10.25, z, .035, .7, goldRound);
     prop('banner', side * (hall.wallX - .7), 1.05, z - 4.8, Math.PI / 2).scale.setScalar(3);
     // Two short drops suspend the embroidered banner's top rod.
     box(scene, side * (hall.wallX - .7), 10.7, z - 4.8, 1.35, .16, .16, wood);
-    for(const dx of [-.36,.36])cylinder(scene, side * (hall.wallX - .7)+dx, 10.65, z - 4.8, .016, .15, gold);
+    for(const dx of [-.36,.36])cylinder(scene, side * (hall.wallX - .7)+dx, 10.65, z - 4.8, .016, .15, goldRound);
   }
 }
 
@@ -253,7 +244,7 @@ const textureLoader = new THREE.TextureLoader();
 const pictureTextures = [];
 function label(text, width = 2.4, height = .42) {
   const texture = canvasTexture(768, 128, (c, w, h) => {
-    c.font = '52px "Songti SC", serif'; c.fillStyle = '#ecd1a4'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w / 2, h / 2);
+    c.font = '300 52px "Noto Serif SC", "Songti SC", serif'; c.fillStyle = TEMPLE_COLORS.label; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w / 2, h / 2);
   });
   return new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: texture, transparent:true, depthWrite:false }));
 }
@@ -266,19 +257,24 @@ deities.forEach((d, index) => {
   root.rotation.y = isAltar ? 0 : -side * Math.PI / 2;
   scene.add(root);
   if (isAltar) {
+    // Broad, shallow treads project into the hall rather than hiding under the platform.
+    for (let step = 0; step < 4; step++) {
+      const height = .2 * (step + 1);
+      box(scene, 0, height / 2, hall.altar + 2.9 + (3-step)*.65, 20-step*.5, height, .85, stone);
+    }
     box(scene, 0, .16, hall.altar, 22, .32, 7, stone);
     box(scene, 0, .48, hall.altar - .4, 19.6, .32, 6.3, stone);
     box(scene, 0, .89, hall.altar - .7, 17.6, .5, 5.6, wood);
     box(scene, 0, 1.16, hall.altar - .7, 18, .08, 5.75, gold);
-    for (const sx of [-7.35, 7.35]) cylinder(scene, sx, 5.25, hall.altar, .2, 9.8, red);
+    for (const sx of [-7.35, 7.35]) cylinder(scene, sx, 5.25, hall.altar, .2, 9.8, redRound);
     for (let j = 0; j < 5; j++) box(scene, 0, 8.8 + j * .2, hall.altar - .5, 18 - j * .7, .2, 4 - j * .4, j === 0 ? gold : wood);
     prop('plaque', 0, 9.5, hall.altar + 1.8);
     for (const x of [-2.9, 2.9]) box(scene, x, 12.5, hall.altar + 1.8, .055, 1.2, .055, gold);
-    prop('curtain', 0, 5.55, hall.altar - 1.6).scale.x = 1.5;
+    prop('curtain', 0, 3.7, hall.altar - 1.6);
     // Curtain rail carried by two posts and tied into the altar canopy.
     box(scene, 0, 8.9, hall.altar - 1.6, 16, .16, .18, wood);
     for(const sx of [-7.8,7.8]) {
-      cylinder(scene, sx, 4.47, hall.altar - 1.6, .09, 8.94, wood);
+      cylinder(scene, sx, 4.47, hall.altar - 1.6, .09, 8.94, woodRound);
       box(scene, sx, 8.94, hall.altar - 1, .14, .18, 1.4, gold);
     }
   } else {
@@ -299,19 +295,11 @@ deities.forEach((d, index) => {
   plaque.position.set(0, isAltar ? .94 : .69, isAltar ? 2.3 : 2.2); root.add(plaque);
   picture.userData.index = plaque.userData.index = index;
   clickTargets.push(picture, plaque);
-  const ring = new THREE.Mesh(new THREE.RingGeometry(.2, .23, 40), glow);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.2, .23, 40), marker);
   ring.rotation.x = -Math.PI / 2; ring.position.set(isAltar ? 0 : side * 3.5, .025, isAltar ? hall.altar + 10 : z);
   ring.userData.index = index; scene.add(ring); clickTargets.push(ring);
   stations.push({ root, picture, index, data: d, isAltar, state: 'idle', model: null, lastUsed: 0, target: new THREE.Vector3(isAltar ? 0 : side * (hall.statueX - 8.5), isAltar ? 2.7 : 2.5, isAltar ? hall.altar + 13 : z) });
 });
-// A deliberately small number of lights keeps the prototype usable on laptops.
-for (const z of deityRows.filter((_, i) => i % 2 === 0)) {
-  const light = new THREE.PointLight('#ffbb78', 55, 28, 2); light.position.set(0, 7, z); scene.add(light);
-}
-
-const roofLight = new THREE.HemisphereLight('#f2e2bb', '#73604d', 1.2);
-scene.add(roofLight);
-
 function fit(root, maxHeight, maxWidth, maxDepth, ground) {
   const bounds = new THREE.Box3().setFromObject(root);
   const size = bounds.getSize(new THREE.Vector3());
@@ -331,17 +319,13 @@ function disposeModel(root) {
   geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose());
   textures.forEach(t => { t.dispose(); t.source?.data?.close?.(); });
 }
+let propsReady = false;
 let selected = -1, loading = 0, rotationEnabled = false, active = false;
 let desired = null, yaw = 0, pitch = -.04;
 const keys = new Set();
 const queue = new Set();
 function updateStatus() {
   const s = stations[selected];
-  const readyCount = stations.filter(station => station.state === 'ready').length;
-  const errorCount = stations.filter(station => station.state === 'error').length;
-  $('roomStatus').textContent = readyCount === stations.length
-    ? ui(`${readyCount} 尊神像已入殿`, `${readyCount} figures are in the hall`)
-    : ui(`神像入殿 ${readyCount} / ${stations.length}${errorCount ? '，部分加载失败可点选重试' : ''}`, `Figures in hall ${readyCount} / ${stations.length}${errorCount ? '. Some models can be retried.' : ''}`);
   if (!s) return;
   const states = isEnglish
     ? { idle: 'Reference image is visible. Waiting to load.', loading: 'Loading 3D figure...', ready: '3D figure is in place.', error: 'Model could not load. Reference image remains visible.' }
@@ -388,8 +372,12 @@ async function replaceProps() {
       // Architectural fittings have fixed openings and top elevations.
       // Match their width/depth independently to the existing bays.
       const size = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
-      if (config.width) gltf.scene.scale.x *= config.width / size.x;
-      if (config.depth) gltf.scene.scale.z *= config.depth / size.z;
+      if (type === 'curtain') {
+        const natural = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
+        gltf.scene.scale.multiplyScalar(Math.min(15.45 / natural.x, 5.1 / natural.y));
+      }
+      if (config.width && type !== 'curtain') gltf.scene.scale.x *= config.width / size.x;
+      if (config.depth && type !== 'curtain') gltf.scene.scale.z *= config.depth / size.z;
       const aligned = new THREE.Box3().setFromObject(gltf.scene);
       const center = aligned.getCenter(new THREE.Vector3());
       gltf.scene.position.sub(new THREE.Vector3(center.x, aligned.min.y, center.z));
@@ -397,14 +385,10 @@ async function replaceProps() {
         const replacement = gltf.scene.clone(true);
         instance.root.add(replacement); instance.placeholder.visible = false;
         instance.root.userData.asset = config.model;
-        if (type === 'lantern') {
-          // The uploaded fixture is a solid asset; provide its warm light separately.
-          const pane = new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),glow);
-          pane.position.set(0,.57,.14); instance.root.add(pane);
-        }
       }
     } catch (e) { console.warn('Prop placeholder retained:', type, e); }
   }
+  propsReady = true;
 }
 
 function start() { active = true; }
@@ -426,7 +410,6 @@ function select(index) {
   $('detailStage').textContent = stageName(s.data.stage);
   $('detailDesc').textContent = deityDescription(s.data);
   $('zone').textContent = s.isAltar ? ui('五福主坛', 'Five Emperors Altar') : stageName(s.data.stage);
-  $('classicLink').href = isEnglish ? 'en/temple.html#sanctum' : `temple-text.html?deity=${encodeURIComponent(s.data.name)}#sanctum`;
   document.querySelectorAll('#deityList button').forEach((b, i) => b.classList.toggle('active', i === selected));
   requestModel(selected); updateStatus();
   rotationEnabled = false; $('rotate').textContent = ui('旋转神像', 'Rotate figure');
@@ -497,7 +480,7 @@ renderer.domElement.addEventListener('webglcontextlost', e => {
 });
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
+  renderer.setSize(innerWidth, innerHeight); intro.resize();
   if (selected >= 0) select(selected);
 });
 let previousTime = performance.now(), nearbyCheck = 0;
@@ -505,6 +488,12 @@ function animate(time) {
   requestAnimationFrame(animate);
   const dt = Math.min((time - previousTime) / 1000, .045); previousTime = time;
   if (document.hidden) return;
+  if (intro.active) {
+    // Skipping the prologue skips the globe shot with it.
+    if (!entrance.active) intro.skip();
+    intro.update(dt); intro.render();
+    if (intro.active) return;
+  }
   entrance.update(dt);
   if (desired) {
     const alpha = reducedMotion ? 1 : 1 - Math.exp(-dt * 4);
@@ -522,7 +511,7 @@ function animate(time) {
     camera.position.z += (-Math.cos(yaw) * f - Math.sin(yaw) * r) * dt * 4 / norm;
     // Keep visitors within the clear central aisle and in front of the altar steps.
     camera.position.x = THREE.MathUtils.clamp(camera.position.x, -hall.walkLimit, hall.walkLimit);
-    camera.position.z = THREE.MathUtils.clamp(camera.position.z, hall.altar + 8, 11);
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z, hall.altar + 8, 7.8);
   }
   camera.rotation.set(pitch, yaw, 0, 'YXZ');
   if (rotationEnabled && stations[selected]?.model) stations[selected].model.rotation.y += dt * .3;
@@ -534,18 +523,26 @@ function animate(time) {
   }
   renderer.render(scene, camera);
 }
-const entrance = createEntrance({ scene, camera, box, wood, gold, stone, ui, reducedMotion,
-  readiness: () => ({ ready: stations.slice(0, 4).filter(s => s.state === 'ready').length,
-    settled: stations.slice(0, 4).filter(s => ['ready', 'error'].includes(s.state)).length, total: 4 }),
+const entrance = createEntrance({ scene, camera, box, cylinder, prop, ui, reducedMotion,
+  surfaces,
+  onPitch: (value) => { pitch = value; },
+  onDoorsOpen: () => sound.cue('doors'),
+  readiness: () => ({ ready: stations.filter(s => s.state === 'ready').length,
+    settled: stations.filter(s => ['ready', 'error'].includes(s.state)).length, total: stations.length, propsReady }),
   onComplete: () => {
-    active = true; keys.clear(); renderer.domElement.focus(); replaceProps();
-    // Keep the entrance priority, then finish the hall without requiring every bay to be visited.
-    stations.forEach(s => requestModel(s.index));
+    active = true; keys.clear(); renderer.domElement.focus();
+
   }
 });
+const intro = createGlobeIntro({ renderer, ui, reducedMotion, soundReady: sound.ready, onCue: (name, beat) => sound.cue(name, beat) });
+// Without the globe shot (reduced motion) the hall music simply begins.
+if (!intro.active) sound.enterTemple();
+// Build the hall's shaders while the globe plays, so the hand-over doesn't stutter.
+renderer.compileAsync(scene, camera).catch((error) => console.warn('Temple shader warm-up skipped', error));
 requestAnimationFrame(animate);
 updateStatus();
-// Reserve bandwidth for the first two bays; other figures load near the visitor.
-for (const index of [0, 1, 2, 3]) requestModel(index);
+// Start the entire reveal during narration, with the entrance bays requested first.
+for (const index of [0, 1, 2, 3, stations.length - 1, ...stations.map(s => s.index)]) requestModel(index);
+replaceProps();
 // Read-only diagnostics used to verify navigation and progressive model loading.
 window.templeDiagnostics = () => ({ entrance: entrance.active, loading, queued: [...queue], models: stations.map(s => ({ name: s.data.name, state: s.state, pose:s.pose, bounds:s.bounds, position:s.root.position.toArray() })), resident: stations.filter(s => s.model).length, selected, position: camera.position.toArray(), drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, props: Object.fromEntries([...propInstances].map(([k, v]) => [k, {count:v.length,loaded:v.filter(i=>i.root.userData.asset).length}])) });

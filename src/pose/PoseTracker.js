@@ -1,4 +1,5 @@
 import { FilesetResolver, PoseLandmarker } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+import { LandmarkFilter } from './LandmarkFilter.js';
 
 export const POSE_LANDMARKS = {
     nose: 0,
@@ -55,13 +56,14 @@ const CORE_LANDMARKS = [
 export class PoseTracker {
     constructor(options = {}) {
         this.video = options.video;
-        this.minVisibility = options.minVisibility ?? 0.35;
-        this.minPresence = options.minPresence ?? 0.35;
         this.modelAssetPath = options.modelAssetPath
-            ?? 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task';
+            ?? 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task';
         this.wasmPath = options.wasmPath
             ?? 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
         this.delegate = options.delegate ?? 'GPU';
+        // World landmarks are in metres; image landmarks are 0..1 of the frame.
+        this.worldFilter = new LandmarkFilter(options.worldFilter);
+        this.imageFilter = new LandmarkFilter({ maxSpeed: 6, ...options.imageFilter });
         this.poseLandmarker = null;
         this.stream = null;
         this.lastVideoTime = -1;
@@ -120,6 +122,8 @@ export class PoseTracker {
         this.stream?.getTracks().forEach((track) => track.stop());
         this.stream = null;
         if (this.video) this.video.srcObject = null;
+        this.worldFilter.reset();
+        this.imageFilter.reset();
     }
 
     detect(timestamp = performance.now()) {
@@ -128,10 +132,12 @@ export class PoseTracker {
 
         this.lastVideoTime = this.video.currentTime;
         const result = this.poseLandmarker.detectForVideo(this.video, timestamp);
-        const landmarks = result.landmarks?.[0] ?? null;
-        const worldLandmarks = result.worldLandmarks?.[0] ?? null;
-        const validLandmarks = this.buildValidityMap(landmarks);
-        const validWorldLandmarks = this.buildValidityMap(worldLandmarks);
+        const image = this.imageFilter.apply(result.landmarks?.[0] ?? null, timestamp);
+        const world = this.worldFilter.apply(result.worldLandmarks?.[0] ?? null, timestamp);
+        const landmarks = image.landmarks;
+        const worldLandmarks = world.landmarks;
+        const validLandmarks = image.valid;
+        const validWorldLandmarks = world.valid;
         const hasCoreLandmarks = CORE_LANDMARKS.every((index) => validLandmarks[index]);
         const hasCoreWorldLandmarks = CORE_LANDMARKS.every((index) => validWorldLandmarks[index]);
 
@@ -145,21 +151,5 @@ export class PoseTracker {
         };
 
         return this.lastFrame;
-    }
-
-    buildValidityMap(landmarks) {
-        const valid = {};
-        if (!landmarks) return valid;
-        landmarks.forEach((landmark, index) => {
-            valid[index] = this.isReliableLandmark(landmark);
-        });
-        return valid;
-    }
-
-    isReliableLandmark(landmark) {
-        if (!landmark) return false;
-        const visibilityOk = landmark.visibility === undefined || landmark.visibility >= this.minVisibility;
-        const presenceOk = landmark.presence === undefined || landmark.presence >= this.minPresence;
-        return visibilityOk && presenceOk;
     }
 }

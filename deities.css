@@ -100,8 +100,6 @@
 .prince-persona {
     font-style: italic;
     font-family: var(--serif-en);
-    border-left: 2px solid var(--deep-red);
-    padding-left: 12px;
     color: var(--text-faint) !important;
     font-size: 13px !important;
 }
