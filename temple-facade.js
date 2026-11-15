@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261115-soffit';
-import { agedTempleMaterial } from './temple-materials.js?v=20261115-soffit';
-import { addRidge, addRoofTier } from './temple-roof.js?v=20261115-soffit';
-import { buildPrecinct, PLAZA_Y } from './temple-precinct.js?v=20261115-soffit';
+import { hall } from './temple-layout.js?v=20261116-poster';
+import { agedTempleMaterial } from './temple-materials.js?v=20261116-poster';
+import { addRidge, addRoofTier } from './temple-roof.js?v=20261116-poster';
+import { buildPrecinct, PLAZA_Y } from './temple-precinct.js?v=20261116-poster';
 
 // The great hall seen from its plaza at night, in the manner of a large
 // Fuzhou monastery hall: a stone terrace and wide stair, a ten-column porch of

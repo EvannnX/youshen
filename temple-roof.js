@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261115-soffit';
+import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261116-poster';
 
 // Curved Chinese roofs: a slope that sags between ridge and eave, widens toward
 // the eave, and lifts at the corners. Built for the frontal views of the

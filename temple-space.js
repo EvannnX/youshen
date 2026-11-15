@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import { deityRows, hall } from './temple-layout.js?v=20261115-soffit';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261115-soffit';
-import { createEntrance } from './temple-entrance.js?v=20261115-soffit';
+import { deityRows, hall } from './temple-layout.js?v=20261116-poster';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261116-poster';
+import { createEntrance } from './temple-entrance.js?v=20261116-poster';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { deities } from './temple-space-data.js';
-import { templeProps } from './temple-props.js?v=20261115-soffit';
+import { templeProps } from './temple-props.js?v=20261116-poster';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261115-soffit';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261115-soffit';
-import { createGlobeIntro } from './temple-intro.js?v=20261115-soffit';
-import { createSoundscape } from './temple-sound.js?v=20261115-soffit';
+import { agedTempleMaterial } from './temple-materials.js?v=20261116-poster';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261116-poster';
+import { createGlobeIntro } from './temple-intro.js?v=20261116-poster';
+import { createSoundscape } from './temple-sound.js?v=20261116-poster';
 
 const $ = id => document.getElementById(id);
 const isEnglish = new URLSearchParams(location.search).get('lang') === 'en';
@@ -324,6 +324,9 @@ let selected = -1, loading = 0, rotationEnabled = false, active = false;
 let desired = null, yaw = 0, pitch = -.04;
 const keys = new Set();
 const queue = new Set();
+// The deity models are tens of megabytes each; they wait until the opening
+// shot's map has loaded so they do not starve it on a slow connection.
+let isHoldingModels = true;
 function updateStatus() {
   const s = stations[selected];
   if (!s) return;
@@ -340,7 +343,7 @@ function requestModel(index) {
   if (s.state === 'idle') { queue.add(index); pump(); }
 }
 async function pump() {
-  if (loading >= 2 || !queue.size) return;
+  if (isHoldingModels || loading >= 2 || !queue.size) return;
   const index = queue.has(selected) ? selected : [...queue].sort((a, b) => stations[a].target.distanceToSquared(camera.position) - stations[b].target.distanceToSquared(camera.position))[0];
   queue.delete(index); const s = stations[index];
   if (s.state !== 'idle') { pump(); return; }
@@ -534,7 +537,8 @@ const entrance = createEntrance({ scene, camera, box, cylinder, prop, ui, reduce
 
   }
 });
-const intro = createGlobeIntro({ renderer, ui, reducedMotion, soundReady: sound.ready, onCue: (name, beat) => sound.cue(name, beat) });
+const intro = createGlobeIntro({ renderer, ui, reducedMotion, soundReady: sound.ready, onCue: (name, beat) => sound.cue(name, beat),
+  onLoaded: () => { isHoldingModels = false; pump(); pump(); } });
 // Without the globe shot (reduced motion) the hall music simply begins.
 if (!intro.active) sound.enterTemple();
 // Build the hall's shaders while the globe plays, so the hand-over doesn't stutter.

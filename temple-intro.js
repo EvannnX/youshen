@@ -42,7 +42,7 @@ const STAR_COUNT = 1400;
 const MARK_RADIUS = .0011;
 const PROMPT_DELAY = .5; // seconds of silence-locked waiting before asking for a touch
 const IDLE_TURN = .012; // rad/s while waiting
-const LOAD_TIMEOUT_MS = 8000;
+const LOAD_TIMEOUT_MS = 45000; // a hosted site on a slow line still gets its opening shot
 
 const GLOBE_VERTEX = /* glsl */`
   varying vec2 vUv; varying vec3 vNormal; varying vec3 vView;
@@ -183,14 +183,17 @@ function arrivesBy(altitude, [high, low]) {
  * @param {boolean} options.reducedMotion skips the shot entirely
  * @param {Promise<void>} options.soundReady resolves once the browser allows sound;
  *        the shot holds on the Earth until then so it never plays silent
+ * @param {() => void} [options.onLoaded] called once the map has loaded, failed, or is not needed
  * @param {(name: 'start'|'stage'|'mark'|'dive'|'arrive', beat?: object) => void} options.onCue
  */
-export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCue }) {
+export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCue, onLoaded = () => {} }) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#080000');
   const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, .1, 60);
   const overlay = buildOverlay(ui);
   const { veil, label, prompt } = overlay;
+  // Static first frame from the page itself; the live globe takes over beneath it.
+  const poster = document.getElementById('introPoster');
   const timeline = buildTimeline();
   const beat = { travel: timeline.end, dive: DIVE.seconds };
   const target = onGlobe(FUZHOU.lon, FUZHOU.lat);
@@ -200,13 +203,13 @@ export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCu
   soundReady.then(() => { state.hasSound = true; });
   const cue = (name) => { if (!state.cued.has(name)) { state.cued.add(name); onCue(name.split(':')[0], beat); } };
   document.body.classList.toggle('globe-intro', state.active);
-  if (!state.active) { veil.remove(); label.remove(); prompt.remove(); }
+  if (!state.active) { veil.remove(); label.remove(); prompt.remove(); poster?.remove(); }
 
   function finish() {
     if (!state.active) return;
     state.active = false;
     document.body.classList.remove('globe-intro');
-    label.remove(); prompt.remove();
+    label.remove(); prompt.remove(); poster?.remove();
     cue('arrive');
     // The temple rises out of the black the dive ended on.
     veil.style.opacity = 1;
@@ -262,8 +265,8 @@ export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCu
   if (state.active) {
     const timeout = setTimeout(() => { if (!state.ready) finish(); }, LOAD_TIMEOUT_MS);
     load().catch((error) => { console.error('Globe intro unavailable, entering the temple directly', error); finish(); })
-      .finally(() => clearTimeout(timeout));
-  }
+      .finally(() => { clearTimeout(timeout); onLoaded(); });
+  } else onLoaded();
 
   const toScreen = (point) => {
     const projected = point.clone().project(camera);
@@ -301,6 +304,10 @@ export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCu
 
   function update(dt) {
     if (!state.active || !state.ready) return;
+    if (poster && !poster.classList.contains('is-leaving')) {
+      poster.classList.add('is-leaving');
+      poster.addEventListener('transitionend', () => poster.remove(), { once: true });
+    }
     if (state.hasSound) { state.time += dt; cue('start'); }
     else state.waited += dt;
     prompt.classList.toggle('is-visible', !state.hasSound && state.waited > PROMPT_DELAY);

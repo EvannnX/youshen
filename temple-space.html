@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080000">
   <title>神殿</title>
+  <link rel="preload" as="image" href="assets/intro/poster.jpg" fetchpriority="high">
+  <style>
+    /* The opening shot's first frame, shown at once while the 3D engine downloads. */
+    .intro-poster { position: fixed; inset: 0; pointer-events: none; background: #080000 url(assets/intro/poster.jpg) center / auto 100% no-repeat; animation: intro-poster-in 2.4s ease backwards; transition: opacity 1.4s ease; }
+    .intro-poster.is-leaving { animation: none; opacity: 0; }
+    @keyframes intro-poster-in { from { opacity: 0; } }
+    /* Hall controls stay out of the opening shot. */
+    .intro-poster ~ .location, .intro-poster ~ .dock, .intro-poster ~ .move-pad, .intro-poster ~ .topbar #helpOpen { visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) { .intro-poster { display: none; } }
+  </style>
+  <link rel="preload" as="image" href="assets/intro/earth-night.jpg" crossorigin fetchpriority="high">
+  <link rel="preload" as="image" href="assets/intro/china-night.jpg" crossorigin fetchpriority="high">
+  <link rel="preload" as="image" href="assets/intro/fujian-night.jpg" crossorigin fetchpriority="high">
+  <link rel="preload" as="fetch" href="assets/intro/geo.json" crossorigin fetchpriority="high">
   <link rel="stylesheet" href="temple-space.css?v=original-1">
   <link rel="stylesheet" href="temple-audio.css?v=20261009-1">
   <link rel="stylesheet" href="temple-minimal.css">
@@ -13,12 +27,16 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
   <link rel="stylesheet" href="temple-theme.css?v=20261111-clean">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+  <link rel="modulepreload" href="assets/vendor/three/three.module.js">
+  <link rel="modulepreload" href="temple-space.js?v=20261116-poster">
+  <link rel="modulepreload" href="temple-intro.js?v=20261116-poster">
 </head>
 <body>
   <audio id="templeAudio" preload="auto" loop playsinline>
     <source src="assets/audio/temple-ambient.m4a" type="audio/mp4">
   </audio>
   <div id="scene" aria-label="可交互的游神三维展厅"></div>
+  <div class="intro-poster" id="introPoster" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
   <header class="topbar">
     <a href="index.html" class="brand" aria-label="游神首页"><span class="cn">游神</span><span class="en">YÓUSHÉN</span></a>
@@ -33,7 +51,7 @@
   <div id="fatal" class="fatal" hidden><h2>暂时无法开启三维神殿</h2><p id="fatalMessage">请使用支持 WebGL 的浏览器访问。</p><a href="gallery.html">前往神像馆</a></div>
   <noscript><div class="fatal">请启用 JavaScript，或<a href="gallery.html">前往神像馆</a>。</div></noscript>
   <script type="module">
-    import('./temple-space.js?v=20261115-soffit').catch(error => {
+    import('./temple-space.js?v=20261116-poster').catch(error => {
       console.error(error);
       document.getElementById('fatal').hidden = false;
       if (location.protocol === 'file:') document.getElementById('fatalMessage').textContent = new URLSearchParams(location.search).get('lang') === 'en'
