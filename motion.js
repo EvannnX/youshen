@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { PoseTracker, POSE_CONNECTIONS } from './src/pose/PoseTracker.js?v=20261110-hands';
 import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20261110-1';
-import { HumanoidRetargeter } from './src/avatar/HumanoidRetargeter.js?v=20261110-hands';
+import { HumanoidRetargeter } from './src/avatar/HumanoidRetargeter.js?v=20261201-upright';
 import { RETARGET_OPTIONS } from './src/avatar/retargetConfig.js?v=20261110-1';
-import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261110-2';
+import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261201-lang';
 import { computeFacingYaw } from './src/avatar/avatarFacing.js?v=20261110-2';
-import { demoLandmarks } from './src/sim/DemoPoseGenerator.js?v=20261111-guide';
+import { demoLandmarks } from './src/sim/DemoPoseGenerator.js?v=20261201-upright';
+import { applyLanguage, deityName, otherLanguage, readLanguage, storeLanguage, translate } from './motion-i18n.js?v=20261201-lang';
 
 // 顶塔骨 — museum-style flow: the deity is already standing on the stage,
 // the visitor picks a name, presses 顶起, and their body drives the figure.
@@ -20,7 +21,10 @@ const DEMO_SCALE = .44;
 const DEMO_HIP_Y = .55;
 const DEMO_HEAD_RADIUS = .09; // metres
 const FIRST_BODY_LANDMARK = 11; // lower indices are face points
+const DEMO_LEGS_UNTRACKED = Object.fromEntries([25, 26, 27, 28, 29, 30, 31, 32].map((index) => [index, false])); // knees, ankles, heels, toes
 const MAX_PIXEL_RATIO = 2;
+const MODEL_LOADING = 'loading';
+const MODEL_ERROR = 'error';
 const CAMERA_DISTANCE = 4.9;
 // Narrower stages pull the camera back so outstretched arms stay in frame.
 const MIN_FULL_WIDTH_ASPECT = 0.96;
@@ -36,6 +40,7 @@ const els = {
  carryButton: document.getElementById('carryButton'),
  demoCanvas: document.getElementById('demoCanvas'),
  cameraPane: document.getElementById('cameraPane'),
+ langSwitch: document.getElementById('langSwitch'),
 };
 
 const poseCtx = els.poseCanvas.getContext('2d');
@@ -69,12 +74,19 @@ const state = {
  isStarting: false,
  isTracking: null,
  loadToken: 0,
+ lang: readLanguage(),
+ // Message keys, not text, so a language switch can re-render them.
+ statusKey: '',
+ modelStatus: '',
 };
 
 init();
 
 function init() {
+ applyLanguage(state.lang);
  renderDeityChoices();
+ els.langSwitch.addEventListener('click', switchLanguage);
+ window.addEventListener('hashchange', () => setLanguage(readLanguage()));
  els.carryButton.addEventListener('click', startCarrying);
  window.addEventListener('resize', resizeCanvases);
  resizeCanvases();
@@ -82,12 +94,29 @@ function init() {
  loadAvatar(state.selectedIndex);
 }
 
+// ------------------------------------------------------------ language
+function switchLanguage(event) {
+ event.preventDefault();
+ setLanguage(otherLanguage(state.lang));
+}
+
+// Swaps the words in place: the figure, the camera and the selection carry on.
+function setLanguage(lang) {
+ if (lang === state.lang) return;
+ state.lang = lang;
+ storeLanguage(lang);
+ applyLanguage(lang);
+ renderDeityChoices();
+ renderStatus();
+ renderModelStatus();
+}
+
 // ------------------------------------------------------------ deity choice
 function renderDeityChoices() {
  els.deityChoices.replaceChildren(...DEITIES.map((deity, index) => {
  const button = document.createElement('button');
  button.type = 'button';
- button.textContent = deity.name;
+ button.textContent = deityName(state.lang, deity);
  button.setAttribute('aria-pressed', String(index === state.selectedIndex));
  button.addEventListener('click', () => selectDeity(index));
  return button;
@@ -107,7 +136,7 @@ async function loadAvatar(index) {
  const deity = DEITIES[index];
  state.retargeter = null;
  clearAvatar();
- setModelStatus(deity.name);
+ setModelStatus(MODEL_LOADING);
 
  try {
  const loader = new AvatarLoader({ modelUrl: new URL(deity.modelUrl, import.meta.url).href, targetHeight: AVATAR_HEIGHT });
@@ -124,7 +153,7 @@ async function loadAvatar(index) {
  setModelStatus('');
  } catch (error) {
  console.error(`Failed to load deity model: ${deity.modelUrl}`, error);
- if (token === state.loadToken) setModelStatus('神像暂时无法显示');
+ if (token === state.loadToken) setModelStatus(MODEL_ERROR);
  }
 }
 
@@ -153,7 +182,7 @@ async function startCarrying() {
  console.error('Camera or pose model failed to start', error);
  state.poseTracker?.stopCamera();
  state.poseTracker = null;
- setStatus(getCameraErrorMessage(error));
+ setStatus(getCameraErrorKey(error));
  } finally {
  state.isStarting = false;
  els.page.classList.remove('is-starting');
@@ -166,11 +195,11 @@ function matchCameraAspect() {
  if (videoWidth && videoHeight) els.cameraPane.style.aspectRatio = `${videoWidth} / ${videoHeight}`;
 }
 
-function getCameraErrorMessage(error) {
- if (error?.name === 'NotAllowedError') return '需要允许使用摄像头';
- if (error?.name === 'NotFoundError') return '没有找到摄像头';
- if (error?.name === 'NotReadableError') return '摄像头正被其他程序使用';
- return '摄像头暂时无法开启';
+function getCameraErrorKey(error) {
+ if (error?.name === 'NotAllowedError') return 'cameraDenied';
+ if (error?.name === 'NotFoundError') return 'cameraMissing';
+ if (error?.name === 'NotReadableError') return 'cameraBusy';
+ return 'cameraFailed';
 }
 
 // ------------------------------------------------------------ loop
@@ -192,14 +221,16 @@ function driveFromCamera(timestamp) {
  // Only speak up when the visitor needs to do something.
  if (hasBody !== state.isTracking) {
  state.isTracking = hasBody;
- setStatus(hasBody || !state.retargeter ? '' : '退后两步，让上半身入镜');
+ setStatus(hasBody || !state.retargeter ? '' : 'stepBack');
  }
 }
 
 // ------------------------------------------------------------ demo
 function playDemo(timestamp) {
  const landmarks = demoLandmarks(timestamp / 1000);
- state.retargeter?.update(landmarks, {}, timestamp);
+ // The demo only moves its arms. Its leg points are marked unreliable so the deity keeps the
+ // stance it was sculpted in, with both feet level, instead of being posed from a stick figure.
+ state.retargeter?.update(landmarks, DEMO_LEGS_UNTRACKED, timestamp);
  drawDemoFigure(landmarks);
 }
 
@@ -266,10 +297,23 @@ function pixelRatio() {
  return Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
 }
 
-function setStatus(text) {
- els.status.textContent = text;
+function setStatus(key) {
+ state.statusKey = key;
+ renderStatus();
 }
 
-function setModelStatus(text) {
- els.modelStatus.textContent = text;
+function renderStatus() {
+ els.status.textContent = state.statusKey ? translate(state.lang, state.statusKey) : '';
+}
+
+function setModelStatus(modelStatus) {
+ state.modelStatus = modelStatus;
+ renderModelStatus();
+}
+
+// While a figure loads, its name stands in for it.
+function renderModelStatus() {
+ if (state.modelStatus === MODEL_LOADING) els.modelStatus.textContent = deityName(state.lang, DEITIES[state.selectedIndex]);
+ else if (state.modelStatus === MODEL_ERROR) els.modelStatus.textContent = translate(state.lang, 'modelError');
+ else els.modelStatus.textContent = '';
 }

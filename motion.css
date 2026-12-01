@@ -142,6 +142,35 @@
     color: var(--vermilion);
 }
 
+/* ---- English: Latin text needs less tracking and a little more room ---- */
+:lang(en) .motion-intro {
+    width: clamp(232px, 26vw, 340px);
+}
+
+:lang(en) .motion-title {
+    font-size: clamp(30px, 3.4vw, 50px);
+    letter-spacing: 0.01em;
+}
+
+:lang(en) .motion-text {
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+}
+
+:lang(en) .deity-choices {
+    gap: 0 clamp(16px, 1.8vw, 28px);
+}
+
+:lang(en) .deity-choices button {
+    font-size: clamp(13px, 1.05vw, 16px);
+    letter-spacing: 0.02em;
+}
+
+:lang(en) .motion-enter {
+    text-indent: 0.12em;
+    letter-spacing: 0.12em;
+}
+
 /* ---- performer and action ---- */
 .motion-action {
     position: relative;
@@ -255,6 +284,14 @@
     .deity-choices button {
         padding: 4px 0;
         font-size: 16px;
+    }
+
+    :lang(en) .motion-intro {
+        width: auto;
+    }
+
+    :lang(en) .deity-choices button {
+        font-size: 14px;
     }
 
     .motion-action {

@@ -9,7 +9,7 @@
  <meta name="description" content="站到神像前，用你的身体顶起一尊数字塔骨。" />
 
  <link rel="stylesheet" href="style.css?v=20261111-clean" />
- <link rel="stylesheet" href="motion.css?v=20261201-stage" />
+ <link rel="stylesheet" href="motion.css?v=20261201-lang" />
  <script type="importmap">
  {
  "imports": {
@@ -38,24 +38,24 @@
 <body>
 
  <header class="site-nav scrolled" id="siteNav">
- <a class="nav-logo" href="index.html">
- <span class="cn">游神</span>
- <span class="en">YÓUSHÉN</span>
+ <a class="nav-logo" href="index.html" data-link="home">
+ <span class="cn" data-i18n="logoMain">游神</span>
+ <span class="en" data-i18n="logoSub">YÓUSHÉN</span>
  </a>
  <nav class="nav-links">
-            <a href="history.html">历史</a>
-            <a href="deities.html">神明</a>
-            <a href="procession.html">游行</a>
-            <a href="gallery.html">神像馆</a>
-            <a href="temple-3d-guide.html">进入神殿</a>
+            <a href="history.html" data-link="history" data-i18n="navHistory">历史</a>
+            <a href="deities.html" data-link="deities" data-i18n="navDeities">神明</a>
+            <a href="procession.html" data-link="procession" data-i18n="navProcession">游行</a>
+            <a href="gallery.html" data-link="gallery" data-i18n="navGallery">神像馆</a>
+            <a href="temple-3d-guide.html" data-link="temple" data-i18n="navTemple">进入神殿</a>
             <a href="motion.html" class="nav-cta nav-active">顶塔骨</a>
-            <a href="en/index.html">EN</a>
+            <a href="#en" id="langSwitch" data-i18n="langSwitch">EN</a>
         </nav>
  </header>
 
  <main class="motion-page" id="motionPage">
  <!-- The deity fills the room; everything else sits along the bottom edge. -->
- <section class="motion-stage" aria-label="神将">
+ <section class="motion-stage" aria-label="神将" data-i18n-label="stageLabel">
  <canvas id="rigCanvas"></canvas>
  <p class="motion-model-status" id="modelStatus" aria-live="polite"></p>
 
@@ -66,21 +66,21 @@
  </section>
 
  <div class="motion-intro">
- <h1 class="motion-title">顶塔骨</h1>
- <p class="motion-text">塔骨是竹编的神将身躯。游神时，人钻进去，顶着它走。在这里，镜头看着你，神将跟着你。</p>
- <nav class="deity-choices" id="deitySelector" aria-label="选择神明"></nav>
+ <h1 class="motion-title" data-i18n="title">顶塔骨</h1>
+ <p class="motion-text" data-i18n="intro">塔骨是竹编的神将身躯。游神时，人钻进去，顶着它走。在这里，镜头看着你，神将跟着你。</p>
+ <nav class="deity-choices" id="deitySelector" aria-label="选择神明" data-i18n-label="choicesLabel"></nav>
  </div>
 
  <!-- Before the camera is on: a figure performs, and the deity follows it. -->
  <div class="motion-action">
  <canvas class="motion-demo" id="demoCanvas" aria-hidden="true"></canvas>
- <button class="motion-enter" id="carryButton" type="button">顶起</button>
+ <button class="motion-enter" id="carryButton" type="button" data-i18n="carry">顶起</button>
  </div>
 
  <p class="motion-status" id="motionStatus" aria-live="polite"></p>
  </main>
 
- <script type="module" src="motion.js?v=20261201-stage2"></script>
+ <script type="module" src="motion.js?v=20261201-lang"></script>
 </body>
 
 </html>
