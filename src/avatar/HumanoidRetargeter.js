@@ -585,11 +585,14 @@ export class HumanoidRetargeter {
         if (leftShoulder && rightShoulder && leftHip && rightHip) {
             const shoulderCenter = midpoint(leftShoulder, rightShoulder);
             const hipCenter = midpoint(leftHip, rightHip);
-            return basisFromAxes(
-                rightShoulder.clone().sub(leftShoulder),
-                shoulderCenter.clone().sub(hipCenter),
-                this.options.avatarForward
-            );
+            // Sculpted figures rarely stand perfectly square: a torso that leans a few degrees to
+            // one side would tilt this frame, and every limb with it (one leg splays out, the other
+            // tucks in). Take the sideways lean out of the spine so the frame stands upright.
+            const across = rightShoulder.clone().sub(leftShoulder);
+            const levelAcross = safeNormalize(new THREE.Vector3(across.x, 0, across.z), new THREE.Vector3(1, 0, 0));
+            const spine = shoulderCenter.clone().sub(hipCenter);
+            spine.sub(levelAcross.clone().multiplyScalar(spine.dot(levelAcross)));
+            return basisFromAxes(across, spine, this.options.avatarForward);
         }
 
         const rootQuaternion = new THREE.Quaternion();

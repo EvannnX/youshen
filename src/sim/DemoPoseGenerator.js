@@ -82,7 +82,9 @@ const RIGHT = { shoulder: P.rightShoulder, elbow: P.rightElbow, wrist: P.rightWr
  */
 export function demoLandmarks(timeSeconds) {
     const time = timeSeconds % DEMO_SECONDS;
-    const standing = walkingBodyPose(0, undefined, { ...DEFAULT_GAIT, armSwing: 0 });
+    // Phase 0 of the walk bends the leading knee more than the other (kneeSwing), which left the
+    // figure standing with one foot ahead of the other. With no swing both legs are the same.
+    const standing = walkingBodyPose(0, undefined, { ...DEFAULT_GAIT, armSwing: 0, kneeSwing: 0 });
     const withLeft = placeArm(standing, 1, LEFT, armAt(time, 0));
     return toMediaPipeWorld(placeArm(withLeft, -1, RIGHT, armAt(time, 1)));
 }
