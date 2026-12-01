@@ -1,34 +1,32 @@
 /* ========================================
    游神 YÓUSHÉN — 顶塔骨
-   Museum-style stage: the deity stands in the middle, names below it,
-   one action. Typography follows temple-entry.css (plain serif text,
-   no boxes, vermilion only for the action and hover).
+   The deity fills the room. Title, two sentences and the names sit at the
+   bottom left (like the home hero); the performer and the one action sit at
+   the bottom right. Plain serif text, no boxes, vermilion only for the
+   action and hover.
    ======================================== */
 
 .motion-page {
+    --edge: clamp(24px, 4vw, 64px);
+    --foot: clamp(32px, 7vh, 72px);
+    --nav-height: 72px;
+    position: relative;
     height: 100svh;
-    min-height: 560px;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    padding: 96px clamp(24px, 6vw, 56px) clamp(32px, 6vh, 56px);
+    min-height: 520px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: var(--nav-height) var(--edge) var(--foot);
+    overflow: hidden;
     background: var(--bg);
     color: var(--text);
     font-family: var(--serif-cn);
 }
 
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-}
-
 /* ---- stage ---- */
 .motion-stage {
-    position: relative;
-    min-height: 0;
+    position: absolute;
+    inset: var(--nav-height) 0 0;
 }
 
 .motion-stage > canvas {
@@ -39,11 +37,12 @@
     display: block;
 }
 
-.motion-model-status {
+.motion-page .motion-model-status {
     position: absolute;
     inset: 50% 0 auto;
     margin: 0;
     transform: translateY(-50%);
+    background: none;
     text-align: center;
     color: var(--text-faint);
     font-size: 14px;
@@ -52,12 +51,13 @@
 }
 
 /* Visitor's own camera: the full frame, uncropped, so you can see yourself
-   without stepping far back. Aspect ratio is set from the stream in JS. */
+   without stepping far back. Aspect ratio is set from the stream in JS.
+   It appears where the performer stood. */
 .motion-page .motion-camera {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    width: clamp(240px, 30vw, 460px);
+    right: var(--edge);
+    bottom: var(--foot);
+    width: clamp(220px, 26vw, 420px);
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: transparent;
@@ -94,24 +94,42 @@
     filter: brightness(0.92);
 }
 
-/* ---- names ---- */
+/* ---- title, text, names ---- */
+.motion-intro {
+    position: relative;
+    z-index: 1;
+    width: clamp(196px, 23vw, 320px);
+}
+
+.motion-title {
+    margin: 0;
+    font: 400 clamp(38px, 4.6vw, 68px)/1.15 var(--serif-cn);
+    letter-spacing: 0.06em;
+}
+
+.motion-text {
+    margin: clamp(12px, 2.2vh, 22px) 0 clamp(18px, 4vh, 40px);
+    color: var(--text-muted);
+    font-size: clamp(12px, 1vw, 14px);
+    line-height: 2;
+    letter-spacing: 0.04em;
+    transition: opacity 0.6s ease;
+}
+
 .deity-choices {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2px clamp(12px, 2.4vw, 36px);
-    max-width: 1080px;
-    margin: 0 auto;
-    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 clamp(20px, 2.6vw, 44px);
 }
 
 .deity-choices button {
     border: 0;
     background: none;
-    padding: 8px;
-    color: var(--text-muted);
-    font: 400 21px/1.5 var(--serif-cn);
-    letter-spacing: 0.12em;
+    padding: clamp(3px, 0.7vh, 7px) 0;
+    color: var(--text-faint);
+    font: 400 clamp(15px, 1.3vw, 19px)/1.6 var(--serif-cn);
+    letter-spacing: 0.14em;
+    text-align: left;
     cursor: pointer;
     transition: color 0.2s ease;
 }
@@ -124,21 +142,30 @@
     color: var(--vermilion);
 }
 
-/* ---- action ---- */
+/* ---- performer and action ---- */
 .motion-action {
+    position: relative;
+    z-index: 1;
     display: grid;
     justify-items: center;
-    gap: 4px;
-    padding-top: 12px;
+    transition: opacity 0.6s ease;
+}
+
+.motion-demo {
+    display: block;
+    width: clamp(104px, 11vw, 168px);
+    aspect-ratio: 4 / 5;
 }
 
 .motion-enter {
     border: 0;
     background: none;
-    padding: 12px;
+    padding: 10px 12px 0;
+    /* Trailing letter-spacing would push the word off the figure's axis. */
+    text-indent: 0.36em;
     color: var(--vermilion);
-    font: 400 20px/1.5 var(--serif-cn);
-    letter-spacing: 0.3em;
+    font: 400 clamp(20px, 1.8vw, 26px)/1.5 var(--serif-cn);
+    letter-spacing: 0.36em;
     cursor: pointer;
     transition: color 0.2s ease, opacity 0.2s ease;
 }
@@ -152,111 +179,98 @@
     cursor: progress;
 }
 
-.motion-page.is-live .motion-enter {
+.motion-page.is-live .motion-action,
+.motion-page.is-live .motion-text {
+    opacity: 0;
     visibility: hidden;
 }
 
+/* Speaks only when the visitor needs to do something. */
 .motion-status {
-    min-height: 1.8em;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 12px;
     margin: 0;
+    text-align: center;
     color: var(--text-muted);
     font-size: 13px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
+    pointer-events: none;
 }
 
 .deity-choices button:focus-visible,
 .motion-enter:focus-visible {
     outline: 2px solid var(--vermilion);
-    outline-offset: 8px;
+    outline-offset: 6px;
 }
 
-@media (max-width: 600px) {
+/* ---- narrow: the deity on top, names and the action stacked below ---- */
+@media (max-width: 700px) {
     .motion-page {
-        padding: 84px 24px 32px;
+        --nav-height: 64px;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        justify-items: center;
+        align-items: stretch;
+        padding-bottom: 40px;
     }
 
-    .deity-choices {
-        gap: 0 14px;
-    }
-
-    .deity-choices button {
-        font-size: 17px;
-        padding: 6px 4px;
+    .motion-stage {
+        position: relative;
+        inset: auto;
+        justify-self: stretch;
+        margin: 0 calc(-1 * var(--edge));
     }
 
     .motion-page .motion-camera {
-        width: 52vw;
+        right: var(--edge);
+        bottom: 0;
+        width: 46vw;
+    }
+
+    .motion-intro {
+        width: auto;
+        padding-top: 12px;
+    }
+
+    .motion-title,
+    .motion-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .deity-choices {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 16px;
+    }
+
+    .deity-choices button {
+        padding: 4px 0;
+        font-size: 16px;
+    }
+
+    .motion-action {
+        position: static;
+    }
+
+    .motion-demo {
+        position: absolute;
+        top: calc(var(--nav-height) + 8px);
+        left: var(--edge);
+        width: 22vw;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .motion-page * {
         transition: none !important;
-    }
-}
-
-/* ---- guide: a performer and two sentences, gone once the camera is on ---- */
-.motion-guide {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: min(300px, 26vw);
-    transform: translateY(-50%);
-    transition: opacity 0.6s ease;
-}
-
-.motion-guide canvas {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-}
-
-.motion-guide-caption {
-    margin: 4px 0 20px;
-    color: var(--vermilion);
-    font-size: 12px;
-    letter-spacing: 0.2em;
-}
-
-.motion-guide-text {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 14px;
-    line-height: 2.1;
-    letter-spacing: 0.04em;
-}
-
-.motion-how {
-    margin: 0;
-    max-width: 44em;
-    text-wrap: balance;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 13px;
-    line-height: 1.9;
-    letter-spacing: 0.08em;
-}
-
-.motion-page.is-live .motion-guide,
-.motion-page.is-live .motion-how {
-    opacity: 0;
-    visibility: hidden;
-}
-
-@media (max-width: 760px) {
-    .motion-guide {
-        top: 0;
-        width: 30vw;
-        transform: none;
-    }
-
-    .motion-guide-caption {
-        margin: 2px 0 0;
-        font-size: 10px;
-        letter-spacing: 0.08em;
-    }
-
-    .motion-guide-text {
-        display: none;
     }
 }

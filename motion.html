@@ -9,7 +9,7 @@
  <meta name="description" content="站到神像前，用你的身体顶起一尊数字塔骨。" />
 
  <link rel="stylesheet" href="style.css?v=20261111-clean" />
- <link rel="stylesheet" href="motion.css?v=20261111-guide2" />
+ <link rel="stylesheet" href="motion.css?v=20261201-stage" />
  <script type="importmap">
  {
  "imports": {
@@ -54,18 +54,10 @@
  </header>
 
  <main class="motion-page" id="motionPage">
- <h1 class="visually-hidden">顶塔骨</h1>
-
- <section class="motion-stage" aria-label="顶塔骨">
+ <!-- The deity fills the room; everything else sits along the bottom edge. -->
+ <section class="motion-stage" aria-label="神将">
  <canvas id="rigCanvas"></canvas>
  <p class="motion-model-status" id="modelStatus" aria-live="polite"></p>
-
- <!-- Before the camera is on: a figure performs, and the deity follows it. -->
- <aside class="motion-guide" id="motionGuide">
- <canvas id="demoCanvas" aria-hidden="true"></canvas>
- <p class="motion-guide-caption">示范 · 人怎么动，神将就怎么动</p>
- <p class="motion-guide-text">塔骨是竹编的神将身躯。游神时，人钻进去，顶着它走——这叫顶塔骨。在这里，镜头看着你，神将跟着你。</p>
- </aside>
 
  <div class="motion-camera" id="cameraPane" aria-hidden="true">
  <video id="cameraVideo" playsinline muted></video>
@@ -73,16 +65,22 @@
  </div>
  </section>
 
+ <div class="motion-intro">
+ <h1 class="motion-title">顶塔骨</h1>
+ <p class="motion-text">塔骨是竹编的神将身躯。游神时，人钻进去，顶着它走。在这里，镜头看着你，神将跟着你。</p>
  <nav class="deity-choices" id="deitySelector" aria-label="选择神明"></nav>
-
- <div class="motion-action">
- <p class="motion-how" id="motionHow">点“顶起”，允许摄像头，退后两步让上半身入镜，然后抬手、挥手、作揖</p>
- <button class="motion-enter" id="carryButton" type="button">顶起</button>
- <p class="motion-status" id="motionStatus" aria-live="polite"></p>
  </div>
+
+ <!-- Before the camera is on: a figure performs, and the deity follows it. -->
+ <div class="motion-action">
+ <canvas class="motion-demo" id="demoCanvas" aria-hidden="true"></canvas>
+ <button class="motion-enter" id="carryButton" type="button">顶起</button>
+ </div>
+
+ <p class="motion-status" id="motionStatus" aria-live="polite"></p>
  </main>
 
- <script type="module" src="motion.js?v=20261111-guide2"></script>
+ <script type="module" src="motion.js?v=20261201-stage2"></script>
 </body>
 
 </html>

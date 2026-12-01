@@ -21,6 +21,9 @@ const DEMO_HIP_Y = .55;
 const DEMO_HEAD_RADIUS = .09; // metres
 const FIRST_BODY_LANDMARK = 11; // lower indices are face points
 const MAX_PIXEL_RATIO = 2;
+const CAMERA_DISTANCE = 4.9;
+// Narrower stages pull the camera back so outstretched arms stay in frame.
+const MIN_FULL_WIDTH_ASPECT = 0.96;
 
 const els = {
  page: document.getElementById('motionPage'),
@@ -41,7 +44,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x080000);
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-camera.position.set(0, 0.04, 4.9);
+camera.position.set(0, 0.04, CAMERA_DISTANCE);
 camera.lookAt(0, 0.02, 0);
 
 const renderer = new THREE.WebGLRenderer({ canvas: els.rigCanvas, antialias: true, alpha: false });
@@ -189,7 +192,7 @@ function driveFromCamera(timestamp) {
  // Only speak up when the visitor needs to do something.
  if (hasBody !== state.isTracking) {
  state.isTracking = hasBody;
- setStatus(hasBody || !state.retargeter ? '' : '请站到镜头前');
+ setStatus(hasBody || !state.retargeter ? '' : '退后两步，让上半身入镜');
  }
 }
 
@@ -247,6 +250,7 @@ function resizeCanvases() {
  const height = Math.max(Math.floor(stage.height), 1);
  renderer.setSize(width, height, false);
  camera.aspect = width / height;
+ camera.position.z = CAMERA_DISTANCE * Math.max(1, MIN_FULL_WIDTH_ASPECT / camera.aspect);
  camera.updateProjectionMatrix();
 
  const pane = els.poseCanvas.parentElement.getBoundingClientRect();

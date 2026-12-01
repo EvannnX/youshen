@@ -117,7 +117,7 @@ async function loadDeity(index) {
             h.visible = els.collider.checked;
             scene.add(h);
         });
-        els.status.textContent = `${deity.name} · 同一组模拟关键点同时驱动左右两尊`;
+        els.status.textContent = `${deity.name}：同一组模拟关键点同时驱动左右两尊`;
     } catch (error) {
         console.error('Failed to load deity model for simulation', error);
         els.status.textContent = '模型加载失败，请确认通过本地服务器打开页面（见控制台）';
