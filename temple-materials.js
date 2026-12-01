@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { fbm, makeCanvas, normalMapFromHeight, seededRandom } from './temple-texture-tools.js?v=20261116-poster';
+import { fbm, makeCanvas, normalMapFromHeight, seededRandom } from './temple-texture-tools.js?v=20261119-vr';
 
 // Temple surface materials.
 //
@@ -45,7 +45,8 @@ const UV_VERTEX_CHUNK = /* glsl */`
   vec2 templeUv = templeN.y > 0.5 ? templeP.xz : (templeN.x > templeN.z ? templeP.zy : templeP.xy);
   #ifdef TEMPLE_MAP_COLUMN
     // Wrap the shaft by its circumference instead of projecting through it.
-    if (templeN.y <= 0.5) templeUv = vec2(uv.x * 6.2832 * length(templeM[0].xyz), templeP.y);
+    // The scan's grain runs along u, so u follows the shaft's height.
+    if (templeN.y <= 0.5) templeUv = vec2(templeP.y, uv.x * 6.2832 * length(templeM[0].xyz));
   #endif
   templeUv *= templeUvScale;
   #ifdef USE_MAP
@@ -67,21 +68,30 @@ const UV_VERTEX_CHUNK = /* glsl */`
  * @param {'world'|'local'|'column'} options.mode
  *        world: static architecture; local: moving parts; column: cylinders
  * @param {number} options.grime 0..1 darkening where surfaces meet the floor
+ * @param {{ gain: number, strength: number }} [options.detail] use the colour map only for its
+ *        light-and-dark detail (wear, grain, flaking), coloured by the material's own colour
  */
-export function mapByMetres(material, { metres = 2, mode = 'world', grime = 0 } = {}) {
-  material.defines = { ...material.defines, [`TEMPLE_MAP_${mode.toUpperCase()}`]: '' };
+export function mapByMetres(material, { metres = 2, mode = 'world', grime = 0, detail = null } = {}) {
+  material.defines = { ...material.defines, [`TEMPLE_MAP_${mode.toUpperCase()}`]: '', ...(detail ? { TEMPLE_DETAIL: '' } : {}) };
   material.onBeforeCompile = (shader) => {
     shader.uniforms.templeUvScale = { value: 1 / metres };
     shader.uniforms.templeGrime = { value: grime };
+    shader.uniforms.templeDetail = { value: new THREE.Vector2(detail?.gain ?? 1, detail?.strength ?? 0) };
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nuniform float templeUvScale;\nvarying float vTempleHeight;')
       .replace('#include <project_vertex>', `#include <project_vertex>\n${UV_VERTEX_CHUNK}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float templeGrime;\nvarying float vTempleHeight;')
-      .replace('#include <map_fragment>', `#include <map_fragment>
+      .replace('#include <common>', '#include <common>\nuniform float templeGrime;\nuniform vec2 templeDetail;\nvarying float vTempleHeight;')
+      .replace('#include <map_fragment>', `
+        #ifdef TEMPLE_DETAIL
+          float templeLuma = dot(texture2D(map, vMapUv).rgb, vec3(.299, .587, .114)) * templeDetail.x;
+          diffuseColor.rgb *= mix(1.0, templeLuma, templeDetail.y);
+        #else
+          #include <map_fragment>
+        #endif
         diffuseColor.rgb *= mix(1.0 - templeGrime, 1.0, smoothstep(0.0, ${GRIME_HEIGHT}, vTempleHeight));`);
   };
-  material.customProgramCacheKey = () => `temple-map-${mode}`;
+  material.customProgramCacheKey = () => `temple-map-${mode}-${detail ? 'detail' : 'colour'}`;
   return material;
 }
 
@@ -92,15 +102,15 @@ export function remapped(material, options) {
 
 // ------------------------------------------------------------ scanned surfaces
 /** CC0 Poly Haven scan tinted to the hall's palette. */
-export function scannedMaterial(id, { color, metres = 2, normalStrength = .5, roughness = .9, grime = 0, mode = 'world' }) {
+export function scannedMaterial(id, { color, metres = 2, normalStrength = .5, roughness = .9, metalness = 0, grime = 0, mode = 'world', detail = null }) {
   const material = new THREE.MeshStandardMaterial({
-    color, roughness,
+    color, roughness, metalness,
     map: scan(id, 'color', true),
     normalMap: scan(id, 'normal'),
     roughnessMap: scan(id, 'roughness'),
     normalScale: new THREE.Vector2(normalStrength, normalStrength),
   });
-  return mapByMetres(material, { metres, grime, mode });
+  return mapByMetres(material, { metres, grime, mode, detail });
 }
 
 // ------------------------------------------------------------ dressed stone
@@ -170,101 +180,68 @@ export function stoneMaterial({ tiles = 0, metres = 2, color = '#ffffff', grime 
 }
 
 // ------------------------------------------------------------ painted timber
+// Each pigment is a colour laid over one scan of weathered, flaking paint on
+// timber: the scan supplies grain, cracks and wear; the pigment supplies hue.
+const PAINT_SCAN = 'wood_peeling_paint_weathered';
 const PIGMENTS = {
-  // base colour, undercoat that shows where the paint has flaked
-  timber: { base: [52, 35, 24], under: [34, 23, 16], roughness: .9, metalness: 0 },
-  vermilion: { base: [122, 32, 22], under: [70, 22, 15], roughness: .62, metalness: 0 },
-  jade: { base: [36, 60, 54], under: [30, 34, 28], roughness: .8, metalness: 0 },
-  gold: { base: [150, 112, 50], under: [86, 56, 26], roughness: .58, metalness: .55 },
-  tile: { base: [58, 58, 66], under: [36, 36, 42], roughness: .85, metalness: 0 },
+  timber: { color: '#4f3626', roughness: 1, metalness: 0, wear: .9 },
+  vermilion: { color: '#8f2a1c', roughness: .5, metalness: 0, wear: .5 },
+  jade: { color: '#2f5148', roughness: .7, metalness: 0, wear: .75 },
+  gold: { color: '#a67c38', roughness: .42, metalness: .55, wear: .5 },
+  tile: { color: '#5a5a66', roughness: 1, metalness: 0, wear: .8 },
 };
-const FLAKE_THRESHOLD = .7;
-const PAINT_METRES = 1.6;
+const PAINT_METRES = 2.4;
 const PAINT_GRIME = .45;
+const PAINT_LUMA_GAIN = 14; // brings the scan's mean brightness to about 1
 const pigmentCache = new Map();
 
-/** Lacquer or mineral paint over timber: mottled, crazed, flaking to the undercoat. */
-function pigmentTexture(kind) {
-  const { base, under } = PIGMENTS[kind];
-  const size = TEXTURE_SIZE / 2;
-  const random = seededRandom(7319);
-  const { canvas, ctx } = makeCanvas(size);
-  const pixels = ctx.createImageData(size, size);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const cloud = fbm(x, y, size, 4, 4);
-    const grain = fbm(x, y, size, 40, 2, 5); // stretched along the timber
-    const flake = fbm(x, y, size, 26, 3);
-    const worn = Math.min(1, Math.max(0, (flake - FLAKE_THRESHOLD) / .08));
-    const light = .7 + cloud * .42 + (grain - .5) * .16;
-    const at = (y * size + x) * 4;
-    for (let c = 0; c < 3; c++) pixels.data[at + c] = (base[c] * (1 - worn) + under[c] * worn) * light;
-    pixels.data[at + 3] = 255;
-  }
-  ctx.putImageData(pixels, 0, 0);
-  // Fine drying cracks along the grain.
-  for (let i = 0; i < 120; i++) {
-    const x = random() * size, y = random() * size, length = 10 + random() * 70;
-    ctx.strokeStyle = `rgba(12,8,6,${.1 + random() * .22})`;
-    ctx.lineWidth = .4 + random() * .7;
-    ctx.beginPath(); ctx.moveTo(x, y);
-    ctx.bezierCurveTo(x + 2, y + length * .3, x - 2, y + length * .7, x + 1, y + length);
-    ctx.stroke();
-  }
-  return tiling(new THREE.CanvasTexture(canvas), true);
-}
-
 /**
- * Aged painted surface (timber, vermilion lacquer, jade paint, worn gilt, roof tile).
+ * Aged painted surface (timber, vermilion lacquer, jade paint, worn gilt, roof ridge).
  * @param {'timber'|'vermilion'|'jade'|'gold'|'tile'} kind
  * @param {'world'|'local'|'column'} mode
  */
 export function agedTempleMaterial(kind, mode = 'world') {
   const key = `${kind}/${mode}`;
   if (pigmentCache.has(key)) return pigmentCache.get(key);
-  const grime = kind === 'gold' ? 0 : PAINT_GRIME;
-  const material = mode === 'world'
-    ? mapByMetres(new THREE.MeshStandardMaterial({
-      map: pigmentTexture(kind),
-      normalMap: scan('dark_wood', 'normal'),
-      roughnessMap: scan('dark_wood', 'roughness'),
-      normalScale: new THREE.Vector2(.35, .35),
-      roughness: PIGMENTS[kind].roughness, metalness: PIGMENTS[kind].metalness,
-    }), { metres: PAINT_METRES, grime })
-    : remapped(agedTempleMaterial(kind), { metres: PAINT_METRES, mode, grime });
+  const { color, roughness, metalness, wear } = PIGMENTS[kind];
+  const material = scannedMaterial(PAINT_SCAN, {
+    color, roughness, metalness, mode, metres: PAINT_METRES, normalStrength: .7,
+    grime: kind === 'gold' ? 0 : PAINT_GRIME,
+    detail: { gain: PAINT_LUMA_GAIN, strength: wear },
+  });
   pigmentCache.set(key, material);
   return material;
 }
 
+// ------------------------------------------------------------ exterior stone
+const PAVING_LUMA_GAIN = 13; // the scan is a very dark granite; see PAINT_LUMA_GAIN
+/** Square-cut grey stone paving for the plaza and terrace. */
+export const pavingMaterial = () => scannedMaterial('granite_tile', { color: '#6a6765', metres: 3.2, normalStrength: 1.2, roughness: 1, detail: { gain: PAVING_LUMA_GAIN, strength: 1 } });
+/** Coursed stone blocks for the terrace, stair and walls. */
+export const ashlarMaterial = (mode = 'world') => scannedMaterial('stone_tile_wall', { color: '#b0aba5', metres: 2.6, normalStrength: 1.3, roughness: 1, grime: .3, mode });
+
+// ------------------------------------------------------------ garden
+const LAWN_LUMA_GAIN = 4.1; // see PAINT_LUMA_GAIN
+/** Lawn at night: a scanned grass surface under a deep green. */
+export const lawnMaterial = () => scannedMaterial('leafy_grass', { color: '#2b4424', metres: 5, normalStrength: 1, roughness: 1, detail: { gain: LAWN_LUMA_GAIN, strength: 1 } });
+
 // ------------------------------------------------------------ glazed roof tile
-const ROOF_TILE = { ribs: 6, courses: 5, glaze: [124, 84, 34], shadow: [40, 26, 12] };
+const ROOF_TILE_TINT = '#e2bd92'; // warms the clay toward the ochre glaze of Fujian halls
 let roofTileCache = null;
 
 /**
- * Ochre-glazed pan-and-roll tiling. Uses the roof mesh's own UVs (u across the
- * roof, v down the slope), one repeat = ROOF_TILE.ribs ribs.
+ * Scanned clay barrel tiles. Uses the roof mesh's own UVs (u across the roof,
+ * v down the slope), so the rolls run from ridge to eave.
  */
 export function roofTileMaterial() {
   if (roofTileCache) return roofTileCache;
-  const size = TEXTURE_SIZE / 2;
-  const { canvas, ctx } = makeCanvas(size);
-  const pixels = ctx.createImageData(size, size);
-  const height = new Float32Array(size * size);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const rib = Math.abs(Math.sin(Math.PI * ROOF_TILE.ribs * x / size)) ** .6; // 0 in the gutter, 1 on the roll
-    const course = (y * ROOF_TILE.courses / size) % 1; // each tile laps the next
-    const relief = rib * .8 + course * .2;
-    const wear = fbm(x, y, size, 10, 3);
-    const light = (.35 + relief * .75) * (.75 + wear * .5);
-    const at = (y * size + x) * 4;
-    for (let c = 0; c < 3; c++) pixels.data[at + c] = Math.min(255, ROOF_TILE.shadow[c] + (ROOF_TILE.glaze[c] - ROOF_TILE.shadow[c]) * light);
-    pixels.data[at + 3] = 255;
-    height[y * size + x] = relief;
-  }
-  ctx.putImageData(pixels, 0, 0);
   roofTileCache = new THREE.MeshStandardMaterial({
-    map: tiling(new THREE.CanvasTexture(canvas), true),
-    normalMap: tiling(new THREE.CanvasTexture(normalMapFromHeight(height, size, 5))),
-    roughness: .48, metalness: .12, side: THREE.DoubleSide,
+    color: ROOF_TILE_TINT,
+    map: scan('clay_roof_tiles_02', 'color', true),
+    normalMap: scan('clay_roof_tiles_02', 'normal'),
+    roughnessMap: scan('clay_roof_tiles_02', 'roughness'),
+    normalScale: new THREE.Vector2(1.4, 1.4),
+    roughness: .55, metalness: 0, side: THREE.DoubleSide, // glazed
   });
   return roofTileCache;
 }

@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261116-poster';
+import { hall } from './temple-layout.js?v=20261119-vr';
 import { narration } from './temple-narration.js';
-import { agedTempleMaterial } from './temple-materials.js?v=20261116-poster';
-import { buildFacade } from './temple-facade.js?v=20261116-poster';
+import { agedTempleMaterial } from './temple-materials.js?v=20261119-vr';
+import { buildFacade } from './temple-facade.js?v=20261119-vr';
 
 const GATE_Z = 11.8;
+const BUILT_DOORWAY = { z: 12.45, half: 3.9, height: 8 }; // the modelled temple's door opening
 const LEAF = { width: 3.48, height: 6.4, thickness: .24 };
 const STUD_ROWS = [1.15, 2.0, 3.7, 4.55, 5.4]; // heights of the door-nail rows
 const STUDS_PER_ROW = 6;
@@ -23,7 +24,7 @@ const CAMERA_APPROACH = { distance: 14, seconds: 30, drop: 0 };
 const DOOR_SECONDS = 5;
 const PASSAGE_SECONDS = 10;
 const CLIMB_PORTION = .45; // share of the passage spent rising to hall level
-const EXTERIOR_FOG = .0032; // thin night air outside; the hall's own haze returns indoors
+export const EXTERIOR_FOG = .0032; // thin night air outside; the hall's own haze returns indoors
 const CAMERA_INSIDE = { y: 2.5, z: 3.8, pitch: -.04 };
 
 /** One door leaf: lacquered boards, rows of gilt door nails, a ring pull. */
@@ -57,20 +58,27 @@ function buildLeaf(hinge, side, box) {
 }
 
 // The doors share the hall's scene, so the camera crosses a real threshold.
-export function createEntrance({ scene, camera, box, cylinder, prop, surfaces, ui, reducedMotion, readiness, onPitch, onDoorsOpen, onComplete }) {
+export function createEntrance({ scene, camera, box, cylinder, prop, surfaces, exterior, ui, reducedMotion, readiness, onPitch, onDoorsOpen, onComplete }) {
   const timber = agedTempleMaterial('timber');
   const gold = agedTempleMaterial('gold');
   const gate = new THREE.Group(); scene.add(gate);
   gate.position.z = GATE_Z;
-  for (const side of [-1, 1]) {
-    box(gate, side * (hall.wallX + 3.5) / 2, 4, 0, hall.wallX - 3.5, 8, .65, surfaces.wall);
-    box(gate, side * 3.65, 3.3, 0, .25, 6.6, .7, timber);
-    box(gate, side * 3.65, 3.3, -.38, .07, 6.6, .07, gold);
+  // `exterior` is a temple that brings its own walls, doorway and lights:
+  // only the door leaves are hung here, sized to its opening.
+  if (exterior) {
+    gate.position.z = BUILT_DOORWAY.z;
+    gate.scale.set(BUILT_DOORWAY.half / 3.5, BUILT_DOORWAY.height / LEAF.height, 1);
+  } else {
+    for (const side of [-1, 1]) {
+      box(gate, side * (hall.wallX + 3.5) / 2, 4, 0, hall.wallX - 3.5, 8, .65, surfaces.wall);
+      box(gate, side * 3.65, 3.3, 0, .25, 6.6, .7, timber);
+      box(gate, side * 3.65, 3.3, -.38, .07, 6.6, .07, gold);
+    }
+    box(gate, 0, 7.25, 0, 7.5, 1.5, .8, timber);
+    box(gate, 0, 6.6, .48, 7.5, .12, .14, gold);
+    box(gate, 0, .11, 0, 7.05, .22, .5, surfaces.stone); // threshold sill
   }
-  box(gate, 0, 7.25, 0, 7.5, 1.5, .8, timber);
-  box(gate, 0, 6.6, .48, 7.5, .12, .14, gold);
-  box(gate, 0, .11, 0, 7.05, .22, .5, surfaces.stone); // threshold sill
-  const facade = buildFacade({ scene, box, cylinder, prop, surfaces });
+  const facade = exterior ?? buildFacade({ scene, box, cylinder, prop, surfaces });
   const hallFog = scene.fog.density;
   const setOutdoors = (amount) => {
     facade.setExterior(amount);

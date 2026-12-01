@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const ROOT = path.resolve('..'), PORT = 8768;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary', '.json': 'application/json', '.wasm': 'application/wasm' };
+const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(PORT);
+const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--use-angle=metal'] });
+const page = await browser.newPage();
+await page.goto(`http://localhost:${PORT}/temple-space.html`, { waitUntil: 'load' });
+await page.waitForFunction(() => window.templeShot, null, { timeout: 60000 });
+await page.evaluate(() => document.querySelector('.entrance-skip')?.click());
+await page.waitForFunction(() => window.templeShot.isSettled, null, { timeout: 240000, polling: 500 });
+await page.waitForTimeout(4000);
+const out = await page.evaluate((code) => new Function('t', code)(window.templeShot), process.argv[2]);
+console.log(JSON.stringify(out, (k, v) => typeof v === 'number' ? Math.round(v * 100) / 100 : v));
+await browser.close(); server.close();

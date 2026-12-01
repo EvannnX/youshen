@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { agedTempleMaterial } from './temple-materials.js?v=20261116-poster';
-import { addRidge, addRoofTier } from './temple-roof.js?v=20261116-poster';
+import { agedTempleMaterial } from './temple-materials.js?v=20261119-vr';
+import { addRoofTier } from './temple-roof.js?v=20261119-vr';
 
 // The night around the temple, kept in the site's black-and-cinnabar key:
 // a walled precinct with bell and drum towers, stone lanterns lining the way
@@ -15,15 +15,13 @@ const HILLS = [
 ];
 const CITY = { count: 2200, inner: 150, outer: 520, colors: ['#ffb060', '#ff8a45', '#ffd9a0', '#ff6a3a'] };
 const WALL = { halfWidth: 66, back: -30, front: 72, height: 4.6, gateHalf: 16 }; // open at the back, behind the hall
-const TOWER = { x: 46, z: 46, base: 9, storey: 5.4 };
-const PATH_LANTERNS = { x: 10.5, from: 34, to: 66, step: 6.4 };
-const LANTERN_GLOW = '#ff6f2a';
+export const TOWER = { x: 46, z: 46, base: 9, storey: 5.4, roofRise: 4.2, eaveHalf: 6.2 };
 const WINDOW_GLOW = '#ff8a3c';
 // Banyans: [x, z, size]. Along the wall, beside the hall, and outside the precinct.
-// None may stand within the hall's own footprint (|x| < 18 behind the doors).
+// None may stand on the hall's terrace (|x| < 34, z between -24 and 25).
 const TREES = [
   [-57, 20, 1], [-58, 36, 1.2], [-56, 58, .9], [57, 24, 1.1], [58, 60, 1],
-  [-44, 2, 1.5], [-52, -14, 1.3], [-30, -20, 1.2], [38, -24, 1.2], [60, 8, 1.2], [-74, -8, 1.3], [76, -18, 1.2],
+  [-44, 2, 1.5], [-52, -14, 1.3], [-44, -30, 1.2], [42, -30, 1.2], [60, 8, 1.2], [-74, -8, 1.3], [76, -18, 1.2],
   [-84, 30, 1.5], [-88, 62, 1.3], [86, 40, 1.4], [84, 76, 1.2], [-36, 92, 1.2], [34, 96, 1.3], [-70, 96, 1.4], [72, 100, 1.2],
 ];
 
@@ -127,30 +125,30 @@ function buildWall(scene, box, groundY, surfaces) {
   }
 }
 
-/** Bell tower and drum tower: stone base, a lit timber storey, a small hipped roof. */
+/** Bell tower and drum tower: stone base, a lit timber storey, a four-sided pointed roof (攒尖顶). */
 function buildTower(scene, box, groundY, side, surfaces) {
   const x = side * TOWER.x, top = groundY + TOWER.base;
   box(scene, x, groundY + TOWER.base / 2, TOWER.z, 8.5, TOWER.base, 8.5, surfaces.stone);
   box(scene, x, top + TOWER.storey / 2, TOWER.z, 6.6, TOWER.storey, 6.6, agedTempleMaterial('vermilion'));
+  // Lit openings on all four faces.
   const glow = new THREE.MeshBasicMaterial({ color: WINDOW_GLOW });
-  for (const offset of [-1.6, 1.6]) {
+  for (let face = 0; face < 4; face++) for (const offset of [-1.6, 1.6]) {
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.6), glow);
-    pane.position.set(x + offset, top + TOWER.storey / 2, TOWER.z + 3.32);
+    const angle = face * Math.PI / 2;
+    pane.position.set(x + Math.sin(angle) * 3.32 + Math.cos(angle) * offset, top + TOWER.storey / 2, TOWER.z + Math.cos(angle) * 3.32 - Math.sin(angle) * offset);
+    pane.rotation.y = angle;
     scene.add(pane);
   }
   const group = new THREE.Group(); group.position.x = x; scene.add(group);
   const eaveY = top + TOWER.storey;
-  addRoofTier(group, { z: TOWER.z, topY: eaveY + 3.4, topHalf: 2.6, depth: 5.6, eaveY, eaveHalf: 6.2, lift: 1.5, sag: .5, hasRear: true });
-  addRidge(group, { y: eaveY + 3.35, z: TOWER.z, half: 2.2, rise: 1.3 });
-}
-
-function buildPathLanterns(scene, groundY, surfaces) {
-  const spots = [];
-  for (let z = PATH_LANTERNS.from; z <= PATH_LANTERNS.to; z += PATH_LANTERNS.step) for (const side of [-1, 1]) spots.push([side * PATH_LANTERNS.x, z]);
-  const part = (y, width, height) => (object, [x, z]) => { object.position.set(x, groundY + y, z); object.scale.set(width, height, width); };
-  scene.add(instanced(cube, surfaces.stone, spots, part(.75, .34, 1.5)));
-  scene.add(instanced(cube, surfaces.stone, spots, part(2.0, .7, .14)));
-  scene.add(instanced(cube, new THREE.MeshBasicMaterial({ color: LANTERN_GLOW }), spots, part(1.72, .34, .4)));
+  addRoofTier(group, { cz: TOWER.z, topHalfX: .3, topHalfZ: .3, eaveHalfX: TOWER.eaveHalf, eaveHalfZ: TOWER.eaveHalf,
+    topY: eaveY + TOWER.roofRise, eaveY, lift: 1.1, sag: .7 });
+  const finial = agedTempleMaterial('gold', 'column');
+  [[.42, .2], [.28, .75], [.15, 1.15]].forEach(([radius, height]) => {
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 10), finial);
+    bead.position.set(x, eaveY + TOWER.roofRise + height, TOWER.z);
+    scene.add(bead);
+  });
 }
 
 function buildTrees(scene, groundY) {
@@ -173,6 +171,13 @@ function buildTrees(scene, groundY) {
   }));
 }
 
+/** Only what lies beyond the precinct: sky, hills and the city's lights. */
+export function buildBackdrop({ scene, groundY }) {
+  buildSky(scene);
+  buildHills(scene, groundY);
+  buildCityLights(scene, groundY);
+}
+
 /**
  * @param {object} context
  * @param {THREE.Scene} context.scene
@@ -186,6 +191,5 @@ export function buildSurroundings({ scene, box, groundY, surfaces }) {
   buildCityLights(scene, groundY);
   buildWall(scene, box, groundY, surfaces);
   for (const side of [-1, 1]) buildTower(scene, box, groundY, side, surfaces);
-  buildPathLanterns(scene, groundY, surfaces);
   buildTrees(scene, groundY);
 }

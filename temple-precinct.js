@@ -1,24 +1,36 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261116-poster';
-import { addRidge, addRoofTier } from './temple-roof.js?v=20261116-poster';
-import { buildSurroundings } from './temple-surroundings.js?v=20261116-poster';
+import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261119-vr';
+import { addBracketRow, addRafters } from './temple-brackets.js?v=20261119-vr';
+import { addRidge, addRoofTier, sideSpan, soffitHeight } from './temple-roof.js?v=20261119-vr';
+import { buildGrounds } from './temple-grounds.js?v=20261119-vr';
+import { buildSurroundings, TOWER } from './temple-surroundings.js?v=20261119-vr';
 
-// What surrounds the hall: the plaza below the terrace, a memorial gateway
+// What surrounds the hall: the garden below the terrace, a memorial gateway
 // the camera passes under on arrival, and a tall pagoda beside the hall.
 
 export const PLAZA_Y = -3.72;
-const PLAZA = { half: 240, near: 6, far: 260 }; // edges lie beyond the night haze
+// 牌楼, three bays: a tall middle roof on the inner columns, and a lower roof over each
+// side bay that runs from an inner column out past its outer column. Every roof stands
+// on a beam and a row of brackets, on both faces.
 const GATEWAY = {
-  z: 72, columns: [{ x: 5.4, height: 12 }, { x: 14.5, height: 9 }], radius: .5,
-  roofs: [{ x: 0, half: 7.2, eaveY: 12.4 }, { x: -10, half: 5.6, eaveY: 9.4 }, { x: 10, half: 5.6, eaveY: 9.4 }],
+  z: 72, radius: .5,
+  columns: [{ x: 5.4, height: 12 }, { x: 14.5, height: 9 }],
+  roofs: [
+    { centre: 0, half: 7.4, beamTop: 11.9, brackets: [-5.4, -3.6, -1.8, 0, 1.8, 3.6, 5.4] },
+    { centre: 10.55, half: 5.15, beamTop: 8.9, brackets: [-3.35, -1.55, .25, 2.05, 3.95] },
+    { centre: -10.55, half: 5.15, beamTop: 8.9, brackets: [3.35, 1.55, -.25, -2.05, -3.95] },
+  ],
+  // Above its beam: bracket scale, then eave and ridge heights and the roof's run each way.
+  roof: { bracketScale: .5, eave: .25, ridge: 1.9, depth: 2.6, taper: .7, lift: 1.1, sag: .3 },
 };
 const PAGODA = { x: 47, z: -6, tiers: 11, tierHeight: 4.3, baseRadius: 5.6, topRadius: 3.1, sides: 8 };
+const GATE_FACES = [{ name: 'front', turn: 0, mirror: 1 }, { name: 'rear', turn: Math.PI, mirror: -1 }];
 const WINDOW_GLOW = '#ff8a3c';
-
-function buildPlaza(box, scene, surfaces) {
-  const depth = PLAZA.far - PLAZA.near;
-  box(scene, 0, PLAZA_Y - .15, PLAZA.near + depth / 2, PLAZA.half * 2, .3, depth, surfaces.floor);
-}
+// The garden's paths, laid out around what stands in it. The axial way is as wide as the
+// gateway's middle opening allows; lanterns stand in line with its inner columns.
+const PATH = { half: 4.2, crossWidth: 4, lanternX: GATEWAY.columns[0].x };
+const GATE_THRESHOLD = { half: 17, depth: 8 };
+const PAD = { tower: 13, pagoda: 21 };
 
 function buildGateway(scene, box, cylinder, surfaces) {
   const vermilion = agedTempleMaterial('vermilion', 'column');
@@ -29,14 +41,23 @@ function buildGateway(scene, box, cylinder, surfaces) {
     cylinder(scene, side * x, PLAZA_Y + height / 2, GATEWAY.z, GATEWAY.radius, height, vermilion);
     cylinder(scene, side * x, PLAZA_Y + .5, GATEWAY.z, GATEWAY.radius * 1.9, 1, surfaces.stoneRound);
   }
-  for (const { x, half, eaveY } of GATEWAY.roofs) {
-    const y = PLAZA_Y + eaveY;
-    box(scene, x, y - 1.5, GATEWAY.z, half * 2 - 2, .7, .6, jade);
-    for (const dy of [-.3, .3]) box(scene, x, y - 1.5 + dy, GATEWAY.z + .31, half * 2 - 2, .05, .02, gold);
-    box(scene, x, y - .6, GATEWAY.z, half * 2 - 1.2, .5, .7, timber);
-    const group = new THREE.Group(); group.position.x = x; scene.add(group);
-    addRoofTier(group, { z: GATEWAY.z, topY: y + 2.1, topHalf: half - .8, depth: 2.6, eaveY: y, eaveHalf: half, lift: 1.3, sag: .35, hasRear: true });
-    addRidge(group, { y: y + 2.05, z: GATEWAY.z, half: half - 1.4, rise: 1.2 });
+  const { bracketScale, eave, ridge, depth, taper, lift, sag } = GATEWAY.roof;
+  for (const { centre, half, beamTop, brackets } of GATEWAY.roofs) {
+    const base = PLAZA_Y + beamTop, width = half * 2 - .6;
+    // Beam (额枋) with a painted board hung beneath it.
+    box(scene, centre, base - .3, GATEWAY.z, width, .6, .7, timber);
+    box(scene, centre, base - 1.25, GATEWAY.z, width - 1, .7, .5, jade);
+    for (const dy of [-.3, .3]) for (const face of [-1, 1]) box(scene, centre, base - 1.25 + dy, GATEWAY.z + face * .26, width - 1, .05, .02, gold);
+    const group = new THREE.Group(); group.position.x = centre; scene.add(group);
+    const tier = { z: GATEWAY.z, topY: base + ridge, topHalf: half - taper, depth, eaveY: base + eave, eaveHalf: half, lift, sag, hasRear: true };
+    addRoofTier(group, tier);
+    addRidge(group, { y: base + ridge - .05, z: GATEWAY.z, half: half - taper - .5, rise: 1.2 });
+    // The gateway has two faces: brackets and rafters on both.
+    for (const { name, turn, mirror } of GATE_FACES) {
+      addBracketRow(group, { along: brackets.map((x) => x * mirror), y: base, origin: { x: 0, z: GATEWAY.z }, turn, scale: bracketScale });
+      addRafters(group, { centre: { x: 0, z: GATEWAY.z }, turn, span: sideSpan(tier, name, 0), scale: bracketScale,
+        underside: (position, out) => soffitHeight(tier, name, position, out) });
+    }
   }
 }
 
@@ -81,9 +102,14 @@ function buildPagoda(scene, surfaces) {
  * @param {Function} context.box
  * @param {Function} context.cylinder
  * @param {object} context.surfaces shared hall materials
+ * @param {{ half: number, front: number, back: number }} context.terrace the hall's terrace
  */
-export function buildPrecinct({ scene, box, cylinder, surfaces }) {
-  buildPlaza(box, scene, surfaces);
+export function buildPrecinct({ scene, box, cylinder, surfaces, terrace }) {
+  buildGrounds({ scene, box, groundY: PLAZA_Y, surfaces, site: {
+    path: PATH, terrace: { ...terrace, apron: 8.5, surround: 4 },
+    gate: { z: GATEWAY.z, ...GATE_THRESHOLD }, towers: { x: TOWER.x, z: TOWER.z, pad: PAD.tower },
+    pagoda: { x: PAGODA.x, z: PAGODA.z, pad: PAD.pagoda },
+  } });
   buildGateway(scene, box, cylinder, surfaces);
   buildPagoda(scene, surfaces);
   buildSurroundings({ scene, box, groundY: PLAZA_Y, surfaces });

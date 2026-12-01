@@ -1,18 +1,23 @@
 import * as THREE from 'three';
-import { deityRows, hall } from './temple-layout.js?v=20261116-poster';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261116-poster';
-import { createEntrance } from './temple-entrance.js?v=20261116-poster';
+import { columnRows, deityRows, hall } from './temple-layout.js?v=20261119-vr';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261119-vr';
+import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261119-vr';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { deities } from './temple-space-data.js';
-import { templeProps } from './temple-props.js?v=20261116-poster';
+import { templeProps } from './temple-props.js?v=20261119-vr';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261116-poster';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261116-poster';
-import { createGlobeIntro } from './temple-intro.js?v=20261116-poster';
-import { createSoundscape } from './temple-sound.js?v=20261116-poster';
+import { agedTempleMaterial } from './temple-materials.js?v=20261119-vr';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261119-vr';
+import { applyNightEnvironment } from './temple-environment.js?v=20261119-vr';
+import { createGlobeIntro } from './temple-intro.js?v=20261119-vr';
+import { createVR } from './temple-vr.js?v=20261119-vr';
+import { createSoundscape } from './temple-sound.js?v=20261119-vr';
+import { loadBuiltTemple } from './temple-built.js?v=20261119-vr';
+import { stoneMaterial } from './temple-materials.js?v=20261119-vr';
 
 const $ = id => document.getElementById(id);
+const USE_BUILT_TEMPLE = new URLSearchParams(location.search).get('temple') !== 'legacy';
 const isEnglish = new URLSearchParams(location.search).get('lang') === 'en';
 const templeAudio = $('templeAudio');
 const audioToggle = $('audioToggle');
@@ -126,6 +131,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = TEMPLE_COLORS.exposure;
 $('scene').appendChild(renderer.domElement);
+applyNightEnvironment(renderer, scene);
 renderer.domElement.tabIndex = 0;
 renderer.domElement.setAttribute('aria-label', '三维神殿，拖动环顾，方向键行走');
 localizeStaticInterface();
@@ -158,13 +164,15 @@ function canvasTexture(w, h, draw) {
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const { surfaces } = buildTempleArchitecture(scene);
-const stone = surfaces.stone;
-
 const loader = new GLTFLoader();
 const draco = new DRACOLoader();
 draco.setDecoderPath('assets/vendor/three/draco/');
 loader.setDRACOLoader(draco);
+// The temple modelled in Blender replaces the one assembled here from boxes;
+// ?temple=legacy brings the old one back for comparison.
+const built = USE_BUILT_TEMPLE ? loadBuiltTemple({ scene, loader }) : null;
+const { surfaces } = built ? { surfaces: { stone: stoneMaterial({ metres: 1.8, grime: .35 }) } } : buildTempleArchitecture(scene);
+const stone = surfaces.stone;
 const propInstances = new Map();
 function prop(type, x, y, z, yaw = 0) {
   const root = new THREE.Group(); root.position.set(x, y, z); root.rotation.y = yaw;
@@ -224,8 +232,19 @@ function prop(type, x, y, z, yaw = 0) {
   }
   return root;
 }
+// In the modelled hall the curtain stands between the statues' backs and the shrine's screen,
+// and each banner hangs under the tie beam that meets the wall at a column row.
+const BUILT_SHRINE = { curtainZ: hall.altar - 2.1, floor: 1.2, width: 11.6, height: 6.9 };
+const BUILT_BANNER = { top: 10.06, scale: 2.7, unitHeight: 3.25 }; // beam soffit; height of the banner at scale 1
+const curtainFit = built ? BUILT_SHRINE : { width: 15.45, height: 5.1 };
+if (built) prop('curtain', 0, BUILT_SHRINE.floor, BUILT_SHRINE.curtainZ);
 for (const z of deityRows) {
   for (const side of [-1, 1]) {
+    if (built) {
+      const row = columnRows[deityRows.indexOf(z) + 1];
+      prop('banner', side * (hall.wallX - .7), BUILT_BANNER.top - BUILT_BANNER.unitHeight * BUILT_BANNER.scale, row, Math.PI / 2).scale.setScalar(BUILT_BANNER.scale);
+      continue;
+    }
     prop('lantern', side * (hall.wallX - 1.4), 7.3, z).scale.setScalar(2);
     // Ceiling cross rail and suspension rod connect the lantern to the frame.
     box(scene, side * (hall.wallX - 1.4), 10.7, z, .14, .18, 5.4, wood);
@@ -256,7 +275,9 @@ deities.forEach((d, index) => {
   const root = new THREE.Group(); root.position.set(x, 0, z);
   root.rotation.y = isAltar ? 0 : -side * Math.PI / 2;
   scene.add(root);
-  if (isAltar) {
+  if (built) {
+    // Pedestals, offering tables and the altar's shrine are part of the model.
+  } else if (isAltar) {
     // Broad, shallow treads project into the hall rather than hiding under the platform.
     for (let step = 0; step < 4; step++) {
       const height = .2 * (step + 1);
@@ -377,7 +398,7 @@ async function replaceProps() {
       const size = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
       if (type === 'curtain') {
         const natural = new THREE.Box3().setFromObject(gltf.scene).getSize(new THREE.Vector3());
-        gltf.scene.scale.multiplyScalar(Math.min(15.45 / natural.x, 5.1 / natural.y));
+        gltf.scene.scale.multiplyScalar(Math.min(curtainFit.width / natural.x, curtainFit.height / natural.y));
       }
       if (config.width && type !== 'curtain') gltf.scene.scale.x *= config.width / size.x;
       if (config.depth && type !== 'curtain') gltf.scene.scale.z *= config.depth / size.z;
@@ -416,6 +437,7 @@ function select(index) {
   document.querySelectorAll('#deityList button').forEach((b, i) => b.classList.toggle('active', i === selected));
   requestModel(selected); updateStatus();
   rotationEnabled = false; $('rotate').textContent = ui('旋转神像', 'Rotate figure');
+  vr.showCard(selected);
 }
 deities.forEach((d, i) => {
   const b = document.createElement('button');
@@ -435,6 +457,7 @@ $('altar').onclick = () => select(stations.length - 1);
 $('home').onclick = () => {
   start(); desired = { position: new THREE.Vector3(0, 2.5, 3.8), look: new THREE.Vector3(0, 2.5, -40) };
   selected = -1; $('detail').hidden = true; $('directory').hidden = true; $('zone').textContent = ui('入殿门庭', 'Entrance Hall'); rotationEnabled = false;
+  vr.showCard(-1);
 };
 $('rotate').onclick = () => { rotationEnabled = !rotationEnabled; $('rotate').textContent = rotationEnabled ? ui('停止旋转', 'Stop rotating') : ui('旋转神像', 'Rotate figure'); };
 $('retry').onclick = () => { if (selected >= 0) { stations[selected].state = 'idle'; requestModel(selected); } };
@@ -488,7 +511,6 @@ addEventListener('resize', () => {
 });
 let previousTime = performance.now(), nearbyCheck = 0;
 function animate(time) {
-  requestAnimationFrame(animate);
   const dt = Math.min((time - previousTime) / 1000, .045); previousTime = time;
   if (document.hidden) return;
   if (intro.active) {
@@ -498,6 +520,12 @@ function animate(time) {
     if (intro.active) return;
   }
   entrance.update(dt);
+  if (vr.isPresenting) {
+    // In a headset the visitor's own head and hands drive the view.
+    vr.update(dt); streamNearby(dt, vr.viewpoint);
+    renderer.render(scene, camera);
+    return;
+  }
   if (desired) {
     const alpha = reducedMotion ? 1 : 1 - Math.exp(-dt * 4);
     camera.position.lerp(desired.position, alpha);
@@ -518,16 +546,34 @@ function animate(time) {
   }
   camera.rotation.set(pitch, yaw, 0, 'YXZ');
   if (rotationEnabled && stations[selected]?.model) stations[selected].model.rotation.y += dt * .3;
-  nearbyCheck += dt;
-  if (nearbyCheck > .75 && active) {
-    nearbyCheck = 0;
-    const closest = stations.filter(s => s.target.distanceTo(desired?.position || camera.position) < 24).sort((a, b) => a.target.distanceTo(camera.position) - b.target.distanceTo(camera.position));
-    if (closest[0]) { closest.slice(0, 4).forEach(s => requestModel(s.index)); if (selected < 0) $('zone').textContent = stageName(closest[0].data.stage); }
-  }
-  renderer.render(scene, camera);
+  streamNearby(dt, desired?.position || camera.position);
+  vr.update(dt);
+  if (isStereoStill) renderStereo(); else renderer.render(scene, camera);
 }
+/** Ask for the figures nearest the visitor, a few at a time. */
+function streamNearby(dt, viewpoint) {
+  nearbyCheck += dt;
+  if (nearbyCheck <= .75 || !active) return;
+  nearbyCheck = 0;
+  const closest = stations.filter(s => s.target.distanceTo(viewpoint) < 24).sort((a, b) => a.target.distanceTo(viewpoint) - b.target.distanceTo(viewpoint));
+  if (closest[0]) { closest.slice(0, 4).forEach(s => requestModel(s.index)); if (selected < 0) $('zone').textContent = stageName(closest[0].data.stage); }
+}
+const HALL_EYE_HEIGHT = 2.5;
+const vr = createVR({ renderer, scene, camera, stations, pickTargets: clickTargets, ui,
+  walk: { minX: -hall.walkLimit, maxX: hall.walkLimit, minZ: hall.altar + 8, maxZ: 7.8, floorY: 0, eyeHeight: HALL_EYE_HEIGHT },
+  describe: (index) => {
+    const { data } = stations[index], [roleZh, roleEn = roleZh] = data.role.split(/\s+—\s+/);
+    return { stage: stageName(data.stage), name: deityName(data), role: ui(roleZh, roleEn), description: deityDescription(data) };
+  },
+  selected: () => selected, select,
+  // A session starts inside the hall: the prologue and the walk to the doors are skipped.
+  onEnter: () => { if (intro.active) intro.skip(); document.querySelector('.entrance-skip')?.click(); $('detail').hidden = true; $('directory').hidden = true; },
+  onExit: (pose) => { camera.position.copy(pose.position); yaw = pose.yaw; pitch = 0; desired = null; },
+});
+vr.addEntryButton(document.querySelector('.topbar nav'));
+if (new URLSearchParams(location.search).get('vr') === 'preview') vr.startPreview();
 const entrance = createEntrance({ scene, camera, box, cylinder, prop, ui, reducedMotion,
-  surfaces,
+  surfaces, exterior: built?.exterior,
   onPitch: (value) => { pitch = value; },
   onDoorsOpen: () => sound.cue('doors'),
   readiness: () => ({ ready: stations.filter(s => s.state === 'ready').length,
@@ -543,10 +589,72 @@ const intro = createGlobeIntro({ renderer, ui, reducedMotion, soundReady: sound.
 if (!intro.active) sound.enterTemple();
 // Build the hall's shaders while the globe plays, so the hand-over doesn't stutter.
 renderer.compileAsync(scene, camera).catch((error) => console.warn('Temple shader warm-up skipped', error));
-requestAnimationFrame(animate);
+renderer.setAnimationLoop(animate); // also drives frames inside a headset
 updateStatus();
 // Start the entire reveal during narration, with the entrance bays requested first.
 for (const index of [0, 1, 2, 3, stations.length - 1, ...stations.map(s => s.index)]) requestModel(index);
 replaceProps();
+// Still images (shot-tool/portfolio.mjs): exact views instead of walking there by hand.
+const STEREO_EYE_SEPARATION = .1; // 64 mm at the hall's 1.56x scale
+const stereo = new THREE.StereoCamera();
+stereo.aspect = .5; stereo.eyeSep = STEREO_EYE_SEPARATION;
+let isStereoStill = false;
+/** Both eyes side by side, as a headset's screen capture shows them. */
+function renderStereo() {
+  const size = renderer.getSize(new THREE.Vector2());
+  camera.updateMatrixWorld();
+  stereo.update(camera);
+  renderer.setScissorTest(true);
+  [stereo.cameraL, stereo.cameraR].forEach((eye, i) => {
+    renderer.setScissor(i * size.x / 2, 0, size.x / 2, size.y);
+    renderer.setViewport(i * size.x / 2, 0, size.x / 2, size.y);
+    renderer.render(scene, eye);
+  });
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, size.x, size.y);
+}
+let isTempleLoaded = !built;
+built?.ready.then(() => { isTempleLoaded = true; }, () => {});
+window.templeShot = {
+  /** First surface a ray from `origin` along `direction` meets: { distance, name, material } or null. For checking fit. */
+  probe(origin, direction) {
+    const ray = new THREE.Raycaster(new THREE.Vector3(...origin), new THREE.Vector3(...direction).normalize());
+    const hit = ray.intersectObjects(scene.children, true).find((found) => found.object.visible);
+    return hit ? { distance: hit.distance, name: hit.object.name, material: hit.object.material?.name ?? '' } : null;
+  },
+  /** World boxes of every hung prop of a type ('banner', 'curtain'): [{ min, max }]. */
+  propBoxes(type) {
+    return (propInstances.get(type) ?? []).map(({ root }) => { const box = new THREE.Box3().setFromObject(root); return { min: box.min.toArray(), max: box.max.toArray() }; });
+  },
+  /** Put the camera at `position` looking at `look`; `fov` is vertical, in degrees. */
+  view({ position, look, fov }) {
+    desired = null; keys.clear();
+    camera.position.set(...position);
+    const dx = look[0] - position[0], dy = look[1] - position[1], dz = look[2] - position[2];
+    yaw = Math.atan2(-dx, -dz); pitch = Math.atan2(dy, Math.hypot(dx, dz));
+    if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  },
+  /** 1 lights the scene as from the forecourt, 0 as from inside the hall. */
+  outdoors(amount) {
+    built?.exterior.setExterior(amount);
+    scene.fog.density = TEMPLE_COLORS.fogDensity + (EXTERIOR_FOG - TEMPLE_COLORS.fogDensity) * amount;
+  },
+  stereo(isOn) { isStereoStill = isOn; },
+  select: (index) => select(index),
+  startVrPreview: () => vr.startPreview(),
+  /** The previewed left controller hangs off the camera after the right one. */
+  leftHand(isShown) { const hands = camera.children.filter((child) => child.isGroup); if (hands[1]) hands[1].visible = isShown; },
+  /** Move the previewed right controller (metres from the eye), so it stays in frame on a narrow view. */
+  rightHandAt(position) { camera.children.filter((child) => child.isGroup)[0]?.position.set(...position); },
+  hideVrCard: () => vr.showCard(-1),
+  /** Where a figure stands, and what it is called. */
+  station(index) { const { root, data } = stations[index]; return { position: root.position.toArray(), name: deityName(data) }; },
+  /** Screen position (0..1 from the top left) of a world point, for aiming the previewed controller. */
+  project(point) {
+    const p = new THREE.Vector3(...point).project(camera);
+    return [(p.x + 1) / 2, (1 - p.y) / 2];
+  },
+  get isSettled() { return isTempleLoaded && !entrance.active && stations.every((s) => ['ready', 'error'].includes(s.state)); },
+};
 // Read-only diagnostics used to verify navigation and progressive model loading.
 window.templeDiagnostics = () => ({ entrance: entrance.active, loading, queued: [...queue], models: stations.map(s => ({ name: s.data.name, state: s.state, pose:s.pose, bounds:s.bounds, position:s.root.position.toArray() })), resident: stations.filter(s => s.model).length, selected, position: camera.position.toArray(), drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, props: Object.fromEntries([...propInstances].map(([k, v]) => [k, {count:v.length,loaded:v.filter(i=>i.root.userData.asset).length}])) });

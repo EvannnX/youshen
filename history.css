@@ -426,8 +426,9 @@
 .strategy-grid,
 .factors-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(16px, 2vw, 24px);
+    /* Two columns: four made each one too narrow, so text broke after a few characters. */
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(8px, 1.5vw, 20px) clamp(40px, 6vw, 96px);
     margin: 2rem 0;
 }
 
@@ -445,13 +446,6 @@
     transform: translateY(-3px);
 }
 
-.strategy-icon,
-.factor-icon {
-    display: block;
-    font-size: 28px;
-    margin-bottom: 0.8rem;
-}
-
 .strategy-card h4,
 .factor-card h4 {
     font-size: clamp(15px, 1.3vw, 18px);
@@ -462,9 +456,16 @@
 
 .strategy-card p,
 .factor-card p {
-    font-size: 13px;
+    font-size: clamp(14px, 1.1vw, 16px);
     color: var(--text-muted);
-    line-height: 1.7;
+    line-height: 1.9;
+    text-wrap: pretty;
+}
+
+.strategy-card h4,
+.factor-card h4,
+.theory-card h4 {
+    text-wrap: balance;
 }
 
 .strategy-note {

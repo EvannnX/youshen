@@ -1,0 +1,6102 @@
+{
+ "generated": "2026-11-23",
+ "root": "/Users/xiaobang/Desktop/youshenweb",
+ "coordinates": {
+  "units": "metres",
+  "three": "Y up, hall axis along Z (entrance at +Z, altar at -Z), X to the visitor's right when facing the altar from outside is -X/+X as listed",
+  "blender": "After glTF import: blender (x, y, z) = three (x, -z, y)",
+  "eyeHeight": 2.5,
+  "note": "The building is about 1.56x life size; figures are scaled to match."
+ },
+ "building": {
+  "path": "temple_export.glb",
+  "absolutePath": "/Users/xiaobang/Desktop/youshenweb/temple_export.glb",
+  "megabytes": 156.96,
+  "triangles": 341980,
+  "joints": 0,
+  "animations": [],
+  "materials": 62,
+  "textures": 105,
+  "draco": false,
+  "generator": "THREE.GLTFExporter r170"
+ },
+ "reference": {
+  "path": "asian_temple.glb",
+  "absolutePath": "/Users/xiaobang/Desktop/youshenweb/asian_temple.glb",
+  "megabytes": 10.9,
+  "triangles": 40585,
+  "joints": 0,
+  "animations": [],
+  "materials": 4,
+  "textures": 12,
+  "draco": false,
+  "generator": "Sketchfab-12.68.0"
+ },
+ "hall": {
+  "back": -123.19999999999999,
+  "center": -54.849999999999994,
+  "length": 136.7,
+  "altar": -115.99999999999999,
+  "statueX": 11.142307692307694,
+  "columnX": 5.890000000000001,
+  "wallX": 15.519230769230768,
+  "walkLimit": 4.99
+ },
+ "deityRowsZ": [
+  2.84,
+  -8.76,
+  -19.64,
+  -30.52,
+  -41.4,
+  -52.28,
+  -63.16,
+  -74.04,
+  -84.92,
+  -96.88
+ ],
+ "figures": [
+  {
+   "index": 0,
+   "name": "保长公",
+   "role": "巡游前导  —  Procession Leader",
+   "stage": "开道与仪仗",
+   "description": "巡游中的前导角色。保长公通常位于队伍前方，与炮手、旗锣和高照等仪仗共同开路，引导神驾进入巡游路线。",
+   "image": "assets/神明图谱/保长公.jpg",
+   "sourceModel": "assets/神殿模型/保长公.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     2.84
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1457,
+     3.9282,
+     2.8402
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDegrees": 0,
+    "scale": [
+     5.802,
+     5.802,
+     5.802
+    ]
+   },
+   "bounds": {
+    "min": [
+     -12.3987,
+     1.08,
+     1.3261
+    ],
+    "max": [
+     -9.886,
+     6.78,
+     4.3539
+    ],
+    "size": [
+     2.5127,
+     5.7,
+     3.0278
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Baozhang Gong",
+    "role": "Path Opener  —  Procession Order"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/保长公.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/保长公.glb",
+     "megabytes": 1.8,
+     "triangles": 59999,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/保长公.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/保长公.glb",
+     "megabytes": 56.18,
+     "triangles": 1918021,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 1,
+   "name": "马夫",
+   "role": "开道角色  —  Path Opener",
+   "stage": "开道与仪仗",
+   "description": "行进在神驾前方的开道角色。马夫手持马鞭，以往返跑跳和挥鞭动作清理道路，为后方的神将与主神开出巡游通道。",
+   "image": "assets/神明图谱/马夫.jpg",
+   "sourceModel": "assets/神殿模型/马夫.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     2.84
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1423,
+     3.9303,
+     2.8399
+    ],
+    "quaternion": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "yawDegrees": -180,
+    "scale": [
+     5.7005,
+     5.7005,
+     5.7005
+    ]
+   },
+   "bounds": {
+    "min": [
+     9.837,
+     1.08,
+     1.7578
+    ],
+    "max": [
+     12.4476,
+     6.78,
+     3.9222
+    ],
+    "size": [
+     2.6105,
+     5.7,
+     2.1645
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Horse Handler",
+    "role": "Procession Role  —  Horse Handler"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/马夫.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/马夫.glb",
+     "megabytes": 1.76,
+     "triangles": 59998,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/马夫.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/马夫.glb",
+     "megabytes": 29.62,
+     "triangles": 979298,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 2,
+   "name": "赵世子",
+   "role": "陪祀世子  —  Prince Zhao",
+   "stage": "世子与陪祀",
+   "description": "五福大帝信仰体系中的世子之一。福州地方传说将他与振灵公赵光明联系在一起，在巡游中以陪祀神身份随神驾出行。",
+   "image": "assets/神明图谱/赵世子.jpg",
+   "sourceModel": "assets/神殿模型/赵世子.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -8.76
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1452,
+     3.9288,
+     -8.762
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDegrees": 0,
+    "scale": [
+     5.8284,
+     5.8284,
+     5.8284
+    ]
+   },
+   "bounds": {
+    "min": [
+     -12.0386,
+     1.08,
+     -10.0903
+    ],
+    "max": [
+     -10.246,
+     6.78,
+     -7.4297
+    ],
+    "size": [
+     1.7926,
+     5.7,
+     2.6606
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Prince Zhao",
+    "role": "Prince Squad  —  Contemporary Icon"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/赵世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/赵世子.glb",
+     "megabytes": 2.02,
+     "triangles": 59997,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/赵世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/赵世子.glb",
+     "megabytes": 57.81,
+     "triangles": 1916490,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 3,
+   "name": "张大世子",
+   "role": "陪祀世子  —  Elder Prince Zhang",
+   "stage": "世子与陪祀",
+   "description": "显灵公张元伯信仰体系中的世子，与张二世子共同构成福州游神中较为人熟知的世子形象。",
+   "image": "assets/神明图谱/张世子.jpg",
+   "sourceModel": "assets/神殿模型/张大世子.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -8.76
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1443,
+     3.9306,
+     -8.7587
+    ],
+    "quaternion": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "yawDegrees": -180,
+    "scale": [
+     5.8293,
+     5.8293,
+     5.8293
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.4743,
+     1.08,
+     -9.8967
+    ],
+    "max": [
+     11.8103,
+     6.78,
+     -7.6233
+    ],
+    "size": [
+     1.336,
+     5.7,
+     2.2734
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Elder Prince Zhang",
+    "role": "Prince Squad  —  Zhang Lineage"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/张大世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/张大世子.glb",
+     "megabytes": 1.97,
+     "triangles": 60000,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/张大世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/张大世子.glb",
+     "megabytes": 58.39,
+     "triangles": 1952085,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 4,
+   "name": "张二世子",
+   "role": "陪祀世子  —  Second Prince Zhang",
+   "stage": "世子与陪祀",
+   "description": "显灵公张元伯信仰体系中的世子之一，经常与张大世子共同出现在福州游神的神将阵容中。",
+   "image": "assets/神明图谱/张二世子.jpg",
+   "sourceModel": "assets/神殿模型/张二世子.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -19.64
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1418,
+     3.9292,
+     -19.6369
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDegrees": 0,
+    "scale": [
+     5.8177,
+     5.8177,
+     5.8177
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.9243,
+     1.08,
+     -20.7864
+    ],
+    "max": [
+     -10.3603,
+     6.78,
+     -18.4936
+    ],
+    "size": [
+     1.5641,
+     5.7,
+     2.2929
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Second Prince Zhang",
+    "role": "Prince Squad  —  Younger Presence"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/张二世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/张二世子.glb",
+     "megabytes": 1.96,
+     "triangles": 59999,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/张二世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/张二世子.glb",
+     "megabytes": 57.63,
+     "triangles": 1930257,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 1,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 5,
+   "name": "华光大世子",
+   "role": "陪祀世子  —  Prince Huaguang",
+   "stage": "世子与陪祀",
+   "description": "华光大帝信仰体系中的世子形象，常以额生神目、黑金龙甲与红袍示人，在巡游阵容中展现威仪与护卫意味。",
+   "image": "assets/神明图谱/华光大世子.jpg",
+   "sourceModel": "assets/神殿模型/华光大世子.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -19.64
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1423,
+     1.08,
+     -19.6434
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.8175,
+     5.8175,
+     5.8175
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.4006,
+     1.08,
+     -21.1196
+    ],
+    "max": [
+     11.884,
+     6.78,
+     -18.1604
+    ],
+    "size": [
+     1.4833,
+     5.7,
+     2.9591
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 54,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Prince Huaguang",
+    "role": "Prince Squad  —  Huaguang Lineage"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/华光大世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/华光大世子.glb",
+     "megabytes": 3.11,
+     "triangles": 59997,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/华光大世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/华光大世子.glb",
+     "megabytes": 12.11,
+     "triangles": 99979,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "fullres": {
+     "path": "assets/temple-fullres/华光大世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-fullres/华光大世子.glb",
+     "megabytes": 12.12,
+     "triangles": 99979,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/华光大世子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/华光大世子.glb",
+     "megabytes": 12.12,
+     "triangles": 99979,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 6,
+   "name": "金龙太子",
+   "role": "陪祀太子  —  Golden Dragon Prince",
+   "stage": "世子与陪祀",
+   "description": "福州游神中的太子形象之一，常以金鳞龙袍与华丽冠饰塑造俊秀而庄重的形象，作为陪祀角色随神驾巡行。",
+   "image": "assets/神明图谱/金龙太子.jpg",
+   "sourceModel": "assets/神殿模型/金龙太子.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -30.52
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1423,
+     1.08,
+     -30.5135
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     5.8324,
+     5.8324,
+     5.8324
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.9518,
+     1.08,
+     -31.8114
+    ],
+    "max": [
+     -10.3328,
+     6.78,
+     -29.2286
+    ],
+    "size": [
+     1.6189,
+     5.7,
+     2.5828
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 54,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Golden Dragon Prince",
+    "role": "Prince Squad  —  Golden Dragon"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/金龙太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/金龙太子.glb",
+     "megabytes": 3.38,
+     "triangles": 59992,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/金龙太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/金龙太子.glb",
+     "megabytes": 13.22,
+     "triangles": 99980,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "fullres": {
+     "path": "assets/temple-fullres/金龙太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-fullres/金龙太子.glb",
+     "megabytes": 13.22,
+     "triangles": 99980,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/金龙太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/金龙太子.glb",
+     "megabytes": 13.22,
+     "triangles": 99980,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 7,
+   "name": "长郡主",
+   "role": "陪祀郡主  —  Princess Zhang",
+   "stage": "世子与陪祀",
+   "description": "显灵公张元伯信仰体系中的郡主形象，也是世子阵容中具有辨识度的女性陪祀角色。",
+   "image": "assets/神明图谱/张郡主.jpg",
+   "sourceModel": "assets/神殿模型/长郡主.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -30.52
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1423,
+     1.0796,
+     -30.5121
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.8179,
+     5.8179,
+     5.8179
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.3598,
+     1.08,
+     -31.7062
+    ],
+    "max": [
+     11.9249,
+     6.78,
+     -29.3338
+    ],
+    "size": [
+     1.5651,
+     5.7,
+     2.3724
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 54,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Princess Zhang",
+    "role": "Prince Squad  —  Princess Figure"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/长郡主.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/长郡主.glb",
+     "megabytes": 3.27,
+     "triangles": 60000,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/长郡主.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/长郡主.glb",
+     "megabytes": 13.18,
+     "triangles": 99979,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "fullres": {
+     "path": "assets/temple-fullres/长郡主.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-fullres/长郡主.glb",
+     "megabytes": 13.18,
+     "triangles": 99979,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/长郡主.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/长郡主.glb",
+     "megabytes": 13.18,
+     "triangles": 99979,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 8,
+   "name": "孩儿弟",
+   "role": "童神角色  —  Child Deity",
+   "stage": "神将与部属",
+   "description": "以大头、围兜、侧辫与笑容为特征的童神角色，在巡游中以活泼亲近的形象丰富神驾阵容。",
+   "image": "assets/神明图谱/孩儿弟.jpg",
+   "sourceModel": "assets/神殿模型/孩儿弟.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -41.4
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1423,
+     1.0799,
+     -41.3957
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     3.9985,
+     3.9985,
+     3.9985
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.8179,
+     1.08,
+     -42.2807
+    ],
+    "max": [
+     -10.4667,
+     4.88,
+     -40.5193
+    ],
+    "size": [
+     1.3511,
+     3.8,
+     1.7614
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 78,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Child Deity",
+    "role": "Child Deity  —  Procession Companion"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/孩儿弟.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/孩儿弟.glb",
+     "megabytes": 3.02,
+     "triangles": 59998,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/孩儿弟.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/孩儿弟.glb",
+     "megabytes": 11.64,
+     "triangles": 99979,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/孩儿弟.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/孩儿弟.glb",
+     "megabytes": 11.64,
+     "triangles": 99979,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 9,
+   "name": "哪吒",
+   "role": "童神将  —  Nezha",
+   "stage": "神将与部属",
+   "description": "福州游神中常见的童神形象。在不同地方的神驾阵容中，他可以作为随行神将出现，具体关系与位置因境庙而异。",
+   "image": "assets/神明图谱/哪吒.jpg",
+   "sourceModel": "assets/神殿模型/哪吒.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -41.4
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1423,
+     1.08,
+     -41.4033
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.8186,
+     5.8186,
+     5.8186
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.3581,
+     1.08,
+     -42.4753
+    ],
+    "max": [
+     11.9265,
+     6.78,
+     -40.3247
+    ],
+    "size": [
+     1.5685,
+     5.7,
+     2.1506
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 54,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Nezha",
+    "role": "Child Deity  —  Nezha"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/哪吒.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/哪吒.glb",
+     "megabytes": 3.2,
+     "triangles": 60000,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/哪吒.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/哪吒.glb",
+     "megabytes": 12.54,
+     "triangles": 99992,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "fullres": {
+     "path": "assets/temple-fullres/哪吒.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-fullres/哪吒.glb",
+     "megabytes": 12.54,
+     "triangles": 99992,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/哪吒.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/哪吒.glb",
+     "megabytes": 12.54,
+     "triangles": 99992,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 10,
+   "name": "小太子",
+   "role": "童神角色  —  Little Prince",
+   "stage": "神将与部属",
+   "description": "为少年参与游神而塑造的较小型太子形象，体量更轻，也让年轻一代能够进入巡游与传承的现场。",
+   "image": "assets/神明图谱/小太子.jpg",
+   "sourceModel": "assets/神殿模型/小太子.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -52.28
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1423,
+     1.0799,
+     -52.2733
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     3.8708,
+     3.8708,
+     3.8708
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.6188,
+     1.08,
+     -53.0277
+    ],
+    "max": [
+     -10.6658,
+     4.88,
+     -51.5323
+    ],
+    "size": [
+     0.953,
+     3.8,
+     1.4954
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 54,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Little Prince",
+    "role": "Child Deity  —  Youth Participation"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/小太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/小太子.glb",
+     "megabytes": 3.38,
+     "triangles": 59996,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/小太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/小太子.glb",
+     "megabytes": 12.77,
+     "triangles": 99980,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "fullres": {
+     "path": "assets/temple-fullres/小太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-fullres/小太子.glb",
+     "megabytes": 12.77,
+     "triangles": 99980,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/小太子.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/小太子.glb",
+     "megabytes": 12.77,
+     "triangles": 99980,
+     "joints": 54,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 11,
+   "name": "文状元",
+   "role": "随行文官  —  Civil Official",
+   "stage": "神将与部属",
+   "description": "游神队伍中的文官类塔骨角色，常位于世子团之后，以冠饰、官服与温雅面容形成有别于武将的仪仗形象。",
+   "image": "assets/神明图谱/文状元.jpg",
+   "sourceModel": "assets/神殿模型/文状元.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -52.28
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1423,
+     1.08,
+     -52.2905
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.8208,
+     5.8208,
+     5.8208
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.3938,
+     1.08,
+     -53.2832
+    ],
+    "max": [
+     11.8908,
+     6.78,
+     -51.2768
+    ],
+    "size": [
+     1.4969,
+     5.7,
+     2.0064
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 78,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Civil Scholar",
+    "role": "Procession Official  —  Civil Scholar"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/文状元.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/文状元.glb",
+     "megabytes": 3.29,
+     "triangles": 59999,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/文状元.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/文状元.glb",
+     "megabytes": 12.94,
+     "triangles": 99980,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/文状元.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/文状元.glb",
+     "megabytes": 12.94,
+     "triangles": 99980,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 12,
+   "name": "七爷",
+   "role": "随行神将  —  Seventh Lord",
+   "stage": "神将与部属",
+   "description": "福州游神中常见的随行神将，通常与八爷成对出现。其神像常制成可由人挺行的塔骨，随主神巡行村境。",
+   "image": "assets/神明图谱/七爷.jpg",
+   "sourceModel": "assets/神殿模型/七爷.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -63.16
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1423,
+     1.08,
+     -63.065
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDegrees": 0,
+    "scale": [
+     5.8288,
+     5.8288,
+     5.8288
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.7002,
+     1.08,
+     -64.5494
+    ],
+    "max": [
+     -10.5844,
+     6.78,
+     -61.7706
+    ],
+    "size": [
+     1.1158,
+     5.7,
+     2.7788
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 41,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Seventh Lord",
+    "role": "Underworld Messenger  —  General Xie"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/七爷.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/七爷.glb",
+     "megabytes": 3.1,
+     "triangles": 59999,
+     "joints": 41,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/七爷.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/七爷.glb",
+     "megabytes": 57.63,
+     "triangles": 1858455,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/七爷.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/七爷.glb",
+     "megabytes": 78.28,
+     "triangles": 1756019,
+     "joints": 41,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "motion": {
+     "path": "assets/实时渲染模型/七爷动作.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/实时渲染模型/七爷动作.glb",
+     "megabytes": 78.29,
+     "triangles": 1756019,
+     "joints": 41,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 13,
+   "name": "八爷",
+   "role": "随行神将  —  Eighth Lord",
+   "stage": "神将与部属",
+   "description": "与七爷共同出现的随行神将，也是福州传统游神中常见的塔骨形象之一。",
+   "image": "assets/神明图谱/八爷.jpg",
+   "sourceModel": "assets/神殿模型/八爷.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -63.16
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1423,
+     1.08,
+     -63.1839
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.822,
+     5.822,
+     5.822
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.4,
+     1.08,
+     -64.3058
+    ],
+    "max": [
+     11.8846,
+     6.78,
+     -62.0142
+    ],
+    "size": [
+     1.4846,
+     5.7,
+     2.2915
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 78,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Eighth Lord",
+    "role": "Underworld Messenger  —  General Fan"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/八爷.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/八爷.glb",
+     "megabytes": 3.33,
+     "triangles": 59994,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/八爷.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/八爷.glb",
+     "megabytes": 13.43,
+     "triangles": 99980,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/八爷.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/八爷.glb",
+     "megabytes": 13.42,
+     "triangles": 99980,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 14,
+   "name": "马元帅",
+   "role": "护法神将  —  Marshal Ma",
+   "stage": "神将与部属",
+   "description": "道教护法神将之一，在不同宫庙的神驾中具有镇护与威仪象征；是否随行以及具体位置会因境庙而异。",
+   "image": "assets/神明图谱/马元帅.JPG",
+   "sourceModel": "assets/神殿模型/马元帅.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -74.04
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1417,
+     1.08,
+     -74.0419
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     5.823,
+     5.823,
+     5.823
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.7717,
+     1.08,
+     -75.1946
+    ],
+    "max": [
+     -10.5129,
+     6.78,
+     -72.8854
+    ],
+    "size": [
+     1.2588,
+     5.7,
+     2.3091
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 78,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Marshal Ma",
+    "role": "Protector Marshal  —  Ritual Power"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/马元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/马元帅.glb",
+     "megabytes": 3.33,
+     "triangles": 59994,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/马元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/马元帅.glb",
+     "megabytes": 13.19,
+     "triangles": 99980,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/马元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/马元帅.glb",
+     "megabytes": 13.19,
+     "triangles": 99980,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 15,
+   "name": "温元帅",
+   "role": "护法神将  —  Marshal Wen",
+   "stage": "神将与部属",
+   "description": "九案十三堂信仰体系中的温太保温琼，蓝面红发的形象源于吞服瘟丹的传说，也是福州城区游神中极具辨识度的护法神将。",
+   "image": "assets/神明图谱/温元帅.jpg",
+   "sourceModel": "assets/神殿模型/温元帅.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -74.04
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1425,
+     1.0795,
+     -74.0536
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.837,
+     5.837,
+     5.837
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.4803,
+     1.08,
+     -75.2618
+    ],
+    "max": [
+     11.8043,
+     6.78,
+     -72.8182
+    ],
+    "size": [
+     1.324,
+     5.7,
+     2.4436
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 78,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Marshal Wen",
+    "role": "Protector Marshal  —  Wen Qiong"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/温元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/温元帅.glb",
+     "megabytes": 2.7,
+     "triangles": 60000,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/温元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/温元帅.glb",
+     "megabytes": 16.62,
+     "triangles": 97136,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/温元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/温元帅.glb",
+     "megabytes": 16.62,
+     "triangles": 97136,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 16,
+   "name": "康元帅",
+   "role": "护法神将  —  Marshal Kang",
+   "stage": "神将与部属",
+   "description": "九案十三堂信仰体系中的康元帅康席，以仁慈护生的传说著称，与温元帅并称温康二都统。",
+   "image": "assets/神明图谱/康元帅.jpg",
+   "sourceModel": "assets/神殿模型/康元帅.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -84.92
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1423,
+     1.08,
+     -84.9145
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     5.8103,
+     5.8103,
+     5.8103
+    ]
+   },
+   "bounds": {
+    "min": [
+     -11.9429,
+     1.08,
+     -86.246
+    ],
+    "max": [
+     -10.3417,
+     6.78,
+     -83.594
+    ],
+    "size": [
+     1.6012,
+     5.7,
+     2.652
+    ]
+   },
+   "pose": {
+    "adjusted": true,
+    "arms": 2,
+    "reason": "relaxed"
+   },
+   "bones": 78,
+   "skinnedMeshes": 1,
+   "meshes": 1,
+   "english": {
+    "name": "Marshal Kang",
+    "role": "Protector Marshal  —  Kang Xi"
+   },
+   "isMotionCapable": true,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/康元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/康元帅.glb",
+     "megabytes": 2.89,
+     "triangles": 59998,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/康元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/康元帅.glb",
+     "megabytes": 22.65,
+     "triangles": 96620,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    },
+    "bakedPose": {
+     "path": "assets/temple-text-models/康元帅.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-text-models/康元帅.glb",
+     "megabytes": 22.64,
+     "triangles": 96620,
+     "joints": 78,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    }
+   }
+  },
+  {
+   "index": 17,
+   "name": "关帝",
+   "role": "武神信仰  —  Guan Di",
+   "stage": "主祀与地方信仰",
+   "description": "广泛供奉的忠义武神，在福州部分境庙和迎神活动中也会出巡。在不同神驾中，关帝的主祀或陪祀关系需结合当地宫庙理解。",
+   "image": "assets/神明图谱/关帝.png",
+   "sourceModel": "assets/神殿模型/关帝.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -84.92
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1428,
+     1.0798,
+     -84.9188
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.8215,
+     5.8215,
+     5.8215
+    ]
+   },
+   "bounds": {
+    "min": [
+     10.0307,
+     1.08,
+     -86.7988
+    ],
+    "max": [
+     12.2539,
+     6.78,
+     -83.0412
+    ],
+    "size": [
+     2.2232,
+     5.7,
+     3.7577
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Guan Di",
+    "role": "Martial God  —  Loyalty and Authority"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/关帝.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/关帝.glb",
+     "megabytes": 6.38,
+     "triangles": 153903,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/关帝.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/关帝.glb",
+     "megabytes": 68.78,
+     "triangles": 1831615,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 18,
+   "name": "白马尊王",
+   "role": "地方保护神  —  White Horse King",
+   "stage": "主祀与地方信仰",
+   "description": "福州重要的地方保护神之一。白马尊王信仰长期分布于福州及周边地区，各地境庙也形成了自己的祭祀与迎神传统。",
+   "image": "assets/神明图谱/白马尊王.jpg",
+   "sourceModel": "assets/神殿模型/白马尊王.glb",
+   "isAltar": false,
+   "side": "left (-x)",
+   "station": {
+    "position": [
+     -11.1423,
+     0,
+     -96.88
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     -11.1445,
+     1.0798,
+     -96.8821
+    ],
+    "quaternion": [
+     0,
+     0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": 90,
+    "scale": [
+     5.8181,
+     5.8181,
+     5.8181
+    ]
+   },
+   "bounds": {
+    "min": [
+     -12.4143,
+     1.08,
+     -98.5637
+    ],
+    "max": [
+     -9.8703,
+     6.78,
+     -95.1963
+    ],
+    "size": [
+     2.5441,
+     5.7,
+     3.3675
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Baima Zunwang",
+    "role": "Territorial Guardian  —  Local Protector"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/白马尊王.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/白马尊王.glb",
+     "megabytes": 4.03,
+     "triangles": 94419,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/白马尊王.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/白马尊王.glb",
+     "megabytes": 65.96,
+     "triangles": 1831596,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 19,
+   "name": "福州城隍",
+   "role": "城邑保护神  —  Fuzhou City God",
+   "stage": "主祀与地方信仰",
+   "description": "守护城邑的城隍神。福州城隍出巡将城市空间、地方秩序与巡境祈安的传统联系起来。",
+   "image": "assets/神明图谱/福州城隍.jpg",
+   "sourceModel": "assets/神殿模型/福州城隍.glb",
+   "isAltar": false,
+   "side": "right (+x)",
+   "station": {
+    "position": [
+     11.1423,
+     0,
+     -96.88
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     11.1455,
+     1.08,
+     -96.8775
+    ],
+    "quaternion": [
+     0,
+     -0.7071,
+     0,
+     0.7071
+    ],
+    "yawDegrees": -90,
+    "scale": [
+     5.8297,
+     5.8297,
+     5.8297
+    ]
+   },
+   "bounds": {
+    "min": [
+     9.9179,
+     1.08,
+     -98.6468
+    ],
+    "max": [
+     12.3667,
+     6.78,
+     -95.1132
+    ],
+    "size": [
+     2.4487,
+     5.7,
+     3.5336
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Fuzhou City God",
+    "role": "City God Procession  —  Urban Guardian"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/福州城隍.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/福州城隍.glb",
+     "megabytes": 5.47,
+     "triangles": 134466,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/福州城隍.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/福州城隍.glb",
+     "megabytes": 70.19,
+     "triangles": 1880122,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  },
+  {
+   "index": 20,
+   "name": "五福大帝",
+   "role": "地方保护神  —  Five Emperors",
+   "stage": "主祀与地方信仰",
+   "description": "福州重要的地方保护神信仰体系，与驱疫、祈安和保境传统关系密切。在长乐等地的游神活动中，五福大帝会与所属部将及其他神圣共同巡境。",
+   "image": "assets/神明图谱/五福大帝台湾.png",
+   "sourceModel": "assets/神殿模型/五福大帝群像.glb",
+   "isAltar": true,
+   "side": "centre",
+   "station": {
+    "position": [
+     0,
+     0,
+     -116
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDegrees": 0,
+    "scale": [
+     1,
+     1,
+     1
+    ]
+   },
+   "model": {
+    "position": [
+     0.0011,
+     1.1996,
+     -115.9998
+    ],
+    "quaternion": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDegrees": 0,
+    "scale": [
+     12.2402,
+     12.2402,
+     12.2402
+    ]
+   },
+   "bounds": {
+    "min": [
+     -6,
+     1.2,
+     -117.1717
+    ],
+    "max": [
+     6,
+     6.7848,
+     -114.8283
+    ],
+    "size": [
+     12,
+     5.5848,
+     2.3433
+    ]
+   },
+   "pose": {
+    "adjusted": false,
+    "reason": "static-mesh"
+   },
+   "bones": 0,
+   "skinnedMeshes": 0,
+   "meshes": 1,
+   "english": {
+    "name": "Five Blessing Emperors",
+    "role": "Plague-Expelling Deities  —  Five Linggong"
+   },
+   "isMotionCapable": false,
+   "files": {
+    "hall": {
+     "path": "assets/temple-models/五福大帝群像.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-models/五福大帝群像.glb",
+     "megabytes": 2.29,
+     "triangles": 59998,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "glTF-Transform v4.2.1"
+    },
+    "original": {
+     "path": "assets/神殿模型/五福大帝群像.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/神殿模型/五福大帝群像.glb",
+     "megabytes": 64.56,
+     "triangles": 1778006,
+     "joints": 0,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  }
+ ],
+ "extraFigures": [
+  {
+   "name": "武判官",
+   "note": "Only on the motion-capture page; not placed in the hall.",
+   "isMotionCapable": true,
+   "files": {
+    "motion": {
+     "path": "assets/实时渲染模型/武判官动作.glb",
+     "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/实时渲染模型/武判官动作.glb",
+     "megabytes": 78.89,
+     "triangles": 1895596,
+     "joints": 41,
+     "animations": [],
+     "materials": 1,
+     "textures": 3,
+     "draco": false,
+     "generator": "Tripo"
+    }
+   }
+  }
+ ],
+ "props": {
+  "files": {
+   "banner": {
+    "path": "assets/temple-props/banner.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/banner.glb",
+    "megabytes": 1.18,
+    "triangles": 18000,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "glTF-Transform v4.2.1"
+   },
+   "curtain": {
+    "path": "assets/temple-props/curtain.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/curtain.glb",
+    "megabytes": 0.93,
+    "triangles": 17998,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "glTF-Transform v4.2.1"
+   },
+   "lantern": {
+    "path": "assets/temple-props/lantern.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/lantern.glb",
+    "megabytes": 1.07,
+    "triangles": 17999,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "glTF-Transform v4.2.1"
+   },
+   "lattice": {
+    "path": "assets/temple-props/lattice.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/lattice.glb",
+    "megabytes": 1.23,
+    "triangles": 18000,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "glTF-Transform v4.2.1"
+   },
+   "plinth": {
+    "path": "assets/temple-props/plinth.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/plinth.glb",
+    "megabytes": 0.89,
+    "triangles": 18000,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "glTF-Transform v4.2.1"
+   },
+   "wufu-plaque": {
+    "path": "assets/temple-props/wufu-plaque.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/wufu-plaque.glb",
+    "megabytes": 13.93,
+    "triangles": 95598,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "Tripo"
+   }
+  },
+  "sources": [
+   {
+    "path": "assets/temple-props/source/主坛帷幔.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/source/主坛帷幔.glb",
+    "megabytes": 14.38,
+    "triangles": 97694,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "Tripo"
+   },
+   {
+    "path": "assets/temple-props/source/六角宫灯.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/source/六角宫灯.glb",
+    "megabytes": 15.25,
+    "triangles": 89708,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "Tripo"
+   },
+   {
+    "path": "assets/temple-props/source/垂挂绣幡.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/source/垂挂绣幡.glb",
+    "megabytes": 19.75,
+    "triangles": 95703,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "Tripo"
+   },
+   {
+    "path": "assets/temple-props/source/木雕花格屏.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/source/木雕花格屏.glb",
+    "megabytes": 11.84,
+    "triangles": 73359,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "Tripo"
+   },
+   {
+    "path": "assets/temple-props/source/雕花底座.glb",
+    "absolutePath": "/Users/xiaobang/Desktop/youshenweb/assets/temple-props/source/雕花底座.glb",
+    "megabytes": 15.02,
+    "triangles": 86386,
+    "joints": 0,
+    "animations": [],
+    "materials": 1,
+    "textures": 3,
+    "draco": false,
+    "generator": "Tripo"
+   }
+  ],
+  "instances": {
+   "lantern": [
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      2.84
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       2
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       3.68
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      2.84
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       2
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       3.68
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -8.76
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -9.6
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -7.92
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -8.76
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -9.6
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -7.92
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -19.64
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -20.48
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -18.8
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -19.64
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -20.48
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -18.8
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -30.52
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -31.36
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -29.68
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -30.52
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -31.36
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -29.68
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -41.4
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -42.24
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -40.56
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -41.4
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -42.24
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -40.56
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -52.28
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -53.12
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -51.44
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -52.28
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -53.12
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -51.44
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -63.16
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -64
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -62.32
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -63.16
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -64
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -62.32
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -74.04
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -74.88
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -73.2
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -74.04
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -74.88
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -73.2
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -84.92
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -85.76
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -84.08
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -84.92
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -85.76
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -84.08
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.1192,
+      7.3,
+      -96.88
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -14.8675,
+       7.29,
+       -97.72
+      ],
+      "max": [
+       -13.3709,
+       10.02,
+       -96.04
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      14.1192,
+      7.3,
+      -96.88
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2,
+      2,
+      2
+     ],
+     "bounds": {
+      "min": [
+       13.3709,
+       7.29,
+       -97.72
+      ],
+      "max": [
+       14.8675,
+       10.02,
+       -96.04
+      ],
+      "size": [
+       1.4966,
+       2.73,
+       1.68
+      ]
+     }
+    },
+    {
+     "position": [
+      -7.5,
+      4.5,
+      18
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "bounds": {
+      "min": [
+       -8.398,
+       4.488,
+       16.992
+      ],
+      "max": [
+       -6.602,
+       7.764,
+       19.008
+      ],
+      "size": [
+       1.7959,
+       3.276,
+       2.016
+      ]
+     }
+    },
+    {
+     "position": [
+      -18.7,
+      4.5,
+      18
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "bounds": {
+      "min": [
+       -19.598,
+       4.488,
+       16.992
+      ],
+      "max": [
+       -17.802,
+       7.764,
+       19.008
+      ],
+      "size": [
+       1.7959,
+       3.276,
+       2.016
+      ]
+     }
+    },
+    {
+     "position": [
+      7.5,
+      4.5,
+      18
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "bounds": {
+      "min": [
+       6.602,
+       4.488,
+       16.992
+      ],
+      "max": [
+       8.398,
+       7.764,
+       19.008
+      ],
+      "size": [
+       1.7959,
+       3.276,
+       2.016
+      ]
+     }
+    },
+    {
+     "position": [
+      18.7,
+      4.5,
+      18
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      2.4,
+      2.4,
+      2.4
+     ],
+     "bounds": {
+      "min": [
+       17.802,
+       4.488,
+       16.992
+      ],
+      "max": [
+       19.598,
+       7.764,
+       19.008
+      ],
+      "size": [
+       1.7959,
+       3.276,
+       2.016
+      ]
+     }
+    }
+   ],
+   "banner": [
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -1.96
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -3.9248
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       0.0048
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -1.96
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -3.9248
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       0.0048
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -13.56
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -15.5248
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -11.5952
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -13.56
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -15.5248
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -11.5952
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -24.44
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -26.4048
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -22.4752
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -24.44
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -26.4048
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -22.4752
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -35.32
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -37.2848
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -33.3552
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -35.32
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -37.2848
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -33.3552
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -46.2
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -48.1648
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -44.2352
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -46.2
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -48.1648
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -44.2352
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -57.08
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -59.0448
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -55.1152
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -57.08
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -59.0448
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -55.1152
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -67.96
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -69.9248
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -65.9952
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -67.96
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -69.9248
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -65.9952
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -78.84
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -80.8048
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -76.8752
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -78.84
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -80.8048
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -76.8752
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -89.72
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -91.6848
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -87.7552
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -89.72
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -91.6848
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -87.7552
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      -14.8192,
+      1.05,
+      -101.68
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       -15.2141,
+       0.9,
+       -103.6448
+      ],
+      "max": [
+       -14.4244,
+       10.65,
+       -99.7152
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    },
+    {
+     "position": [
+      14.8192,
+      1.05,
+      -101.68
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      3,
+      3,
+      3
+     ],
+     "bounds": {
+      "min": [
+       14.4244,
+       0.9,
+       -103.6448
+      ],
+      "max": [
+       15.2141,
+       10.65,
+       -99.7152
+      ],
+      "size": [
+       0.7897,
+       9.75,
+       3.9296
+      ]
+     }
+    }
+   ],
+   "plinth": [
+    {
+     "position": [
+      -11.1423,
+      0,
+      2.84
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -0.01
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       5.69
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      2.84
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -0.01
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       5.69
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -8.76
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -11.61
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -5.91
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -8.76
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -11.61
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -5.91
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -19.64
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -22.49
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -16.79
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -19.64
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -22.49
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -16.79
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -30.52
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -33.37
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -27.67
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -30.52
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -33.37
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -27.67
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -41.4
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -44.25
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -38.55
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -41.4
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -44.25
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -38.55
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -52.28
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -55.13
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -49.43
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -52.28
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -55.13
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -49.43
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -63.16
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -66.01
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -60.31
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -63.16
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -66.01
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -60.31
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -74.04
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -76.89
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -71.19
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -74.04
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -76.89
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -71.19
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -84.92
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -87.77
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -82.07
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -84.92
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -87.77
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -82.07
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      -11.1423,
+      0,
+      -96.88
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       -13.2923,
+       0,
+       -99.73
+      ],
+      "max": [
+       -8.9923,
+       1.0575,
+       -94.03
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    },
+    {
+     "position": [
+      11.1423,
+      0,
+      -96.88
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      2,
+      1.5,
+      2
+     ],
+     "bounds": {
+      "min": [
+       8.9923,
+       0,
+       -99.73
+      ],
+      "max": [
+       13.2923,
+       1.0575,
+       -94.03
+      ],
+      "size": [
+       4.3,
+       1.0575,
+       5.7
+      ]
+     }
+    }
+   ],
+   "lattice": [
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      2.84
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       0.212
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       5.468
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      2.84
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       0.212
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       5.468
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -8.76
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -11.388
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -6.132
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -8.76
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -11.388
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -6.132
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -19.64
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -22.268
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -17.012
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -19.64
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -22.268
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -17.012
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -30.52
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -33.148
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -27.892
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -30.52
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -33.148
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -27.892
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -41.4
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -44.028
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -38.772
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -41.4
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -44.028
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -38.772
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -52.28
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -54.908
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -49.652
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -52.28
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -54.908
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -49.652
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -63.16
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -65.788
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -60.532
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -63.16
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -65.788
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -60.532
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -74.04
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -76.668
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -71.412
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -74.04
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -76.668
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -71.412
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -84.92
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -87.548
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -82.292
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -84.92
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -87.548
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -82.292
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -13.2923,
+      1.05,
+      -96.88
+     ],
+     "quaternion": [
+      0,
+      0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": 90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -13.4323,
+       0.9,
+       -99.508
+      ],
+      "max": [
+       -13.1799,
+       6.9,
+       -94.252
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      13.2923,
+      1.05,
+      -96.88
+     ],
+     "quaternion": [
+      0,
+      -0.7071,
+      0,
+      0.7071
+     ],
+     "yawDegrees": -90,
+     "scale": [
+      1.8,
+      1.5,
+      1
+     ],
+     "bounds": {
+      "min": [
+       13.1799,
+       0.9,
+       -99.508
+      ],
+      "max": [
+       13.4323,
+       6.9,
+       -94.252
+      ],
+      "size": [
+       0.2524,
+       6,
+       5.256
+      ]
+     }
+    },
+    {
+     "position": [
+      -9.6,
+      2,
+      12.36
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      1.5,
+      1.15,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -11.79,
+       1.885,
+       12.22
+      ],
+      "max": [
+       -7.41,
+       6.485,
+       12.4724
+      ],
+      "size": [
+       4.38,
+       4.6,
+       0.2524
+      ]
+     }
+    },
+    {
+     "position": [
+      -20.2,
+      2,
+      12.36
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      1.5,
+      1.15,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -22.39,
+       1.885,
+       12.22
+      ],
+      "max": [
+       -18.01,
+       6.485,
+       12.4724
+      ],
+      "size": [
+       4.38,
+       4.6,
+       0.2524
+      ]
+     }
+    },
+    {
+     "position": [
+      9.6,
+      2,
+      12.36
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      1.5,
+      1.15,
+      1
+     ],
+     "bounds": {
+      "min": [
+       7.41,
+       1.885,
+       12.22
+      ],
+      "max": [
+       11.79,
+       6.485,
+       12.4724
+      ],
+      "size": [
+       4.38,
+       4.6,
+       0.2524
+      ]
+     }
+    },
+    {
+     "position": [
+      20.2,
+      2,
+      12.36
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      1.5,
+      1.15,
+      1
+     ],
+     "bounds": {
+      "min": [
+       18.01,
+       1.885,
+       12.22
+      ],
+      "max": [
+       22.39,
+       6.485,
+       12.4724
+      ],
+      "size": [
+       4.38,
+       4.6,
+       0.2524
+      ]
+     }
+    }
+   ],
+   "plaque": [
+    {
+     "position": [
+      0,
+      9.5,
+      -114.2
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -3.9956,
+       9.5,
+       -114.6547
+      ],
+      "max": [
+       3.9956,
+       12.1,
+       -113.7453
+      ],
+      "size": [
+       7.9912,
+       2.6,
+       0.9094
+      ]
+     }
+    }
+   ],
+   "curtain": [
+    {
+     "position": [
+      0,
+      3.7,
+      -117.6
+     ],
+     "quaternion": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "yawDegrees": 0,
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "bounds": {
+      "min": [
+       -5.275,
+       3.7,
+       -118.3641
+      ],
+      "max": [
+       5.275,
+       8.8,
+       -116.8359
+      ],
+      "size": [
+       10.55,
+       5.1,
+       1.5282
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "textures": [
+  "assets/temple-textures/clay_roof_tiles_02-color.jpg",
+  "assets/temple-textures/clay_roof_tiles_02-normal.jpg",
+  "assets/temple-textures/clay_roof_tiles_02-roughness.jpg",
+  "assets/temple-textures/dark_wood-color.jpg",
+  "assets/temple-textures/dark_wood-normal.jpg",
+  "assets/temple-textures/dark_wood-roughness.jpg",
+  "assets/temple-textures/granite_tile-color.jpg",
+  "assets/temple-textures/granite_tile-normal.jpg",
+  "assets/temple-textures/granite_tile-roughness.jpg",
+  "assets/temple-textures/leafy_grass-color.jpg",
+  "assets/temple-textures/leafy_grass-normal.jpg",
+  "assets/temple-textures/leafy_grass-roughness.jpg",
+  "assets/temple-textures/plastered_wall-color.jpg",
+  "assets/temple-textures/plastered_wall-normal.jpg",
+  "assets/temple-textures/plastered_wall-roughness.jpg",
+  "assets/temple-textures/slate_floor_03-color.jpg",
+  "assets/temple-textures/slate_floor_03-normal.jpg",
+  "assets/temple-textures/slate_floor_03-roughness.jpg",
+  "assets/temple-textures/stone_tile_wall-color.jpg",
+  "assets/temple-textures/stone_tile_wall-normal.jpg",
+  "assets/temple-textures/stone_tile_wall-roughness.jpg",
+  "assets/temple-textures/taoist-mural-aged-v1.jpg",
+  "assets/temple-textures/taoist-mural-aged-v1.png",
+  "assets/temple-textures/wood_peeling_paint_weathered-color.jpg",
+  "assets/temple-textures/wood_peeling_paint_weathered-normal.jpg",
+  "assets/temple-textures/wood_peeling_paint_weathered-roughness.jpg"
+ ],
+ "lights": [
+  {
+   "type": "HemisphereLight",
+   "color": "#ffd9b4",
+   "intensity": 0.5,
+   "position": [
+    0,
+    1,
+    0
+   ],
+   "castShadow": false
+  },
+  {
+   "type": "DirectionalLight",
+   "color": "#ffe3c4",
+   "intensity": 1.5,
+   "position": [
+    0,
+    9,
+    0
+   ],
+   "castShadow": false
+  },
+  {
+   "type": "DirectionalLight",
+   "color": "#ffe3c4",
+   "intensity": 1.5,
+   "position": [
+    0,
+    9,
+    0
+   ],
+   "castShadow": false
+  },
+  {
+   "type": "DirectionalLight",
+   "color": "#ffd2a1",
+   "intensity": 0.55,
+   "position": [
+    0,
+    6,
+    9
+   ],
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff9354",
+   "intensity": 58,
+   "position": [
+    0,
+    6.5,
+    2.84
+   ],
+   "distance": 30,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff9354",
+   "intensity": 58,
+   "position": [
+    0,
+    6.5,
+    -19.64
+   ],
+   "distance": 30,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff9354",
+   "intensity": 58,
+   "position": [
+    0,
+    6.5,
+    -41.4
+   ],
+   "distance": 30,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff9354",
+   "intensity": 58,
+   "position": [
+    0,
+    6.5,
+    -63.16
+   ],
+   "distance": 30,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff9354",
+   "intensity": 58,
+   "position": [
+    0,
+    6.5,
+    -84.92
+   ],
+   "distance": 30,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ffc68c",
+   "intensity": 150,
+   "position": [
+    0,
+    7.5,
+    -110
+   ],
+   "distance": 44,
+   "castShadow": false
+  },
+  {
+   "type": "DirectionalLight",
+   "name": "moon",
+   "color": "#93a8dc",
+   "intensity": 0,
+   "position": [
+    -40,
+    60,
+    90
+   ],
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ffb070",
+   "intensity": 0,
+   "position": [
+    0,
+    15,
+    27
+   ],
+   "distance": 46,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff8446",
+   "intensity": 260,
+   "position": [
+    -12,
+    5.9,
+    19.6
+   ],
+   "distance": 40,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff8446",
+   "intensity": 260,
+   "position": [
+    12,
+    5.9,
+    19.6
+   ],
+   "distance": 40,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff8446",
+   "intensity": 0,
+   "position": [
+    -31,
+    6,
+    2
+   ],
+   "distance": 44,
+   "castShadow": false
+  },
+  {
+   "type": "PointLight",
+   "color": "#ff8446",
+   "intensity": 0,
+   "position": [
+    31,
+    6,
+    2
+   ],
+   "distance": 44,
+   "castShadow": false
+  }
+ ]
+}

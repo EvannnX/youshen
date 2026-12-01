@@ -61,5 +61,110 @@
     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_rough_1k.jpg",
     "license": "CC0",
     "source": "https://polyhaven.com/a/dark_wood"
+  },
+  {
+    "asset": "clay_roof_tiles_02",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/clay_roof_tiles_02"
+  },
+  {
+    "asset": "clay_roof_tiles_02",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/clay_roof_tiles_02"
+  },
+  {
+    "asset": "clay_roof_tiles_02",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_rough_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/clay_roof_tiles_02"
+  },
+  {
+    "asset": "wood_peeling_paint_weathered",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_peeling_paint_weathered/wood_peeling_paint_weathered_diff_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/wood_peeling_paint_weathered"
+  },
+  {
+    "asset": "wood_peeling_paint_weathered",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_peeling_paint_weathered/wood_peeling_paint_weathered_nor_gl_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/wood_peeling_paint_weathered"
+  },
+  {
+    "asset": "wood_peeling_paint_weathered",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_peeling_paint_weathered/wood_peeling_paint_weathered_rough_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/wood_peeling_paint_weathered"
+  },
+  {
+    "asset": "granite_tile",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_diff_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/granite_tile"
+  },
+  {
+    "asset": "granite_tile",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_nor_gl_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/granite_tile"
+  },
+  {
+    "asset": "granite_tile",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_rough_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/granite_tile"
+  },
+  {
+    "asset": "stone_tile_wall",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_tile_wall/stone_tile_wall_diff_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/stone_tile_wall"
+  },
+  {
+    "asset": "stone_tile_wall",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_tile_wall/stone_tile_wall_nor_gl_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/stone_tile_wall"
+  },
+  {
+    "asset": "stone_tile_wall",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stone_tile_wall/stone_tile_wall_rough_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/stone_tile_wall"
+  },
+  {
+    "asset": "leafy_grass",
+    "map": "color",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/leafy_grass"
+  },
+  {
+    "asset": "leafy_grass",
+    "map": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/leafy_grass"
+  },
+  {
+    "asset": "leafy_grass",
+    "map": "roughness",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/leafy_grass"
   }
 ]
