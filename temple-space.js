@@ -1,20 +1,21 @@
 import * as THREE from 'three';
-import { columnRows, deityRows, hall } from './temple-layout.js?v=20261215-f4';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261215-f4';
-import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261215-f4';
+import { columnRows, deityRows, hall } from './temple-layout.js?v=20261215-g2';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261215-g2';
+import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261215-g2';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { deities } from './temple-space-data.js';
-import { templeProps } from './temple-props.js?v=20261215-f4';
+import { deities } from './temple-space-data.js?v=20261215-g2';
+import { deityText } from './temple-deity-text.js?v=20261215-g2';
+import { templeProps } from './temple-props.js?v=20261215-g2';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261215-f4';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261215-f4';
-import { applyNightEnvironment } from './temple-environment.js?v=20261215-f4';
-import { createGlobeIntro } from './temple-intro.js?v=20261215-f4';
-import { createVR } from './temple-vr.js?v=20261215-f4';
-import { createSoundscape } from './temple-sound.js?v=20261215-f4';
-import { loadBuiltTemple } from './temple-built.js?v=20261215-f4';
-import { stoneMaterial } from './temple-materials.js?v=20261215-f4';
+import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261215-g2';
+import { applyNightEnvironment } from './temple-environment.js?v=20261215-g2';
+import { createGlobeIntro } from './temple-intro.js?v=20261215-g2';
+import { createVR } from './temple-vr.js?v=20261215-g2';
+import { createSoundscape } from './temple-sound.js?v=20261215-g2';
+import { loadBuiltTemple } from './temple-built.js?v=20261215-g2';
+import { stoneMaterial } from './temple-materials.js?v=20261215-g2';
 
 const $ = id => document.getElementById(id);
 const USE_BUILT_TEMPLE = new URLSearchParams(location.search).get('temple') !== 'legacy';
@@ -49,32 +50,9 @@ const englishStages = {
   '开道与仪仗': 'Procession Lead', '世子与陪祀': 'Princes and Attendants',
   '神将与部属': 'Guardians and Retinue', '主祀与地方信仰': 'Main Deities'
 };
-const englishDescriptions = {
-  '保长公': 'A procession leader who opens the way and establishes the ritual order.',
-  '马夫': 'A path opening attendant who helps set the pace and direction of the procession.',
-  '赵世子': 'A prince figure honoured as an attendant deity within the procession.',
-  '张大世子': 'The elder of the Zhang princes, accompanying the ritual procession.',
-  '张二世子': 'The younger Zhang prince, presented with the accompanying deity group.',
-  '华光大世子': 'A Prince Huaguang figure, represented with martial splendour in the procession.',
-  '金龙太子': 'A Golden Dragon Prince figure, one of the princely attendants in local worship.',
-  '长郡主': 'A princess figure included among the princely and attendant deities.',
-  '孩儿弟': 'A child deity with a smaller ritual image and a distinct place in the group.',
-  '哪吒': 'Nezha, a youthful martial deity recognised by his energetic, protective presence.',
-  '小太子': 'A Little Prince figure, shown at a smaller scale than the adult deity images.',
-  '文状元': 'A civil scholar figure associated with learning, achievement and ceremonial order.',
-  '七爷': 'Seventh Lord, a familiar guardian figure in the procession.',
-  '八爷': 'Eighth Lord, paired in popular practice with other protective procession figures.',
-  '马元帅': 'Marshal Ma, a martial guardian represented in the deity retinue.',
-  '温元帅': 'Marshal Wen, a martial guardian represented in the deity retinue.',
-  '康元帅': 'Marshal Kang, a martial guardian represented in the deity retinue.',
-  '关帝': 'Guan Di, revered for loyalty, righteousness and martial protection.',
-  '白马尊王': 'White Horse King, a local deity honoured in Fuzhou area traditions.',
-  '福州城隍': 'The City God of Fuzhou, protector of the city and its community.',
-  '五福大帝': 'The Five Emperors, the principal group represented at the main altar.'
-};
 const deityName = deity => isEnglish ? englishNames[deity.name] || deity.name : deity.name;
 const stageName = stage => isEnglish ? englishStages[stage] || stage : stage;
-const deityDescription = deity => isEnglish ? englishDescriptions[deity.name] || deity.desc : deity.desc;
+const textOf = deity => deityText[deity.name][isEnglish ? 'en' : 'zh'];
 const ui = (zh, en) => isEnglish ? en : zh;
 
 function localizeStaticInterface() {
@@ -368,7 +346,7 @@ async function pump() {
   if (s.state !== 'idle') { pump(); return; }
   loading++; s.state = 'loading'; updateStatus();
   try {
-    const displayPath = `assets/temple-models/${s.data.model.split('/').pop()}?v=20261215-f4`;
+    const displayPath = `assets/temple-models/${s.data.model.split('/').pop()}?v=20261215-g2`;
     const gltf = await loader.loadAsync(displayPath);
     const model = gltf.scene;
     // The original five scans face -X; current Tripo humanoid exports face +Z.
@@ -417,7 +395,10 @@ function start() { active = true; }
 /** The wall label beside a figure: name in both languages, a few facts, the text. */
 function labelFacts(deity) {
   const [roleZh] = deity.role.split(/\s+—\s+/);
-  return isEnglish ? [['Section', stageName(deity.stage)]] : [['队序', deity.stage], ['身份', roleZh]];
+  const { role, look } = textOf(deity);
+  return isEnglish
+    ? [['Section', stageName(deity.stage)], ['Role', role], ['Look', look]]
+    : [['队序', deity.stage], ['身份', roleZh], ['形象', look]];
 }
 function writeLabel(deity) {
   $('detailName').textContent = deityName(deity);
@@ -429,7 +410,9 @@ function writeLabel(deity) {
     dt.textContent = term; dd.textContent = value;
     return [dt, dd];
   }));
-  $('detailDesc').textContent = deityDescription(deity);
+  $('detailLead').textContent = textOf(deity).lead;
+  $('detailDesc').textContent = textOf(deity).text;
+  for (const el of [document.querySelector('.label'), $('detailDesc')]) el.scrollTop = 0;
 }
 function select(index) {
   start(); selected = (index + stations.length) % stations.length;
@@ -574,7 +557,7 @@ const vr = createVR({ renderer, scene, camera, stations, pickTargets: clickTarge
   walk: { minX: -hall.walkLimit, maxX: hall.walkLimit, minZ: hall.altar + 8, maxZ: 7.8, floorY: 0, eyeHeight: HALL_EYE_HEIGHT },
   describe: (index) => {
     const { data } = stations[index], [roleZh, roleEn = roleZh] = data.role.split(/\s+—\s+/);
-    return { stage: stageName(data.stage), name: deityName(data), role: ui(roleZh, roleEn), description: deityDescription(data) };
+    return { stage: stageName(data.stage), name: deityName(data), role: ui(roleZh, roleEn), description: textOf(data).lead };
   },
   selected: () => selected, select,
   // A session starts inside the hall: the prologue and the walk to the doors are skipped.

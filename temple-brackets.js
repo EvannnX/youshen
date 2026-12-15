@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { agedTempleMaterial } from './temple-materials.js?v=20261215-f4';
+import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
 
 // Bracket sets (斗拱) and rafters (椽) for the band between a hall's columns
 // and its eaves. One set is modelled once, at full size, then instanced along

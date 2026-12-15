@@ -1,15 +1,15 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, ashlarMaterial, lawnMaterial, pavingMaterial, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261215-f4';
-import { lightExterior } from './temple-facade.js?v=20261215-f4';
-import { buildBackdrop } from './temple-surroundings.js?v=20261215-f4';
-import { loadBakedLight, withBakedLight } from './temple-baked-light.js?v=20261215-f4';
+import { agedTempleMaterial, ashlarMaterial, lawnMaterial, pavingMaterial, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261215-g2';
+import { lightExterior } from './temple-facade.js?v=20261215-g2';
+import { buildBackdrop } from './temple-surroundings.js?v=20261215-g2';
+import { loadBakedLight, withBakedLight } from './temple-baked-light.js?v=20261215-g2';
 
 // The temple modelled in Blender (blender/build_hall.py, exported by
 // blender/export_glb.py): hall inside and out, gateway, towers, pagoda, garden.
 // The file carries geometry and material names only. Each name is given one
 // of the site's own materials here, mapped by world metres like the rest.
 
-const MODEL = 'assets/temple-built/temple.glb?v=20261215-f4';
+const MODEL = 'assets/temple-built/temple.glb?v=20261215-g2';
 const MURAL = 'assets/temple-textures/taoist-mural-fresco-v1.jpg';
 const GROUND_Y = -3.72;
 const MURAL_TINT = '#8d7c69'; // lamplit and smoke-darkened, not freshly printed

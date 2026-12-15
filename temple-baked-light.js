@@ -4,8 +4,8 @@ import * as THREE from 'three';
 // a pool of amber light on every deity, candles, darkness between. Surfaces the picture covers
 // show their own colour times that light, and ignore the page's realtime lamps.
 
-const PICTURE = 'assets/temple-built/hall-light.jpg?v=20261215-f4';
-const FACTS = 'assets/temple-built/hall-light.json?v=20261215-f4';
+const PICTURE = 'assets/temple-built/hall-light.jpg?v=20261215-g2';
+const FACTS = 'assets/temple-built/hall-light.json?v=20261215-g2';
 // Brings Blender's light to this page's exposure; and how much lamp reflection the surfaces keep.
 // `amber` leans the light from flame red toward the amber a camera sees it as, the way the film's grade does.
 const LOOK = { gain: .8, sheen: .5, amber: { tone: [1.3, .95, .58], amount: .35 } };

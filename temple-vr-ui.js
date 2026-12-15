@@ -82,7 +82,7 @@ export function paintDeityCard({ stage, name, role, description, labels }) {
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = style.accent; ctx.font = `400 26px ${style.sans}`;
     ctx.letterSpacing = '5px'; ctx.fillText(stage.toUpperCase(), margin, 96); ctx.letterSpacing = '0px';
-    ctx.fillStyle = style.text; ctx.font = `400 88px ${style.sans}`; ctx.fillText(name, margin, 204, width - margin * 2);
+    ctx.fillStyle = style.text; ctx.font = `700 88px ${style.sans}`; ctx.fillText(name, margin, 204, width - margin * 2);
     ctx.fillStyle = style.faint; ctx.font = `400 28px ${style.sans}`; ctx.fillText(role, margin, 254, width - margin * 2);
     ctx.fillStyle = style.rule; ctx.fillRect(margin, 292, width - margin * 2, 2);
     ctx.fillStyle = style.muted; ctx.font = `300 38px ${style.sans}`;
