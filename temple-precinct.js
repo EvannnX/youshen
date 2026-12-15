@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261119-vr';
-import { addBracketRow, addRafters } from './temple-brackets.js?v=20261119-vr';
-import { addRidge, addRoofTier, sideSpan, soffitHeight } from './temple-roof.js?v=20261119-vr';
-import { buildGrounds } from './temple-grounds.js?v=20261119-vr';
-import { buildSurroundings, TOWER } from './temple-surroundings.js?v=20261119-vr';
+import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261215-f4';
+import { addBracketRow, addRafters } from './temple-brackets.js?v=20261215-f4';
+import { addRidge, addRoofTier, sideSpan, soffitHeight } from './temple-roof.js?v=20261215-f4';
+import { buildGrounds } from './temple-grounds.js?v=20261215-f4';
+import { buildSurroundings, TOWER } from './temple-surroundings.js?v=20261215-f4';
 
 // What surrounds the hall: the garden below the terrace, a memorial gateway
 // the camera passes under on arrival, and a tall pagoda beside the hall.

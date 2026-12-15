@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261119-vr';
-import { ENVIRONMENT_INTENSITY } from './temple-environment.js?v=20261119-vr';
-import { agedTempleMaterial, ashlarMaterial, pavingMaterial } from './temple-materials.js?v=20261119-vr';
-import { addBracketRow, addHipBeam, addRafters, bracketPositions, BRACKET_HEIGHT } from './temple-brackets.js?v=20261119-vr';
-import { addRidge, addRoofTier, sideSpan, soffitHeight } from './temple-roof.js?v=20261119-vr';
-import { buildPrecinct, PLAZA_Y } from './temple-precinct.js?v=20261119-vr';
+import { hall } from './temple-layout.js?v=20261215-f4';
+import { ENVIRONMENT_INTENSITY } from './temple-environment.js?v=20261215-f4';
+import { agedTempleMaterial, ashlarMaterial, pavingMaterial } from './temple-materials.js?v=20261215-f4';
+import { addBracketRow, addHipBeam, addRafters, bracketPositions, BRACKET_HEIGHT } from './temple-brackets.js?v=20261215-f4';
+import { addRidge, addRoofTier, sideSpan, soffitHeight } from './temple-roof.js?v=20261215-f4';
+import { buildPrecinct, PLAZA_Y } from './temple-precinct.js?v=20261215-f4';
 
 // The great hall at night, a double-eaved 歇山 hall in the manner of a large
 // Fujian temple. It is a whole building, centred on z = 0: a stone terrace, a

@@ -1,20 +1,20 @@
 import * as THREE from 'three';
-import { columnRows, deityRows, hall } from './temple-layout.js?v=20261119-vr';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261119-vr';
-import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261119-vr';
+import { columnRows, deityRows, hall } from './temple-layout.js?v=20261215-f4';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261215-f4';
+import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261215-f4';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { deities } from './temple-space-data.js';
-import { templeProps } from './temple-props.js?v=20261119-vr';
+import { templeProps } from './temple-props.js?v=20261215-f4';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261119-vr';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261119-vr';
-import { applyNightEnvironment } from './temple-environment.js?v=20261119-vr';
-import { createGlobeIntro } from './temple-intro.js?v=20261119-vr';
-import { createVR } from './temple-vr.js?v=20261119-vr';
-import { createSoundscape } from './temple-sound.js?v=20261119-vr';
-import { loadBuiltTemple } from './temple-built.js?v=20261119-vr';
-import { stoneMaterial } from './temple-materials.js?v=20261119-vr';
+import { agedTempleMaterial } from './temple-materials.js?v=20261215-f4';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261215-f4';
+import { applyNightEnvironment } from './temple-environment.js?v=20261215-f4';
+import { createGlobeIntro } from './temple-intro.js?v=20261215-f4';
+import { createVR } from './temple-vr.js?v=20261215-f4';
+import { createSoundscape } from './temple-sound.js?v=20261215-f4';
+import { loadBuiltTemple } from './temple-built.js?v=20261215-f4';
+import { stoneMaterial } from './temple-materials.js?v=20261215-f4';
 
 const $ = id => document.getElementById(id);
 const USE_BUILT_TEMPLE = new URLSearchParams(location.search).get('temple') !== 'legacy';
@@ -90,8 +90,6 @@ function localizeStaticInterface() {
   $('helpOpen').setAttribute('aria-label', 'Visitor guide');
   $('detail').setAttribute('aria-label', 'Selected deity details');
   $('detailClose').setAttribute('aria-label', 'Close details');
-  document.querySelector('#story summary').textContent = 'Deity story';
-  document.querySelector('#story small').textContent = 'This display follows a curatorial sequence. Procession orders vary by locality.';
   $('rotate').textContent = 'Rotate figure'; $('retry').textContent = 'Retry loading';
   document.querySelector('.drawer-title h2').textContent = 'Deity index';
   $('directoryClose').setAttribute('aria-label', 'Close deity index');
@@ -109,8 +107,8 @@ function localizeStaticInterface() {
   document.querySelector('#help h2').textContent = 'Let the lantern light introduce the deities';
   const help = document.querySelectorAll('#help p');
   help[0].textContent = 'Drag to look around. Use W A S D or the arrow keys to walk. On mobile, use the direction controls at bottom right.';
-  help[1].textContent = 'Select a figure, nameplate or index entry to travel to its station. The bottom arrows follow the curatorial route. Main Altar takes you directly to the Five Emperors.';
-  help[2].textContent = 'After selecting a figure, you can rotate it. A reference image remains visible while a model loads, and failed loads can be retried.';
+  help[1].textContent = 'Select a figure, nameplate or index entry to travel to its station. The bottom arrows step to the previous or next figure. Main Altar takes you directly to the Five Emperors.';
+  help[2].textContent = 'After selecting a figure, you can rotate it.';
   $('helpDone').textContent = 'Begin visiting'; $('helpClose').setAttribute('aria-label', 'Close visitor guide');
   document.querySelector('#fatal h2').textContent = 'The immersive temple cannot open right now';
   $('fatalMessage').textContent = 'Please use a browser that supports WebGL.';
@@ -352,8 +350,8 @@ function updateStatus() {
   const s = stations[selected];
   if (!s) return;
   const states = isEnglish
-    ? { idle: 'Reference image is visible. Waiting to load.', loading: 'Loading 3D figure...', ready: '3D figure is in place.', error: 'Model could not load. Reference image remains visible.' }
-    : { idle: '已显示参考图，等待载入', loading: '正在载入三维神像…', ready: '三维神像已就位', error: '模型未能载入，当前显示参考图' };
+    ? { idle: 'Waiting to load', loading: 'Loading figure…', ready: '', error: 'The figure could not load' }
+    : { idle: '等待载入', loading: '正在载入神像…', ready: '', error: '神像未能载入' };
   $('modelStatus').textContent = states[s.state];
   $('retry').hidden = s.state !== 'error';
   $('rotate').disabled = s.state !== 'ready';
@@ -370,7 +368,7 @@ async function pump() {
   if (s.state !== 'idle') { pump(); return; }
   loading++; s.state = 'loading'; updateStatus();
   try {
-    const displayPath = `assets/temple-models/${s.data.model.split('/').pop()}`;
+    const displayPath = `assets/temple-models/${s.data.model.split('/').pop()}?v=20261215-f4`;
     const gltf = await loader.loadAsync(displayPath);
     const model = gltf.scene;
     // The original five scans face -X; current Tripo humanoid exports face +Z.
@@ -416,6 +414,23 @@ async function replaceProps() {
 }
 
 function start() { active = true; }
+/** The wall label beside a figure: name in both languages, a few facts, the text. */
+function labelFacts(deity) {
+  const [roleZh] = deity.role.split(/\s+—\s+/);
+  return isEnglish ? [['Section', stageName(deity.stage)]] : [['队序', deity.stage], ['身份', roleZh]];
+}
+function writeLabel(deity) {
+  $('detailName').textContent = deityName(deity);
+  const alt = $('detailAlt');
+  alt.textContent = isEnglish ? deity.name : englishNames[deity.name] || '';
+  alt.lang = isEnglish ? 'zh-CN' : 'en';
+  $('detailFacts').replaceChildren(...labelFacts(deity).flatMap(([term, value]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = term; dd.textContent = value;
+    return [dt, dd];
+  }));
+  $('detailDesc').textContent = deityDescription(deity);
+}
 function select(index) {
   start(); selected = (index + stations.length) % stations.length;
   const s = stations[selected];
@@ -428,11 +443,8 @@ function select(index) {
     destination.x = Math.sign(s.root.position.x) * Math.max(0, hall.statueX - distance);
   }
   desired = { position: destination, look: new THREE.Vector3(s.root.position.x, s.isAltar ? 6 : 3.45, s.root.position.z) };
-  $('story').open = innerWidth > 700;
   $('detail').hidden = false; $('directory').hidden = true;
-  $('detailName').textContent = deityName(s.data);
-  $('detailStage').textContent = stageName(s.data.stage);
-  $('detailDesc').textContent = deityDescription(s.data);
+  writeLabel(s.data);
   $('zone').textContent = s.isAltar ? ui('五福主坛', 'Five Emperors Altar') : stageName(s.data.stage);
   document.querySelectorAll('#deityList button').forEach((b, i) => b.classList.toggle('active', i === selected));
   requestModel(selected); updateStatus();
@@ -441,8 +453,7 @@ function select(index) {
 }
 deities.forEach((d, i) => {
   const b = document.createElement('button');
-  const n = document.createElement('span'); n.textContent = String(i + 1).padStart(2, '0');
-  b.append(n, deityName(d)); b.addEventListener('click', () => select(i)); $('deityList').appendChild(b);
+  b.append(deityName(d)); b.addEventListener('click', () => select(i)); $('deityList').appendChild(b);
 });
 $('count').textContent = deities.length;
 if ($('start')) $('start').onclick = () => { start(); $('help').showModal(); };

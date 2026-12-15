@@ -60,16 +60,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vermilion); out
 .directory:not([hidden]) ~ .location { visibility: hidden; }
 
 /* ---- panels: flat black, no frame ---- */
-.detail, .directory, dialog { background: rgba(8, 0, 0, .9); border: 0; border-radius: 0; backdrop-filter: none; color: var(--text); }
-.detail { width: 360px; padding: 40px; max-height: calc(100dvh - 160px); overflow-y: auto; }
-.detail h2 { font: 400 36px/1.4 var(--serif-cn); letter-spacing: .12em; margin: 14px 0 26px; }
-.detail p, dialog p { font: 300 15px/2 var(--serif-cn); color: rgba(255, 255, 255, .86); }
-.detail summary { color: var(--text-muted); font-size: 12px; letter-spacing: .22em; cursor: pointer; }
-.detail small { border: 0; color: var(--text-muted); font-size: 12px; line-height: 1.8; }
-.detail #modelStatus { color: var(--text-faint); font-size: 12px; letter-spacing: .08em; }
-.detail button { font-size: 14px; letter-spacing: .14em; padding-left: 0; }
-.detail .close, .close { padding: 8px; color: var(--text-muted); }
-.detail button:hover, .close:hover { color: var(--vermilion); text-decoration: none; }
+.directory, dialog { background: rgba(8, 0, 0, .9); border: 0; border-radius: 0; backdrop-filter: none; color: var(--text); }
+dialog p { font: 300 15px/2 var(--serif-cn); color: rgba(255, 255, 255, .86); }
+.close { padding: 8px; color: var(--text-muted); }
+.close:hover { color: var(--vermilion); text-decoration: none; }
 .drawer-title h2, dialog h2 { font: 400 24px/1.5 var(--serif-cn); letter-spacing: .16em; }
 #deityList button { font: 300 15px/1.6 var(--serif-cn); letter-spacing: .1em; }
 #deityList button.active { background: none; border: 0; color: var(--vermilion); }
@@ -91,9 +85,6 @@ dialog .primary:hover { color: var(--text); }
 @media (max-width: 600px) {
   .topbar { padding: 16px 24px; }
   .topbar .brand .en { font-size: .68rem; }
-  .detail { width: auto; padding: 28px; max-height: 55dvh; }
-  .detail h2 { font-size: 28px; margin: 10px 0 18px; }
-  .detail p { font-size: 14px; }
   .dock button { font-size: 12px; letter-spacing: .08em; }
   .location strong { font-size: 18px; }
 }
@@ -108,7 +99,7 @@ dialog .primary:hover { color: var(--text); }
 
 /* Latin text: the wide tracking above is tuned for Chinese characters. */
 :lang(en) .topbar nav a, :lang(en) .topbar nav button, :lang(en) .topbar nav #audioToggle, :lang(en) .dock button, :lang(en) .eyebrow,
-:lang(en) .detail h2, :lang(en) .detail summary, :lang(en) .detail button, :lang(en) .location strong,
+:lang(en) .location strong,
 :lang(en) #deityList button, :lang(en) .drawer-title h2, :lang(en) dialog h2, :lang(en) dialog .primary,
 :lang(en) .entrance-copy p, :lang(en) .entrance-copy small, :lang(en) .entrance-actions button { letter-spacing: .04em; }
 

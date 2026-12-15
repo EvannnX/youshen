@@ -1,19 +1,33 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, ashlarMaterial, lawnMaterial, pavingMaterial, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261119-vr';
-import { lightExterior } from './temple-facade.js?v=20261119-vr';
-import { buildBackdrop } from './temple-surroundings.js?v=20261119-vr';
+import { agedTempleMaterial, ashlarMaterial, lawnMaterial, pavingMaterial, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261215-f4';
+import { lightExterior } from './temple-facade.js?v=20261215-f4';
+import { buildBackdrop } from './temple-surroundings.js?v=20261215-f4';
+import { loadBakedLight, withBakedLight } from './temple-baked-light.js?v=20261215-f4';
 
 // The temple modelled in Blender (blender/build_hall.py, exported by
 // blender/export_glb.py): hall inside and out, gateway, towers, pagoda, garden.
 // The file carries geometry and material names only. Each name is given one
 // of the site's own materials here, mapped by world metres like the rest.
 
-const MODEL = 'assets/temple-built/temple.glb';
+const MODEL = 'assets/temple-built/temple.glb?v=20261215-f4';
 const MURAL = 'assets/temple-textures/taoist-mural-fresco-v1.jpg';
 const GROUND_Y = -3.72;
 const MURAL_TINT = '#8d7c69'; // lamplit and smoke-darkened, not freshly printed
 const TILE_TINT = '#b4573a';
-const GLOW = { lantern: '#ff9a4d', window: '#c9884c', flame: '#ffd27a' };
+const GLOW = { lantern: '#ff9a4d', window: '#c9884c', flame: '#ffd27a', ember: '#ff4a12' };
+
+// The hall's dressing (blender/dressing.py): candles, censers, offerings, the paper and ash at the door.
+// Colour as modelled there, in linear light, with roughness and metalness.
+const DRESSING = {
+  Dress_Wax: [.34, .018, .016, .42, 0], Dress_Wick: [.02, .016, .014, .9, 0], Dress_Ash: [.06, .057, .054, 1, 0],
+  Dress_Incense: [.2, .07, .04, .9, 0], Dress_Porcelain: [.72, .7, .64, .22, 0], Dress_Citrus: [.72, .27, .025, .5, 0],
+  Dress_Cake: [.5, .33, .15, .75, 0], Dress_Straw: [.4, .29, .14, .92, 0], Dress_Gold_Paper: [.72, .52, .18, .48, .55],
+  Dress_Red_Paper: [.52, .035, .03, .85, 0], Dress_Pewter: [.27, .27, .26, .5, .9], Dress_Rack_Timber: [.06, .03, .02, .6, 0],
+};
+// The page's lamps are far brighter than the candlelight these things stand in, so they are shown darker.
+const DRESSING_DIM = .4;
+const dressed = ([red, green, blue, roughness, metalness]) =>
+  new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(red, green, blue).multiplyScalar(DRESSING_DIM), roughness, metalness });
 
 const plain = (color, options = {}) => new THREE.MeshStandardMaterial({ color, roughness: .85, ...options });
 const lit = (color) => new THREE.MeshBasicMaterial({ color });
@@ -59,6 +73,9 @@ const SURFACES = {
   Glow: () => lit(GLOW.lantern),
   Window: () => lit(GLOW.window),
   Flame: () => lit(GLOW.flame),
+  Dress_Flame: () => lit(GLOW.flame),
+  Dress_Ember: () => lit(GLOW.ember),
+  ...Object.fromEntries(Object.entries(DRESSING).map(([name, spec]) => [name, () => dressed(spec)])),
 };
 
 function muralMaterial() {
@@ -70,7 +87,7 @@ function muralMaterial() {
   return new THREE.MeshStandardMaterial({ color: MURAL_TINT, map: painting, roughness: 1, side: THREE.DoubleSide });
 }
 
-function dress(root) {
+function dress(root, light) {
   const surfaces = new Map([['Mural', muralMaterial()]]);
   const unknown = new Set();
   root.traverse((object) => {
@@ -83,9 +100,19 @@ function dress(root) {
       surfaces.set(name, surface);
     }
     object.material = surfaces.get(name);
+    if (light && object.userData.baked) wearBakedLight(object, name, surfaces, light);
     object.frustumCulled = !object.isInstancedMesh; // instanced parts span the whole precinct
   });
   if (unknown.size) console.warn('Temple model: no surface defined for', [...unknown]);
+}
+
+/** Surfaces the baked light covers wear their own copy of the material, lit by that picture alone. */
+function wearBakedLight(object, name, surfaces, light) {
+  const key = `${name}|baked`;
+  if (!surfaces.has(key)) surfaces.set(key, withBakedLight(surfaces.get(name), light, name));
+  object.material = surfaces.get(key);
+  // The light's coordinates are the mesh's last set: its only one, or the one after the mural's own.
+  object.geometry.setAttribute('bakeUv', object.geometry.attributes.uv1 ?? object.geometry.attributes.uv);
 }
 
 /**
@@ -97,8 +124,8 @@ function dress(root) {
  */
 export function loadBuiltTemple({ scene, loader }) {
   buildBackdrop({ scene, groundY: GROUND_Y });
-  const ready = loader.loadAsync(MODEL).then((gltf) => {
-    dress(gltf.scene);
+  const ready = Promise.all([loader.loadAsync(MODEL), loadBakedLight()]).then(([gltf, light]) => {
+    dress(gltf.scene, light);
     scene.add(gltf.scene);
     return gltf.scene;
   });

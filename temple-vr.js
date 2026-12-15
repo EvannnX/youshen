@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { createControllerModel, createRay, createTeleportArc } from './temple-vr-controllers.js?v=20261119-vr';
-import { createImmersiveLight } from './temple-vr-light.js?v=20261119-vr';
-import { createPanel, paintDeityCard, paintIndex, paintWristMenu } from './temple-vr-ui.js?v=20261119-vr';
+import { createControllerModel, createRay, createTeleportArc } from './temple-vr-controllers.js?v=20261215-f4';
+import { createImmersiveLight } from './temple-vr-light.js?v=20261215-f4';
+import { createPanel, paintDeityCard, paintIndex, paintWristMenu } from './temple-vr-ui.js?v=20261215-f4';
 
 // The hall in a headset (WebXR, built around Meta Quest's Touch controllers).
 //
@@ -81,7 +81,8 @@ export function createVR({ renderer, scene, camera, stations, pickTargets, walk,
     const station = stations[indexOfFigure];
     if (!station) { card.visible = false; state.light?.aim(null); return; }
     card.paint(paintDeityCard({ ...describe(indexOfFigure), labels }));
-    placeCard(station); card.visible = true; index.visible = false;
+    // The floating card belongs to the headset; on an ordinary screen the page's own label does this job.
+    placeCard(station); card.visible = isActive(); index.visible = false;
     const opposite = stations.find((other) => !other.isAltar && other !== station && Math.abs(other.root.position.z - station.root.position.z) < .5);
     state.light?.aim(station, opposite);
   }

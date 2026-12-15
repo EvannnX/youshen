@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { columnRows, hall, horizontalScale, aisleInset } from './temple-layout.js?v=20261119-vr';
-import { agedTempleMaterial, remapped, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261119-vr';
+import { columnRows, hall, horizontalScale, aisleInset } from './temple-layout.js?v=20261215-f4';
+import { agedTempleMaterial, remapped, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261215-f4';
 
 const FLOOR_PAVERS = 2; // slabs per texture repeat edge
 const FLOOR_REPEAT_METRES = 2.4; // → 1.2 m square paving

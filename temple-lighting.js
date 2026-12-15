@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { deityRows, hall } from './temple-layout.js?v=20261119-vr';
+import { deityRows, hall } from './temple-layout.js?v=20261215-f4';
 
 // A hall at night, lit the way the homepage is coloured: near-black ground,
 // warm lantern pools, the altar glowing at the far end.

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261119-vr';
+import { hall } from './temple-layout.js?v=20261215-f4';
 import { narration } from './temple-narration.js';
-import { agedTempleMaterial } from './temple-materials.js?v=20261119-vr';
-import { buildFacade } from './temple-facade.js?v=20261119-vr';
+import { agedTempleMaterial } from './temple-materials.js?v=20261215-f4';
+import { buildFacade } from './temple-facade.js?v=20261215-f4';
 
 const GATE_Z = 11.8;
 const BUILT_DOORWAY = { z: 12.45, half: 3.9, height: 8 }; // the modelled temple's door opening

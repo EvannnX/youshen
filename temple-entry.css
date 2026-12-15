@@ -3,6 +3,9 @@
 body{margin:0;background:var(--bg);color:var(--text);font:300 16px/1.7 var(--serif-cn)}
 main{min-height:100svh;display:grid;place-items:center;padding:112px 32px 64px}
 .site-nav{border:0}
+/* The temple film plays silently behind the guide, dimmed so the words stay legible. */
+.entry-film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.4);pointer-events:none}
+main{position:relative}
 .brand{position:fixed;left:clamp(24px,6vw,56px);top:28px;color:var(--text);text-decoration:none;font:14px/1.5 var(--serif-cn);letter-spacing:0}
 section{width:min(760px,100%);text-align:center}
 p{color:var(--vermilion);letter-spacing:.22em;font-size:12px}
@@ -13,6 +16,8 @@ h1{font:400 clamp(44px,8vw,82px)/1.35 var(--serif-cn);letter-spacing:.16em;margi
 .choices span{display:block;color:var(--text-muted);font:300 13px/1.8 var(--serif-cn);letter-spacing:.04em;margin-top:12px}
 .guide{max-width:440px;margin:auto}.guide p{color:var(--text-muted);line-height:2.2;letter-spacing:.04em;font-size:14px;margin-bottom:35px}
 .enter{font-size:20px;color:var(--vermilion)}
+/* Vermilion is lost against the red-robed emperors at the end of the film. */
+.entry-film~main p,.entry-film~main .enter:not(:hover){color:var(--text)}
 a:focus-visible{outline:2px solid var(--vermilion);outline-offset:8px}
 @media(max-width:600px){main{padding:96px 24px 48px}.choices{grid-template-columns:1fr;gap:25px}h1{letter-spacing:.12em;margin-bottom:35px}.choices a{font-size:23px}}
-@media(prefers-reduced-motion:reduce){a{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.entry-film{display:none}a{transition:none!important}}
