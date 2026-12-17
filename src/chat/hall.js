@@ -10,7 +10,7 @@ export const HALL = {
 };
 
 export const MUSIC = {
-  level: 0.7,        // between his answers the hall's music is plainly there
+  level: 0.49,       // between his answers the music sits back (70% of the earlier 0.7)
   ducked: 0.065,     // while he speaks: the music (mean -10.8 dBFS) sits 12 dB under his voice (about -22 dBFS)
   duckSeconds: 0.12, // time constant going down: out of the way before his first word lands
   riseSeconds: 1.4,  // and coming back once he has fallen quiet
