@@ -1,32 +1,38 @@
 /* ========================================
    游神 YÓUSHÉN — 顶塔骨
-   The deity fills the room. Title, two sentences and the names sit at the
-   bottom left (like the home hero); the performer and the one action sit at
-   the bottom right. Plain serif text, no boxes, vermilion only for the
-   action and hover.
+   The deity fills the room. The figures to choose from run along the bottom
+   edge as portraits; above them, the title and two sentences sit at the left
+   (like the home hero) and the performer with the one action at the right.
+   Type as on the other pages: serif for the title, Helvetica for the rest;
+   vermilion only for the action and the chosen figure.
    ======================================== */
 
 .motion-page {
     --edge: clamp(24px, 4vw, 64px);
-    --foot: clamp(32px, 7vh, 72px);
+    --gap: clamp(16px, 3vh, 32px);
     --nav-height: 72px;
+    /* the strip: a square head of --card, then its name on one line (three in English) */
+    --card: clamp(60px, 6vw, 84px);
+    --strip-bottom: clamp(14px, 2.6vh, 26px);
+    --strip-height: calc(var(--card) + 40px);
+    --strip-top: calc(var(--strip-bottom) + var(--strip-height));
     position: relative;
     height: 100svh;
-    min-height: 520px;
+    min-height: 560px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: var(--nav-height) var(--edge) var(--foot);
+    padding: var(--nav-height) var(--edge) calc(var(--strip-top) + var(--gap));
     overflow: hidden;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--serif-cn);
+    font-family: var(--sans);
 }
 
-/* ---- stage ---- */
+/* ---- stage: the figure stands above the strip, never behind it ---- */
 .motion-stage {
     position: absolute;
-    inset: var(--nav-height) 0 0;
+    inset: var(--nav-height) 0 var(--strip-top);
 }
 
 .motion-stage > canvas {
@@ -56,7 +62,7 @@
 .motion-page .motion-camera {
     position: absolute;
     right: var(--edge);
-    bottom: var(--foot);
+    bottom: var(--gap);
     width: clamp(220px, 26vw, 420px);
     aspect-ratio: 16 / 9;
     overflow: hidden;
@@ -94,57 +100,107 @@
     filter: brightness(0.92);
 }
 
-/* ---- title, text, names ---- */
+/* ---- title and text ---- */
 .motion-intro {
     position: relative;
     z-index: 1;
-    width: clamp(196px, 23vw, 320px);
+    width: clamp(220px, 24vw, 340px);
 }
 
 .motion-title {
     margin: 0;
-    font: 400 clamp(38px, 4.6vw, 68px)/1.15 var(--serif-cn);
-    letter-spacing: 0.06em;
+    font: 400 clamp(38px, 4.4vw, 64px)/1.15 var(--serif-cn);
+    letter-spacing: 0.04em;
 }
 
 .motion-text {
-    margin: clamp(12px, 2.2vh, 22px) 0 clamp(18px, 4vh, 40px);
+    margin: clamp(10px, 1.8vh, 18px) 0 0;
     color: var(--text-muted);
-    font-size: clamp(12px, 1vw, 14px);
-    line-height: 2;
-    letter-spacing: 0.04em;
+    font-size: 14px;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
     transition: opacity 0.6s ease;
 }
 
-.deity-choices {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 0 clamp(20px, 2.6vw, 44px);
+/* ---- the figures: portraits in a row, centred, scrolling sideways when they do not fit ---- */
+.deity-strip {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: var(--strip-bottom);
+    overflow-x: auto;
+    padding: 4px var(--edge) 6px;
+    scrollbar-width: none;
 }
 
-.deity-choices button {
+.deity-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.deity-track {
+    display: flex;
+    gap: clamp(6px, 0.7vw, 12px);
+    width: max-content;
+    margin-inline: auto;
+}
+
+.figure-choice {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 8px;
+    width: var(--card);
     border: 0;
     background: none;
-    padding: clamp(3px, 0.7vh, 7px) 0;
+    padding: 0;
     color: var(--text-faint);
-    font: 400 clamp(15px, 1.3vw, 19px)/1.6 var(--serif-cn);
-    letter-spacing: 0.14em;
-    text-align: left;
+    font: 400 12px/1.35 var(--sans);
+    letter-spacing: 0.04em;
+    white-space: nowrap; /* a five-character name stays whole, reaching a little into the gap */
+    text-align: center;
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
-.deity-choices button[aria-pressed="true"] {
+.figure-choice img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    opacity: 0.6;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.figure-choice img.is-missing {
+    visibility: hidden;
+}
+
+.figure-choice:hover,
+.figure-choice[aria-pressed="true"] {
     color: var(--text);
 }
 
-.deity-choices button:hover {
-    color: var(--vermilion);
+.figure-choice:hover img {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.figure-choice[aria-pressed="true"] img {
+    opacity: 1;
+    border-color: var(--vermilion);
 }
 
 /* ---- English: Latin text needs less tracking and a little more room ---- */
+:lang(en) .motion-page {
+    --strip-height: calc(var(--card) + 54px); /* the longest names run to three lines */
+}
+
 :lang(en) .motion-intro {
-    width: clamp(232px, 26vw, 340px);
+    width: clamp(240px, 26vw, 360px);
 }
 
 :lang(en) .motion-title {
@@ -157,18 +213,15 @@
     letter-spacing: 0.01em;
 }
 
-:lang(en) .deity-choices {
-    gap: 0 clamp(16px, 1.8vw, 28px);
-}
-
-:lang(en) .deity-choices button {
-    font-size: clamp(13px, 1.05vw, 16px);
-    letter-spacing: 0.02em;
+:lang(en) .figure-choice {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    white-space: normal;
+    text-wrap: balance;
 }
 
 :lang(en) .motion-enter {
-    text-indent: 0.12em;
-    letter-spacing: 0.12em;
+    --spacing: 0.12em;
 }
 
 /* ---- performer and action ---- */
@@ -186,21 +239,24 @@
     aspect-ratio: 4 / 5;
 }
 
+/* A framed button, as the 问神 page's 跋杯: it reads as something to press. */
 .motion-enter {
-    border: 0;
-    background: none;
-    padding: 10px 12px 0;
-    /* Trailing letter-spacing would push the word off the figure's axis. */
-    text-indent: 0.36em;
-    color: var(--vermilion);
-    font: 400 clamp(20px, 1.8vw, 26px)/1.5 var(--serif-cn);
-    letter-spacing: 0.36em;
+    --spacing: 0.36em;
+    margin-top: 10px;
+    border: 1px solid var(--vermilion);
+    border-radius: 1px;
+    background: rgba(8, 0, 0, 0.4);
+    /* Trailing letter-spacing would push the word off the figure's axis; the left pad evens it. */
+    padding: 0.55em 1.7em 0.55em calc(1.7em + var(--spacing));
+    color: var(--text);
+    font: 400 clamp(15px, 1.2vw, 17px)/1.5 var(--sans);
+    letter-spacing: var(--spacing);
     cursor: pointer;
-    transition: color 0.2s ease, opacity 0.2s ease;
+    transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 .motion-enter:hover {
-    color: var(--text);
+    background: var(--vermilion);
 }
 
 .motion-page.is-starting .motion-enter {
@@ -220,7 +276,7 @@
     z-index: 1;
     left: 0;
     right: 0;
-    bottom: 12px;
+    bottom: calc(var(--strip-top) + 8px);
     margin: 0;
     text-align: center;
     color: var(--text-muted);
@@ -229,21 +285,22 @@
     pointer-events: none;
 }
 
-.deity-choices button:focus-visible,
+.figure-choice:focus-visible,
 .motion-enter:focus-visible {
     outline: 2px solid var(--vermilion);
     outline-offset: 6px;
 }
 
-/* ---- narrow: the deity on top, names and the action stacked below ---- */
+/* ---- narrow: the deity on top, then the portraits, then the action ---- */
 @media (max-width: 700px) {
     .motion-page {
         --nav-height: 64px;
+        --card: 60px;
         display: grid;
-        grid-template-rows: minmax(0, 1fr) auto auto;
+        grid-template-rows: minmax(0, 1fr) auto auto auto;
         justify-items: center;
         align-items: stretch;
-        padding-bottom: 40px;
+        padding-bottom: 36px;
     }
 
     .motion-stage {
@@ -261,7 +318,6 @@
 
     .motion-intro {
         width: auto;
-        padding-top: 12px;
     }
 
     .motion-title,
@@ -274,24 +330,19 @@
         white-space: nowrap;
     }
 
-    .deity-choices {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0 16px;
-    }
-
-    .deity-choices button {
-        padding: 4px 0;
-        font-size: 16px;
+    .deity-strip {
+        position: relative;
+        bottom: auto;
+        justify-self: stretch;
+        margin: 12px calc(-1 * var(--edge)) 0;
     }
 
     :lang(en) .motion-intro {
         width: auto;
     }
 
-    :lang(en) .deity-choices button {
-        font-size: 14px;
+    .motion-status {
+        bottom: 8px;
     }
 
     .motion-action {

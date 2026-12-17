@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.6566, 0.0797], "halfWidth": 0.013, "droop": 0, "chin": [2.4, 1.9]},
+  "preview": "blender/review/chat/xiao-taizi/preview-2.png",
+  "notes": "Stylised smiling mouth: a black outline above a red crescent; the parting is the thin crease inside the red (probe normals turn at y 0.6556 at the midline). The crease curves up toward the corners (0.6569 at x +-0.008), so it is a smile and droop would have to be negative; the level line sits in the vertex gap just above the midline groove (groove 0.6554 to 0.6563, upper lip from 0.6569) and the taper keeps the curved outer part shut. Top edge of the opening is slightly saw-toothed. Chin lowered to [2.4, 1.9]: with the default the chin's underside showed a hard step."
+}

@@ -21,6 +21,16 @@ POSES = {'哪吒': (.26, .12, .13), '华光大世子': (.26, .12, .13), '金龙�
          '孩儿弟': (.5, .5, .18), '小太子': (.5, .5, .18), '七爷': (.43, .42, .18), '八爷': (.46, .46, .18),
          '文状元': (.46, .46, .18), '马元帅': (.44, .42, .2), '温元帅': (.44, .42, .2), '康元帅': (.44, .42, .2)}
 DEFAULT_POSE = (.55, .65, .18)
+# HALL_SCANS=source builds with the original scans instead of the copies reduced for the page. The
+# reduced copies lose detail, and some lose their faces. These keep the reduced copy, because only it
+# can lower its arms: the original of 七爷 has no rig, and the others' originals are bound to the
+# root bone alone, so their arm bones move nothing.
+RIGGED_ONLY_WHEN_REDUCED = {'七爷', '华光大世子', '金龙太子', '长郡主', '哪吒', '小太子'}
+
+
+def model_path(figure):
+    wants_scan = os.environ.get('HALL_SCANS') == 'source' and figure['name'] not in RIGGED_ONLY_WHEN_REDUCED
+    return os.path.join(ROOT, figure['sourceModel'] if wants_scan else figure['files']['hall']['path'])
 
 
 def manifest():
@@ -37,6 +47,17 @@ def aim(armature, bone, end, target):
     direction = (end.head - bone.head).normalized()
     turn = direction.rotation_difference(target.normalized()).to_matrix().to_4x4()
     bone.matrix = Matrix.Translation(bone.head) @ turn @ Matrix.Translation(-bone.head) @ bone.matrix
+    bpy.context.view_layer.update()
+
+
+def at_rest(objects):
+    """Drop any animation a scan came with and return its rig to the rest pose it was bound in."""
+    for armature in (obj for obj in objects if obj.type == 'ARMATURE'):
+        armature.animation_data_clear()
+        for bone in armature.pose.bones:
+            bone.location, bone.scale = (0, 0, 0), (1, 1, 1)
+            bone.rotation_mode = 'QUATERNION'
+            bone.rotation_quaternion = (1, 0, 0, 0)
     bpy.context.view_layer.update()
 
 
@@ -88,8 +109,9 @@ def without_bone_shapes(objects):
 
 
 def place(figure, collection):
-    path = os.path.join(ROOT, figure['files']['hall']['path'])
+    path = model_path(figure)
     objects = without_bone_shapes(capture(lambda: bpy.ops.import_scene.gltf(filepath=path)))
+    at_rest(objects)
     arms = relax(objects, figure['name'])
     holder = bpy.data.objects.new(f"Figure_{figure['index']:02d}", None)
     bpy.context.scene.collection.objects.link(holder)

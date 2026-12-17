@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080000">
+  <title>问世子</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="deity-chat.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+  <link rel="modulepreload" href="assets/vendor/three/three.module.js">
+</head>
+<body class="is-loading">
+  <audio id="hallMusic" preload="none" loop playsinline src="assets/audio/temple-ambient.m4a"></audio>
+  <canvas id="scene" aria-label="赵世子神像"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="游神首页"><span class="cn">游神</span><span class="en">YÓUSHÉN</span></a>
+    <nav><a href="temple-space.html">神殿</a><button id="soundToggle" aria-pressed="true" aria-label="关闭声音">声音开</button></nav>
+  </header>
+
+  <main class="stage">
+    <section class="invite" id="invite">
+      <h1 id="deityName">赵世子</h1>
+      <p class="origin" id="deityPlace">长乐 厚福</p>
+      <button id="cast" class="cast" disabled>跋杯</button>
+      <p class="cast-said" id="castSaid" aria-live="polite"></p>
+    </section>
+
+    <p class="disclosure">借神像开口的是人工智能，不代表神意。</p>
+
+    <section class="oracle" id="oracle" aria-live="polite">
+      <p class="asked" id="asked"></p>
+      <p class="spoken" id="spoken" lang="zh-CN"></p>
+    </section>
+
+    <form class="ask" id="ask" hidden autocomplete="off">
+      <label class="visually-hidden" for="question" id="questionLabel">向世子发问</label>
+      <input id="question" name="question" maxlength="120" placeholder="向世子发问" enterkeyhint="send">
+      <button type="button" id="listen" hidden aria-label="用说的">说</button>
+      <button type="submit" id="send">问</button>
+      <button type="button" id="leave">辞别</button>
+    </form>
+  </main>
+
+  <p class="loading" id="loading" role="status">载入</p>
+
+  <script type="module" src="deity-chat.js"></script>
+</body>
+</html>

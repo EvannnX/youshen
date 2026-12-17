@@ -137,6 +137,7 @@ a {
     display: flex;
     align-items: center;
     gap: clamp(1rem, 2vw, 2rem);
+    margin-left: 24px;
 }
 
 .nav-links a {
@@ -169,6 +170,41 @@ a {
 
 .nav-links a:hover::after {
     transform: scaleX(1);
+}
+
+/* Each label stays on one line; the English ones, longer, close up their tracking to fit.
+   :where() keeps these no weightier than the rules above, so editorial.css, loaded later on
+   the content pages, still sets its own quieter tracking there. */
+.nav-links a {
+    white-space: nowrap;
+}
+
+:where(:lang(en)) .nav-links a {
+    letter-spacing: 0.14em;
+}
+
+@media (max-width: 1180px) {
+    :where(:lang(en)) .nav-links {
+        gap: 0.9rem;
+    }
+
+    :where(:lang(en)) .nav-links a {
+        letter-spacing: 0.06em;
+    }
+}
+
+/* Just above the width where the links give way to the page, the English row is set smaller
+   on every page, the content pages included (hence the full weight here). */
+@media (max-width: 1040px) {
+    :lang(en) .nav-links {
+        gap: 0.6rem;
+        margin-left: 16px;
+    }
+
+    :lang(en) .nav-links a {
+        font-size: 10.5px;
+        letter-spacing: 0.02em;
+    }
 }
 
 .nav-cta {
@@ -490,40 +526,6 @@ a {
 }
 
 /* ==========================================
-   QUOTE / STATEMENT
-   ========================================== */
-.statement {
-    padding: clamp(80px, 12vh, 160px) clamp(24px, 6vw, 80px);
-    text-align: center;
-    position: relative;
-}
-
-.statement-text {
-    font-size: clamp(20px, 3vw, 40px);
-    font-weight: 300;
-    line-height: 1.6;
-    max-width: 20ch;
-    margin: 0 auto;
-    color: var(--text);
-    opacity: 0;
-    transform: translateY(30px);
-}
-
-.statement-text em {
-    font-family: var(--serif-en);
-    font-style: italic;
-    color: var(--vermilion);
-}
-
-.statement-line {
-    width: 40px;
-    height: 1px;
-    background: var(--vermilion);
-    margin: 2rem auto 0;
-    opacity: 0;
-}
-
-/* ==========================================
    FOOTER
    ========================================== */
 .site-footer {
@@ -694,11 +696,6 @@ a {
         font-size: 14px;
     }
 
-    .statement-text {
-        font-size: clamp(28px, 2.4vw, 46px);
-    }
-
-    .statement,
     .site-footer {
         padding-left: max(80px, calc((100vw - var(--layout-wide-max)) / 2 + 80px));
         padding-right: max(80px, calc((100vw - var(--layout-wide-max)) / 2 + 80px));

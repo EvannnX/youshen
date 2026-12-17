@@ -19,17 +19,19 @@
   <link rel="preload" as="image" href="assets/intro/china-night.jpg" crossorigin fetchpriority="high">
   <link rel="preload" as="image" href="assets/intro/fujian-night.jpg" crossorigin fetchpriority="high">
   <link rel="preload" as="fetch" href="assets/intro/geo.json" crossorigin fetchpriority="high">
-  <link rel="stylesheet" href="temple-space.css?v=original-1">
+  <link rel="stylesheet" href="temple-space.css?v=20261217-ask">
   <link rel="stylesheet" href="temple-audio.css?v=20261009-1">
   <link rel="stylesheet" href="temple-minimal.css">
   <link rel="stylesheet" href="temple-entrance.css?v=finish-1">
+  <!-- The hall cannot appear without its light; left to itself the browser fetches this after every deity. -->
+  <link rel="preload" as="image" href="assets/temple-built/hall-light.jpg?v=20261215-g2" crossorigin fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
   <link rel="stylesheet" href="temple-theme.css?v=20261213-label">
   <link rel="stylesheet" href="temple-label.css?v=20261215-6">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
   <link rel="modulepreload" href="assets/vendor/three/three.module.js">
-  <link rel="modulepreload" href="temple-space.js?v=20261215-g2">
+  <link rel="modulepreload" href="temple-space.js?v=20261217-ask">
   <link rel="modulepreload" href="temple-intro.js?v=20261215-g2">
 </head>
 <body>
@@ -51,7 +53,7 @@
       <dl class="label-facts" id="detailFacts"></dl>
       <p class="label-lead" id="detailLead"></p>
       <p class="label-text" id="detailDesc"></p>
-      <footer class="detail-actions"><button id="rotate">旋转神像</button><button id="retry" hidden>重新加载</button><span id="modelStatus" role="status"></span></footer>
+      <footer class="detail-actions"><a id="askDeity" class="ask" href="deity-chat.html" hidden>问神</a><button id="rotate">旋转神像</button><button id="retry" hidden>重新加载</button><span id="modelStatus" role="status"></span></footer>
     </div>
   </aside>
   <aside class="directory" id="directory" hidden><div class="drawer-title"><h2>神位索引</h2><button id="directoryClose" aria-label="关闭神位索引">×</button></div><div id="deityList"></div></aside>
@@ -62,7 +64,7 @@
   <div id="fatal" class="fatal" hidden><h2>暂时无法开启三维神殿</h2><p id="fatalMessage">请使用支持 WebGL 的浏览器访问。</p><a href="gallery.html">前往神像馆</a></div>
   <noscript><div class="fatal">请启用 JavaScript，或<a href="gallery.html">前往神像馆</a>。</div></noscript>
   <script type="module">
-    import('./temple-space.js?v=20261215-g2').catch(error => {
+    import('./temple-space.js?v=20261217-ask').catch(error => {
       console.error(error);
       document.getElementById('fatal').hidden = false;
       if (location.protocol === 'file:') document.getElementById('fatalMessage').textContent = new URLSearchParams(location.search).get('lang') === 'en'

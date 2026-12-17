@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.7828, 0.0598], "halfWidth": 0.012, "droop": 0.001, "chin": [2.3, 1.8]},
+  "preview": "blender/review/chat/wen-zhuangyuan/preview-1.png",
+  "notes": "Dark red lips with a dark band under the upper lip. The groove (probe crease at y 0.7831) runs from 0.7832 to 0.7838 at the middle down to 0.7820 at the corners, so droop 0.001; the line sits in the vertex gap just below the groove (lower lip's top row 0.7816 to 0.7825). Clean opening; a faint light sliver at the midline and a hairline of the painted groove line along its top edge. Chin lowered to [2.3, 1.8]."
+}

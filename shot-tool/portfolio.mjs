@@ -67,7 +67,7 @@ async function capture(browser, name, figure) {
   const problems = [];
   page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text().slice(0, 300)); });
   page.on('pageerror', (error) => problems.push(String(error).slice(0, 300)));
-  await page.goto(`http://localhost:${PORT}/temple-space.html?lang=en${shot.vr ? '&vr=preview' : ''}`, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(`http://localhost:${PORT}/temple-space.html?fx=full&lang=en${shot.vr ? '&vr=preview' : ''}`, { waitUntil: 'load', timeout: 120000 });
   await page.addStyleTag({ content: HIDE_HUD + (shot.card ? '' : ' #detail{display:none!important}') });
   await page.waitForFunction(() => window.templeShot, null, { timeout: 60000 });
   await page.evaluate(() => document.querySelector('.entrance-skip')?.click());
@@ -115,7 +115,7 @@ async function capture(browser, name, figure) {
 async function contactSheet(browser) {
   const size = { width: 960, height: 540 };
   const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-  await page.goto(`http://localhost:${PORT}/temple-space.html?lang=en`, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(`http://localhost:${PORT}/temple-space.html?fx=full&lang=en`, { waitUntil: 'load', timeout: 120000 });
   await page.addStyleTag({ content: `${HIDE_HUD} #detail{display:none!important}` });
   await page.waitForFunction(() => window.templeShot, null, { timeout: 60000 });
   await page.evaluate(() => document.querySelector('.entrance-skip')?.click());

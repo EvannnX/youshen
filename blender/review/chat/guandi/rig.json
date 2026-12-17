@@ -1,0 +1,11 @@
+{
+  "url": "assets/deity-chat/guandi.glb",
+  "jaw": {
+    "mouth": [-0.0065, 0.7356, 0.0198],
+    "halfWidth": 0.0115,
+    "droop": 0.0008,
+    "chin": [4, 2.5]
+  },
+  "preview": "blender/review/chat/guandi/preview-2.png",
+  "notes": "Face midline is off file x=0, at x=-0.0065 (philtrum; lip crease symmetric about -0.006). Parting is a clear geometric crease at y 0.7356 (normals flip from -0.9 to +0.7), level to near the corners. The figure's left moustache strand hangs over the +x part of the mouth from about x=+0.0025 (u 0.78), so the default taper (outer 0.69) keeps the opening off it; do not widen the taper. Survey grid labels are mirrored for +z figures (true x = 2*centre_x - label); probe and preview use true coordinates."
+}

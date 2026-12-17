@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.7207, 0.0550], "halfWidth": 0.0135, "droop": 0.0006, "chin": [2.3, 1.8]},
+  "preview": "blender/review/chat/ma-yuanshuai/preview-1.png",
+  "notes": "Red lips, slightly downturned. Coarse mesh: the probe crease is at y 0.7213 at the midline, lower toward the corners (about 0.7205 at x -0.011), and its vertices zigzag (0.7204 to 0.7211), so the line sits in the gap just below them (lower lip's top row 0.7197 to 0.7203). A line through the crease (0.7213) hung many light slivers into the opening; this one leaves a few faint slivers near the midline and a slightly jagged top edge. Chin lowered to [2.3, 1.8]."
+}

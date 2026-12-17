@@ -379,9 +379,9 @@ def main():
     print(f'HALL TRIANGLES (instances expanded): {triangles}')
     if os.environ.get('HALL_FIGURES', '1') != '0':
         figures.build(data)
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, 'hall.blend'))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, os.environ.get('HALL_OUT', 'hall.blend')))
     render()
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, 'hall.blend'))
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_DIR, os.environ.get('HALL_OUT', 'hall.blend')))
 
 
 main()

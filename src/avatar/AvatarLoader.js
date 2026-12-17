@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+// Same three.js release as the import map in motion.html and motion-sim.html.
+const DRACO_DECODER = 'https://unpkg.com/three@0.165.0/examples/jsm/libs/draco/gltf/';
 
 export const RETARGET_ROLES = [
     'hips',
@@ -50,7 +54,7 @@ export class AvatarLoader {
         this.targetHeight = options.targetHeight ?? 2.35;
         this.normalize = options.normalize ?? true;
         this.logger = options.logger ?? console;
-        this.loader = new GLTFLoader();
+        this.loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath(DRACO_DECODER));
 
         this.gltf = null;
         this.root = null;

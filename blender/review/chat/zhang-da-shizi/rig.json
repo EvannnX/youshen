@@ -1,0 +1,18 @@
+{
+  "url": "assets/deity-chat/zhang-da-shizi.glb",
+  "jaw": {
+    "mouth": [
+      0.0395,
+      0.296,
+      0.0025
+    ],
+    "halfWidth": 0.0115,
+    "droop": 0.001,
+    "chin": [
+      2.5,
+      1.9
+    ]
+  },
+  "preview": "blender/review/chat/zhang-da-shizi/preview-3.png",
+  "notes": "Parting crease at the midline at y 0.2960 (probe normals flip between 0.2962 and 0.2958), lips' surface x 0.0384-0.0397 there. Face midline is at z 0.0025, not 0 (symmetric probes at z -0.004 and 0.009 find the crease at the same height). Chin raised to [2.5, 1.9] because the chin's underside sits about 1.8 half-widths below the parting and creased with the default. preview-1/2 were made with the old rotated camera; preview-3 is upright."
+}

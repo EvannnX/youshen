@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.7468, 0.0535], "halfWidth": 0.0138, "droop": 0, "chin": [2.3, 1.8]},
+  "preview": "blender/review/chat/jinlong-taizi/preview-3.png",
+  "notes": "Black painted lips. The mesh is coarse here: the vertices along the lip groove zigzag between y 0.7473 and 0.7485, so a line through the groove (0.7476 to 0.7480) left fang-like spikes of black lip hanging into the opening. The line sits in the vertex gap just below the groove (lower lip's top row at 0.7457 to 0.7463): clean opening, one faint light sliver at the midline. Chin lowered to [2.3, 1.8]."
+}

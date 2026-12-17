@@ -1,0 +1,22 @@
+{
+  "url": "assets/deity-chat/qi-ye.glb",
+  "jaw": {
+    "mouth": [
+      0.02,
+      0.2245,
+      -0.004
+    ],
+    "halfWidth": 0.019,
+    "droop": 0.0065,
+    "chin": [
+      2.6,
+      2.3
+    ],
+    "behind": [
+      1.2,
+      0.7
+    ]
+  },
+  "preview": "blender/review/chat/qi-ye/preview-3.png",
+  "notes": "The mouth is carved already open: upper teeth, a dark mouth floor, then the long tongue hanging over the chin onto the robe. The parting runs along the bottom edge of the upper teeth (probe normals flip between y 0.2260 and 0.2240 at x 0.0187), so the dark floor, tongue, lower lip and chin go with the jaw and the teeth stay. The crescent mouth's corners sit much lower than its middle, hence the large droop 0.0065. Tongue tip is at y about 0.181 (2.3 half-widths below the parting), and the robe's collar comes up to the same height behind it, so chin [2.6, 2.3] takes the whole tongue and behind [1.2, 0.7] holds the neck and robe still (neck x about -0.005, robe x about 0; the tongue is in front of x 0.024). With the default chin/behind the robe under the tongue tore. The two white strands beside the tongue move with the jaw. Mouth z is -0.004 (face midline)."
+}

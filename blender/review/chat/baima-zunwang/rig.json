@@ -1,0 +1,11 @@
+{
+  "url": "assets/deity-chat/baima-zunwang.glb",
+  "jaw": {
+    "mouth": [0, 0.7356, 0.0286],
+    "halfWidth": 0.014,
+    "droop": 0.0008,
+    "chin": [4, 2.5]
+  },
+  "preview": "blender/review/chat/baima-zunwang/preview-1.png",
+  "notes": "The mesh has no crease at the painted parting: the upper-lip tubercle, the dark painted parting (y 0.7356) and the red painted lower lip lie on one smooth bulge whose geometric creases sit at y 0.7388 (notch above the tubercle) and y 0.7324 (a fold inside the lower lip). The parting follows the painted dark line, so the red lower lip moves with the jaw. Mouth corners are hidden under the moustache at about x = +-0.013; the default taper keeps the opening off it."
+}

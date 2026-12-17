@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.78985, 0.0752], "halfWidth": 0.0105, "droop": 0.0004, "chin": [2.3, 1.8]},
+  "preview": "blender/review/chat/zhang-junzhu/preview-3.png",
+  "notes": "Small mouth on a round face; by probe the crease is a little lower on the -x side (0.7894 at x -0.006, 0.7898 at +0.006, about 0.7890 at -0.010), hence droop 0.0004. The groove vertices lie at y 0.7892 to 0.7896 and the upper lip's underside starts at 0.7898 to 0.7903, so the line sits just above the groove: the dark painted parting line goes down with the lower lip as its inner rim. The painted red and the thin painted line are slightly asymmetric left to right. One small light sliver at one end of the opening. Chin lowered to [2.3, 1.8]."
+}

@@ -29,8 +29,8 @@ def strip_scene():
     doomed = set(figures.all_objects) if figures else set()
     for obj in bpy.data.objects:
         base = obj.name.split('.')[0]
-        if obj.type != 'MESH' or base in LEFT_TO_THE_PAGE:
-            doomed.add(obj)
+        if obj.type != 'MESH' or base in LEFT_TO_THE_PAGE or obj.hide_render:
+            doomed.add(obj)  # hidden from render: what the film's dressing replaced
     for obj in doomed:
         bpy.data.objects.remove(obj)
 
@@ -92,10 +92,10 @@ def export():
         filepath=OUT, export_format='GLB', export_apply=True, export_yup=True,
         export_gpu_instances=True, export_materials='EXPORT', export_image_format='NONE',
         export_texcoords=True, export_normals=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False,
-        export_cameras=False, export_lights=False, export_animations=False, export_skins=False, export_morph=False,
+        export_extras=True, export_cameras=False, export_lights=False, export_animations=False, export_skins=False, export_morph=False,
         export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6,
         export_draco_position_quantization=14, export_draco_normal_quantization=10,
-        export_draco_texcoord_quantization=12, export_draco_color_quantization=8)
+        export_draco_texcoord_quantization=14, export_draco_color_quantization=8)
     print(f'EXPORTED {OUT}: {os.path.getsize(OUT) / 1e6:.1f} MB')
 
 

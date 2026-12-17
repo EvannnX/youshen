@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { PoseTracker, POSE_CONNECTIONS } from './src/pose/PoseTracker.js?v=20261110-hands';
-import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20261110-1';
+import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20261215-draco';
 import { HumanoidRetargeter } from './src/avatar/HumanoidRetargeter.js?v=20261201-upright';
 import { RETARGET_OPTIONS } from './src/avatar/retargetConfig.js?v=20261110-1';
-import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261201-lang';
+import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261217-heads';
 import { computeFacingYaw } from './src/avatar/avatarFacing.js?v=20261110-2';
 import { demoLandmarks } from './src/sim/DemoPoseGenerator.js?v=20261201-upright';
 import { applyLanguage, deityName, otherLanguage, readLanguage, storeLanguage, translate } from './motion-i18n.js?v=20261201-lang';
@@ -23,6 +23,7 @@ const DEMO_HEAD_RADIUS = .09; // metres
 const FIRST_BODY_LANDMARK = 11; // lower indices are face points
 const DEMO_LEGS_UNTRACKED = Object.fromEntries([25, 26, 27, 28, 29, 30, 31, 32].map((index) => [index, false])); // knees, ankles, heels, toes
 const MAX_PIXEL_RATIO = 2;
+const PREVIEW_SIZE = { width: 160, height: 160 }; // the picker heads' layout size; the files are twice that
 const MODEL_LOADING = 'loading';
 const MODEL_ERROR = 'error';
 const CAMERA_DISTANCE = 4.9;
@@ -112,15 +113,33 @@ function setLanguage(lang) {
 }
 
 // ------------------------------------------------------------ deity choice
+// The cards are made once, so the portraits are not fetched again; a choice or a
+// language change only updates their names and which one is pressed.
 function renderDeityChoices() {
- els.deityChoices.replaceChildren(...DEITIES.map((deity, index) => {
- const button = document.createElement('button');
- button.type = 'button';
- button.textContent = deityName(state.lang, deity);
- button.setAttribute('aria-pressed', String(index === state.selectedIndex));
- button.addEventListener('click', () => selectDeity(index));
- return button;
- }));
+ if (!els.deityChoices.children.length) els.deityChoices.replaceChildren(...DEITIES.map(deityCard));
+ [...els.deityChoices.children].forEach((card, index) => {
+ card.querySelector('.figure-choice-name').textContent = deityName(state.lang, DEITIES[index]);
+ card.setAttribute('aria-pressed', String(index === state.selectedIndex));
+ });
+}
+
+function deityCard(deity, index) {
+ const card = document.createElement('button');
+ card.type = 'button';
+ card.className = 'figure-choice';
+ const portrait = document.createElement('img');
+ portrait.src = deity.previewUrl;
+ portrait.alt = '';
+ portrait.width = PREVIEW_SIZE.width;
+ portrait.height = PREVIEW_SIZE.height;
+ portrait.decoding = 'async';
+ // A missing portrait leaves the empty frame and the name, so the card still works.
+ portrait.addEventListener('error', () => portrait.classList.add('is-missing'), { once: true });
+ const name = document.createElement('span');
+ name.className = 'figure-choice-name';
+ card.append(portrait, name);
+ card.addEventListener('click', () => selectDeity(index));
+ return card;
 }
 
 function selectDeity(index) {

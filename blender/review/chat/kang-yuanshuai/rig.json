@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.8350, 0.0716], "halfWidth": 0.0118, "droop": 0.0006, "chin": [3.5, 2.0]},
+  "preview": "blender/review/chat/kang-yuanshuai/preview-1.png",
+  "notes": "Mustache, a tuft under the lower lip and a long goatee down to about y 0.70 in front of the chest. The lips have no groove in the mesh (probe normals turn smoothly); the parting is only the painted dark red line at y 0.8353 to 0.8360, through a coarse row of vertices at 0.8353 to 0.8364, so the line sits just under that row (lower lip's row 0.8338 to 0.8345) and the painted line stays with the upper lip. Chin [3.5, 2.0] carries the tuft and the top of the beard with the jaw and bends the beard smoothly lower down; moving the whole beard would also pull the chest armour behind it (only about 0.02 deeper), so it is not attempted. The material is glossy, so the opening shows light vertical streaks of highlight on the stretched triangles."
+}

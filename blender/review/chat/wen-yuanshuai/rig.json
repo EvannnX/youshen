@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.8442, 0.0680], "halfWidth": 0.0175, "droop": 0.0016, "chin": [3.5, 2.0]},
+  "preview": "blender/review/chat/wen-yuanshuai/preview-2.png",
+  "notes": "Blue face, red mustache and a full red beard. The painted red and pink band is all upper lip; the parting is the geometric groove under it (deepest vertex at y 0.8442), with an unpainted whitish lower lip below. The groove is level near the middle and drops sharply to the corners (0.8428 at x +-0.0155, 0.8410 at +-0.017), hence droop 0.0016; the taper keeps the outer part shut. With the default chin the beard showed a horizontal step where the chin met it; chin [3.5, 2.0] lets the beard follow the jaw smoothly. The mustache stays put. A few faint light slivers along the opening's top edge."
+}

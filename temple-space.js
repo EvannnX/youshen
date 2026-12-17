@@ -10,6 +10,7 @@ import { templeProps } from './temple-props.js?v=20261215-g2';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
 import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
 import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261215-g2';
+import { chatAddressFor, DEITIES } from './src/chat/deities.js?v=20261217-ask';
 import { applyNightEnvironment } from './temple-environment.js?v=20261215-g2';
 import { createGlobeIntro } from './temple-intro.js?v=20261215-g2';
 import { createVR } from './temple-vr.js?v=20261215-g2';
@@ -400,6 +401,17 @@ function labelFacts(deity) {
     ? [['Section', stageName(deity.stage)], ['Role', role], ['Look', look]]
     : [['队序', deity.stage], ['身份', roleZh], ['形象', look]];
 }
+/** The way from a figure's label to speaking with it (deity-chat.html), for the figures that can be asked. */
+function writeAsk(deity) {
+  const ask = $('askDeity');
+  const address = chatAddressFor(deity.name);
+  ask.hidden = !address;
+  if (!address) return;
+  const chat = Object.values(DEITIES).find((d) => d.name === deity.name);
+  ask.href = address;
+  ask.textContent = ui(`问${chat.short}`, 'Speak with the deity');
+  ask.setAttribute('aria-label', ui(`与${deity.name}对话`, `Speak with ${deityName(deity)} (in Chinese)`));
+}
 function writeLabel(deity) {
   $('detailName').textContent = deityName(deity);
   const alt = $('detailAlt');
@@ -412,6 +424,7 @@ function writeLabel(deity) {
   }));
   $('detailLead').textContent = textOf(deity).lead;
   $('detailDesc').textContent = textOf(deity).text;
+  writeAsk(deity);
   for (const el of [document.querySelector('.label'), $('detailDesc')]) el.scrollTop = 0;
 }
 function select(index) {

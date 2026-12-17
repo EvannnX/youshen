@@ -8,3 +8,24 @@
 .chapters { grid-template-columns: repeat(5, 1fr); }
 @media (max-width: 1100px) { .chapters { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { .chapters { grid-template-columns: 1fr; } }
+
+/* The cards share their rows (subgrid): label, title, English title, description and link line up
+   across a row of cards whatever the length of each text. A leading row keeps the text low, under
+   the large character, as the bottom-anchored cards used to sit. */
+.chapters {
+  --chapter-lead: clamp(48px, 9vh, 160px);
+  grid-auto-rows: var(--chapter-lead) auto auto auto auto auto;
+}
+.chapter-entry {
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  align-items: start;
+  min-height: 0;
+}
+.chapter-number { grid-row: 2; }
+.chapter-title-cn { grid-row: 3; }
+.chapter-title-en { grid-row: 4; }
+.chapter-desc { grid-row: 5; }
+.chapter-arrow { grid-row: 6; justify-self: start; }
+@media (max-width: 900px) { .chapters { --chapter-lead: 0px; } }

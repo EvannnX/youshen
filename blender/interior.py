@@ -256,13 +256,13 @@ def murals(mats):
 
 def altar_set(bronze, gilt, wax, flame, x, top, z_spread):
     """五供 laid along a table: a censer between two candlesticks and two vases."""
-    lathe(bronze, x, 0, [(.1, top), (.2, top + .03), (.26, top + .16), (.24, top + .3), (.19, top + .34), (.24, top + .37), (.22, top + .4)], segments=12)
+    lathe(bronze, x, 0, [(.1, top), (.2, top + .03), (.26, top + .16), (.24, top + .3), (.19, top + .34), (.24, top + .37), (.22, top + .4)], segments=48)
     for sign in (-1, 1):
         z = sign * z_spread
-        lathe(gilt, x, z, [(.13, top), (.05, top + .05), (.04, top + .3), (.11, top + .33), (.03, top + .36)], segments=10)
-        lathe(wax, x, z, [(.035, top + .36), (.035, top + .72)], segments=8)
-        lathe(flame, x, z, [(.01, top + .72), (.04, top + .78), (.03, top + .86), (.004, top + .95)], segments=6)
-        lathe(bronze, x, z * 1.75, [(.08, top), (.1, top + .03), (.07, top + .1), (.14, top + .3), (.11, top + .46), (.06, top + .52), (.1, top + .58)], segments=10)
+        lathe(gilt, x, z, [(.13, top), (.05, top + .05), (.04, top + .3), (.11, top + .33), (.03, top + .36)], segments=40)
+        lathe(wax, x, z, [(.035, top + .36), (.035, top + .72)], segments=24)
+        lathe(flame, x, z, [(.01, top + .72), (.04, top + .78), (.03, top + .86), (.004, top + .95)], segments=12)
+        lathe(bronze, x, z * 1.75, [(.08, top), (.1, top + .03), (.07, top + .1), (.14, top + .3), (.11, top + .46), (.06, top + .52), (.1, top + .58)], segments=40)
 
 
 def station(mats):

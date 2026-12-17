@@ -1,0 +1,10 @@
+site/
+cache/
+.wrangler/
+media-sizes.json
+node_modules/
+
+# Local secrets for `wrangler dev`: keys live here or in Cloudflare, never in git.
+.dev.vars
+.dev.vars.*
+.env

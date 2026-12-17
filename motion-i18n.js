@@ -17,6 +17,7 @@ const TEXT = {
         navProcession: '游行',
         navGallery: '神像馆',
         navTemple: '进入神殿',
+        navChat: '神前问心',
         langSwitch: 'EN',
         title: '顶塔骨',
         intro: '塔骨是竹编的神将身躯。游神时，人钻进去，顶着它走。在这里，镜头看着你，神将跟着你。',
@@ -39,6 +40,7 @@ const TEXT = {
         navProcession: 'Procession',
         navGallery: 'Statue Gallery',
         navTemple: 'Enter the Temple',
+        navChat: 'Ask the Gods',
         langSwitch: '中文',
         title: 'Carry the Tǎgǔ',
         intro: 'A tǎgǔ is the bamboo-woven body of a deity. In the procession a person steps inside and carries it. Here, the camera watches you and the deity follows.',
@@ -62,6 +64,7 @@ const LINKS = {
         procession: 'procession.html',
         gallery: 'gallery.html',
         temple: 'temple-3d-guide.html',
+        chat: 'deity-chat.html',
     },
     [LANG_EN]: {
         home: 'en/index.html',
@@ -70,6 +73,7 @@ const LINKS = {
         procession: 'en/procession.html',
         gallery: 'en/gallery.html',
         temple: 'en/temple-3d-guide.html',
+        chat: 'deity-chat.html',
     },
 };
 

@@ -8,8 +8,8 @@
  <title>顶塔骨 — 游神 Yóushén</title>
  <meta name="description" content="站到神像前，用你的身体顶起一尊数字塔骨。" />
 
- <link rel="stylesheet" href="style.css?v=20261111-clean" />
- <link rel="stylesheet" href="motion.css?v=20261201-lang" />
+ <link rel="stylesheet" href="style.css?v=20261217-nav" />
+ <link rel="stylesheet" href="motion.css?v=20261217-heads" />
  <script type="importmap">
  {
  "imports": {
@@ -48,6 +48,7 @@
             <a href="procession.html" data-link="procession" data-i18n="navProcession">游行</a>
             <a href="gallery.html" data-link="gallery" data-i18n="navGallery">神像馆</a>
             <a href="temple-3d-guide.html" data-link="temple" data-i18n="navTemple">进入神殿</a>
+            <a href="deity-chat.html" data-link="chat" data-i18n="navChat">神前问心</a>
             <a href="motion.html" class="nav-cta nav-active">顶塔骨</a>
             <a href="#en" id="langSwitch" data-i18n="langSwitch">EN</a>
         </nav>
@@ -68,8 +69,12 @@
  <div class="motion-intro">
  <h1 class="motion-title" data-i18n="title">顶塔骨</h1>
  <p class="motion-text" data-i18n="intro">塔骨是竹编的神将身躯。游神时，人钻进去，顶着它走。在这里，镜头看着你，神将跟着你。</p>
- <nav class="deity-choices" id="deitySelector" aria-label="选择神明" data-i18n-label="choicesLabel"></nav>
  </div>
+
+ <!-- The figures to choose from, each by its portrait, along the bottom edge. -->
+ <nav class="deity-strip" aria-label="选择神明" data-i18n-label="choicesLabel">
+ <div class="deity-track" id="deitySelector"></div>
+ </nav>
 
  <!-- Before the camera is on: a figure performs, and the deity follows it. -->
  <div class="motion-action">
@@ -80,7 +85,7 @@
  <p class="motion-status" id="motionStatus" aria-live="polite"></p>
  </main>
 
- <script type="module" src="motion.js?v=20261201-lang"></script>
+ <script type="module" src="motion.js?v=20261217-heads"></script>
 </body>
 
 </html>

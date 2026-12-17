@@ -1,0 +1,11 @@
+{
+  "url": "assets/deity-chat/wufu-dadi.glb",
+  "jaw": {
+    "mouth": [-0.3891, 0.3156, 0.0155],
+    "halfWidth": 0.0062,
+    "droop": 0.0005,
+    "chin": [4, 2.5]
+  },
+  "preview": "blender/review/chat/wufu-dadi/preview-2.png",
+  "notes": "The speaking figure 显灵公张元伯 (gold face, forehead mark) is at file x = -0.39, the end of the row that shows on the image left of a front survey (the survey grid labels it +0.39 because the labels are mirrored). The figures are about half the scale of the single temple gods, so the mouth is small (half-width 0.0062). Clear geometric crease at y 0.3156 (the painted grey band above it is the underside of the upper lip). He has a long goatee, so chin [4, 2.5] as for the other bearded gods. The other four figures are more than 30 half-widths away and do not move."
+}

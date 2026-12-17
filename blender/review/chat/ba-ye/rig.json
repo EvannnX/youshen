@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.7393, 0.047], "halfWidth": 0.024, "droop": 0.0012, "chin": [1.5, 1.1]},
+  "preview": "blender/review/chat/ba-ye/preview-3.png",
+  "notes": "Black face, frowning mouth that is already slightly open: a white-edged upper lip, then a recessed dark block with red bits (upper teeth or gum) at z 0.041, then the lower lip. The parting is under that block (probe crease about 0.7389, the block's underside down to 0.7390 to 0.7394). At 0.7389 the block's lowest vertices were split and hung light slivers into the opening; at 0.7393 the opening fills clean with dark red. The corners run down (frown), so droop 0.0012. The chin sits right on the robe: when open, the neck between chin and robe stretches into a dark band over the robe's neckline, as in the shut view's shadow but larger; tightening chin to [1.5, 1.1] changed little."
+}

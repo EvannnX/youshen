@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.7702, 0.0590], "halfWidth": 0.0105, "droop": 0.0002, "chin": [2.3, 1.8]},
+  "preview": "blender/review/chat/huaguang-da-shizi/preview-2.png",
+  "notes": "Parting is the geometric crease (probe normals turn from down to up at y 0.7702); the painted dark band just above it is the upper lip's underside and stays with the upper lip. Chin lowered to [2.3, 1.8] so the chin's underside stays round when open."
+}

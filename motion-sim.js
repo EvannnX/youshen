@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { POSE_CONNECTIONS } from './src/pose/PoseTracker.js?v=20261110-hands';
 import { LandmarkFilter } from './src/pose/LandmarkFilter.js';
-import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20261110-1';
+import { AvatarLoader } from './src/avatar/AvatarLoader.js?v=20261215-draco';
 import { HumanoidRetargeter } from './src/avatar/HumanoidRetargeter.js?v=20261110-hands';
 import { RETARGET_OPTIONS, LEGACY_RETARGET_OPTIONS } from './src/avatar/retargetConfig.js?v=20261110-1';
-import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261110-2';
+import { MOTION_DEITIES as DEITIES } from './src/avatar/deityCatalog.js?v=20261217-heads';
 import { computeFacingYaw } from './src/avatar/avatarFacing.js?v=20261110-2';
 import {
     DEFAULT_GAIT,

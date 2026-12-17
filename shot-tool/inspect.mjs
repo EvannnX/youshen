@@ -24,7 +24,7 @@ const server = http.createServer((request, response) => {
 
 const browser = await chromium.launch({ channel: 'chrome', headless: false, args: ['--use-angle=metal', '--enable-webgl', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: CELL, deviceScaleFactor: 1, reducedMotion: 'reduce' });
-await page.goto(`http://localhost:${PORT}/temple-space.html?lang=en`, { waitUntil: 'load', timeout: 120000 });
+await page.goto(`http://localhost:${PORT}/temple-space.html?lang=en&fx=${process.env.SHOT_FX ?? "full"}${process.env.SHOT_QUERY ?? ""}`, { waitUntil: 'load', timeout: 120000 });
 await page.addStyleTag({ content: HIDE });
 await page.waitForFunction(() => window.templeShot, null, { timeout: 60000 });
 await page.evaluate(() => document.querySelector('.entrance-skip')?.click());

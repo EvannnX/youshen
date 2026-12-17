@@ -1,0 +1,18 @@
+{
+  "url": "assets/deity-chat/zhang-er-shizi.glb",
+  "jaw": {
+    "mouth": [
+      0.0816,
+      0.285,
+      0.001
+    ],
+    "halfWidth": 0.0115,
+    "droop": 0,
+    "chin": [
+      2.5,
+      1.9
+    ]
+  },
+  "preview": "blender/review/chat/zhang-er-shizi/preview-3.png",
+  "notes": "Parting crease at the midline at y 0.2850 (probe normals flip between 0.2852 and 0.2848), crease x 0.0812; the darker painted line higher on the upper lip (y about 0.2875) is texture, not the parting. Parting is level (corners no lower than the middle), so droop 0. Chin raised to [2.5, 1.9] as for his brother. In the open preview the inside of the gap shows grey streaks off the midline: the scan's own grey crease surfaces showing through; moving mouth x by 0.001 did not change it."
+}

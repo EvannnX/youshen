@@ -1,0 +1,5 @@
+{
+  "jaw": {"mouth": [0, 0.7185, 0.094], "halfWidth": 0.030, "droop": 0},
+  "preview": "blender/review/chat/haier-di/preview-1.png",
+  "notes": "Sculpted open, laughing mouth: the upper lip overhangs a black-painted cavity (back wall about z 0.047), and the cavity floor (tongue, lower lip) rises toward the front. The line sits in the vertex gap between the upper lip's underside (lowest at y 0.7190) and the floor (0.7180 and below). The smile's corners curve up above the level line; droop cannot be negative, but the taper keeps the corners whole. Opening reads as a wider laugh; the black upper cavity and red upper lip stay. Chin and collar fine with the default chin."
+}
