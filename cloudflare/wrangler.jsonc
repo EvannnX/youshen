@@ -5,6 +5,8 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // The site's own address; Cloudflare makes its DNS record and certificate on deploy.
+  "routes": [{ "pattern": "youshen.bangxiaohci.com", "custom_domain": true }],
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
