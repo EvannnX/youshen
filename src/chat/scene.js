@@ -2,9 +2,12 @@
 // robe fall away, a candle low in front for the underside of the lips, a faint warm edge from
 // behind on the headdress. The camera kneels on the figure's axis and looks up. When the deity
 // first speaks it moves in once, slowly, and stays; after a long silence it draws back.
-// The head never moves on its own: head and body are one carved piece.
+// The head never moves on its own: head and body are one carved piece. A lively figure
+// (deities.js) moves as a whole with its speech instead, and its lips take the sound's shape.
 import * as THREE from 'three';
 import { approach } from './mouth.js';
+import { approachShape, shapedOpen, speakingOpen } from './lips.js';
+import { createBearing, stepBearing } from './bearing.js';
 import { loadFigure, prepareFigure } from './figure.js';
 
 // From a kneeling visitor's eye height on the figure's axis, looking up 8 to 9 degrees at the face
@@ -92,7 +95,7 @@ function flicker(t) {
 /**
  * figure: the figure's entry in deities.js; name: its name (the temple's pose table is keyed by it).
  */
-export function createScene(canvas, { figure, name, onProgress, marks = false } = {}) {
+export function createScene(canvas, { figure, name, onProgress, marks = false, lively = false } = {}) {
   const renderer = makeRenderer(canvas);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(COLOURS.ground);
@@ -114,8 +117,12 @@ export function createScene(canvas, { figure, name, onProgress, marks = false } 
   let mouthSource = () => 0;
   let jawOpen = 0;
   let openJaw = () => {};
+  let shapeLips = () => {};
+  let lipSource = () => 0;
+  let spread = 0;
   let stand = null;
   let bow = 0;
+  let bearing = createBearing();
   const clock = new THREE.Clock();
 
   function resize() {
@@ -142,8 +149,17 @@ export function createScene(canvas, { figure, name, onProgress, marks = false } 
     }
   }
 
-  function bear(dt) {
+  /** The lively figure: lean, dip, turn and tilt with its own speech (bearing.js). */
+  function carry(dt, heard) {
+    // from the voice itself, not the jaw: the jaw is held apart within a phrase and would never fall quiet
+    bearing = stepBearing(bearing, { open: heard, close: mark === 'close' }, dt);
+    const deg = THREE.MathUtils.degToRad;
+    stand.rotation.set(deg(bearing.lean.at), deg(bearing.turn.at), deg(bearing.tilt.at));
+  }
+
+  function bear(dt, heard) {
     if (!stand) return;
+    if (lively) return carry(dt, heard);
     const goal = mark === 'close' ? BEARING.bow : 0;
     bow += (goal - bow) * (1 - Math.exp(-dt / BEARING.bowSeconds));
     stand.rotation.x = THREE.MathUtils.degToRad(bow);
@@ -152,9 +168,14 @@ export function createScene(canvas, { figure, name, onProgress, marks = false } 
   function frame() {
     const dt = Math.min(clock.getDelta(), 0.1);
     const t = clock.elapsedTime;
-    jawOpen = approach(jawOpen, mouthSource(), dt);
-    openJaw(jawOpen);
-    bear(dt);
+    const heard = mouthSource();
+    jawOpen = approach(jawOpen, lively ? speakingOpen(heard, bearing.quiet) : heard, dt);
+    if (lively) {
+      spread = approachShape(spread, lipSource(), dt);
+      shapeLips(spread);
+      openJaw(shapedOpen(jawOpen, spread));
+    } else openJaw(jawOpen);
+    bear(dt, heard);
     if (lights) lights.candle.intensity = CANDLE * flicker(t);
     moveCamera(t);
     renderer.render(scene, camera);
@@ -169,6 +190,7 @@ export function createScene(canvas, { figure, name, onProgress, marks = false } 
     scene.add(prepared.model);
     stand = prepared.model;
     openJaw = prepared.openJaw;
+    shapeLips = prepared.shapeLips;
     face = prepared.face;
     if (marks) scene.add(markAt(prepared.mouth, 0.004));
     k = (figure.height / REFERENCE_HEIGHT) * (figure.frame ?? 1);
@@ -184,6 +206,10 @@ export function createScene(canvas, { figure, name, onProgress, marks = false } 
     /** A function the scene asks every frame for how open the mouth should be, 0 to 1. */
     setMouthSource(source) {
       mouthSource = source;
+    },
+    /** A function the scene asks every frame for the lips' shape, -1 (round) to 1 (wide). */
+    setLipSource(source) {
+      lipSource = source;
     },
     /** 'rest' for the whole figure, 'close' for the face while he speaks. */
     setMark(name) {

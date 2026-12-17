@@ -2,7 +2,7 @@
 // deity answers aloud. Picture comes from Chrome's screencast, sound from the page's own audio
 // graph (his voice and the hall's music, mixed as a visitor hears them), so the two line up.
 // Needs the local Worker (npm run dev in cloudflare/, port 8799) for the chat and voice.
-// Usage (from shot-tool/):  node chat-film.mjs <out dir> [deity id] [question]
+// Usage (from shot-tool/):  node chat-film.mjs <out dir> [deity id] [question] [extra query, e.g. still]
 import { chromium } from 'playwright';
 import { execFileSync } from 'child_process';
 import fs from 'fs';
@@ -17,7 +17,7 @@ const CASTS_PER_DAY = 3;         // after three casts the page closes for the da
 const VISITS = 6;
 const RATE = 30;
 
-const [outArg, deityId = 'zhao-shizi', question = 'Am I gonna get into Media Lab?'] = process.argv.slice(2);
+const [outArg, deityId = 'zhao-shizi', question = 'Am I gonna get into Media Lab?', extraQuery = ''] = process.argv.slice(2);
 if (!outArg) throw new Error('usage: node chat-film.mjs <out dir> [deity id] [question]');
 const out = path.resolve(outArg);
 const framesDir = path.join(out, 'frames');
@@ -74,7 +74,7 @@ const mark = (name) => { marks[name] = Date.now(); };
 const loaded = () => page.waitForFunction(() => !document.body.classList.contains('is-loading'), null, { timeout: 120000 });
 
 async function openVisit(first) {
-  if (first) await page.goto(`${SITE}/deity-chat.html?deity=${deityId}`, { waitUntil: 'load', timeout: 120000 });
+  if (first) await page.goto(`${SITE}/deity-chat.html?deity=${deityId}${extraQuery ? `&${extraQuery}` : ''}`, { waitUntil: 'load', timeout: 120000 });
   else {
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: 'load' });

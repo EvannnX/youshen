@@ -31,14 +31,14 @@ export function takeSentences(buffer, { force = false, longRun = 36 } = {}) {
   const sentences = [];
   let rest = buffer;
   for (;;) {
-    const end = rest.search(/[。！？；!?\n]/);
+    const end = rest.search(/[。！？；!?\n]|\.(?=\s)/); // an English full stop once a space follows it
     if (end >= 0) {
       const sentence = rest.slice(0, end + 1).trim();
       if (sentence) sentences.push(sentence);
       rest = rest.slice(end + 1);
       continue;
     }
-    const comma = rest.lastIndexOf('，');
+    const comma = Math.max(rest.lastIndexOf('，'), rest.lastIndexOf(', '));
     if (rest.length > longRun && comma > 8) {
       sentences.push(rest.slice(0, comma + 1).trim());
       rest = rest.slice(comma + 1);

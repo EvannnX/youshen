@@ -1,22 +1,21 @@
-// 问神: cast the blocks, ask, and the figure answers aloud. ?deity=<id> chooses the figure.
+// 问神: cast the blocks, ask, and the figure answers aloud. ?deity=<id> chooses the figure; ?lang=en is the English page.
 import { createScene } from './src/chat/scene.js';
 import { DEITIES, deityFromAddress } from './src/chat/deities.js';
 import { createVoice } from './src/chat/voice.js';
-import { castBlocks, CASTS, closedForToday, NOT_TODAY, readCastRecord, recordCast, REFUSAL_PAUSE_MS } from './src/chat/divination.js';
+import { castBlocks, CASTS, closedForToday, readCastRecord, recordCast, REFUSAL_PAUSE_MS } from './src/chat/divination.js';
 import { askDeity, takeSentences } from './src/chat/conversation.js';
 import { clack } from './src/chat/clack.js';
 import { MOUTH } from './src/chat/mouth.js';
 import { createMusic } from './src/chat/hall.js';
+import { deityIn, langFromAddress, otherLanguageAddress, pageWords } from './src/chat/page-words.js';
 
 const DEITY = deityFromAddress(location.search);
-const deity = DEITIES[DEITY];
-const LINES = {
-  silent: `${deity.short}默然。`,
-  'not-configured': '此刻无法作答。',
-  busy: '问的人多，稍后再问。',
-  offline: '连接中断，稍后再问。',
-  fallback: '此刻无法作答，稍后再问。',
-};
+const LANG = langFromAddress(location.search); // ?lang=en is the English page
+const words = pageWords(LANG);
+const deity = deityIn(LANG, DEITIES[DEITY], DEITY);
+const LINES = { ...words.lines, silent: words.silent(deity) };
+// The persona keeps silence in Chinese whatever the page's language; either form is silence.
+const SILENCES = new Set([pageWords('zh').silent(DEITIES[DEITY]), LINES.silent].map((line) => line.replace(/\s/g, '')));
 const QUESTION_MAX = 120;
 const QUESTIONS_PER_VISIT = 10;  // then he takes his leave
 const REST_AFTER_S = 40;     // with no new question for this long, the camera draws back
@@ -33,18 +32,41 @@ const ui = {
   listen: $('listen'), leave: $('leave'), oracle: $('oracle'), asked: $('asked'), spoken: $('spoken'), loading: $('loading'), sound: $('soundToggle'),
 };
 
-// For review: ?jaw=2 holds the mouth open that many degrees, ?mark=close takes the near shot
+// For review: ?jaw=2 holds the mouth open that many degrees, ?lips=-1 or 1 holds a lip shape, ?mark=close takes the near shot
 // (?mark=mouth a tight one on the lips), ?marks shows where the rig puts the mouth.
 const review = new URLSearchParams(location.search);
 
-/** The words on the page are the chosen deity's. */
+/** The words on the page are the chosen deity's, in the page's language. */
 function nameThePage() {
-  document.title = `问${deity.short}`;
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
+  document.title = words.title(deity);
   $('deityName').textContent = deity.name;
   $('deityPlace').textContent = deity.place;
-  $('scene').setAttribute('aria-label', `${deity.name}神像`);
-  ui.question.placeholder = `向${deity.short}发问`;
-  $('questionLabel').textContent = `向${deity.short}发问`;
+  $('scene').setAttribute('aria-label', words.figure(deity));
+  ui.question.placeholder = words.ask(deity);
+  $('questionLabel').textContent = words.ask(deity);
+  $('brand').href = words.home;
+  $('brand').setAttribute('aria-label', words.homeLabel);
+  $('templeLink').href = words.temple;
+  $('templeLink').textContent = words.templeLabel;
+  const other = $('langSwitch');
+  other.href = otherLanguageAddress(LANG, DEITY);
+  other.textContent = words.switchLabel;
+  other.lang = LANG === 'en' ? 'zh-CN' : 'en';
+  ui.cast.textContent = words.cast;
+  ui.send.textContent = words.send;
+  ui.listen.textContent = words.listen;
+  ui.listen.setAttribute('aria-label', words.listenLabel);
+  ui.leave.textContent = words.leave;
+  $('disclosure').textContent = words.disclosure;
+  ui.loading.textContent = words.loading;
+  ui.spoken.lang = LANG === 'en' ? 'en' : 'zh-CN';
+  showSound(true);
+}
+
+function showSound(on) {
+  ui.sound.textContent = on ? words.soundOn : words.soundOff;
+  ui.sound.setAttribute('aria-label', on ? words.soundOnLabel : words.soundOffLabel);
 }
 nameThePage();
 
@@ -52,10 +74,12 @@ const scene = createScene($('scene'), {
   figure: deity.figure,
   name: deity.name,
   marks: review.has('marks'),
-  onProgress: (share) => { ui.loading.textContent = share < 1 ? '载入' : ''; },
+  lively: deity.figure.lively && !review.has('still'), // ?still shows the jaw alone, for comparing
+  onProgress: (share) => { ui.loading.textContent = share < 1 ? words.loading : ''; },
 });
 const voice = createVoice({ deity: DEITY });
 scene.setMouthSource(() => voice.level());
+scene.setLipSource(() => voice.spread());
 let music = null; // the temple's music, from the first cast on
 
 function startMusic() {
@@ -69,6 +93,10 @@ function startMusic() {
 if (review.has('jaw')) {
   const held = Math.min(Math.max(Number(review.get('jaw')) || 0, 0), MOUTH.maxDegrees) / MOUTH.maxDegrees;
   scene.setMouthSource(() => held);
+}
+if (review.has('lips')) {
+  const held = Math.min(Math.max(Number(review.get('lips')) || 0, -1), 1); // ?lips=-1 round, 1 wide
+  scene.setLipSource(() => held);
 }
 if (['close', 'mouth'].includes(review.get('mark'))) scene.setMark(review.get('mark'));
 
@@ -98,11 +126,11 @@ let casts = loadCasts();
 
 scene.ready.then(() => {
   body.classList.remove('is-loading');
-  if (closedForToday(casts)) ui.castSaid.textContent = NOT_TODAY;
+  if (closedForToday(casts)) ui.castSaid.textContent = words.notToday;
   else ui.cast.disabled = false;
 }, (error) => {
   console.error('the figure did not load', error);
-  ui.loading.textContent = '模型未能载入，请刷新再试';
+  ui.loading.textContent = words.failed;
 });
 
 // ---- captions: the sentence being spoken, revealed as it is said ----
@@ -174,7 +202,10 @@ function keepSilent() {
   state.ends = [LINES.silent.length];
   ui.spoken.append(Object.assign(document.createElement('span'), { textContent: LINES.silent }));
 }
-const isSilence = (text) => text.replace(/\s/g, '') === LINES.silent || text.replace(/\s/g, '') === LINES.silent.slice(0, -1);
+const isSilence = (text) => {
+  const bare = text.replace(/\s/g, '');
+  return [...SILENCES].some((line) => bare === line || bare === line.slice(0, -1));
+};
 
 // ---- a turn: while he speaks the question line steps aside for his words ----
 function beginTurn() {
@@ -204,14 +235,16 @@ function cast() {
   ui.cast.disabled = true;
   ui.castSaid.textContent = '';
   clack(voice.context);
-  const result = CASTS[castBlocks()];
+  const fell = castBlocks();
+  const result = CASTS[fell];
+  const said = words.casts[fell];
   casts = recordCast(loadCasts(), result);
   keepCasts(casts);
   setTimeout(() => {
-    ui.castSaid.textContent = result.said;
+    ui.castSaid.textContent = said;
     if (result.answered) return open();
     if (closedForToday(casts)) {
-      ui.castSaid.textContent = `${result.said}${NOT_TODAY}`;
+      ui.castSaid.textContent = `${said}${LANG === 'en' ? ' ' : ''}${words.notToday}`;
       return;
     }
     const pause = result === CASTS.yin ? REFUSAL_PAUSE_MS : 0;
@@ -310,8 +343,7 @@ ui.ask.addEventListener('submit', (event) => {
 ui.sound.addEventListener('click', () => {
   const on = ui.sound.getAttribute('aria-pressed') !== 'true';
   ui.sound.setAttribute('aria-pressed', String(on));
-  ui.sound.textContent = on ? '声音开' : '声音关';
-  ui.sound.setAttribute('aria-label', on ? '关闭声音' : '开启声音');
+  showSound(on);
   voice.setMuted(!on);
   music?.setMuted(!on);
 });
@@ -320,7 +352,7 @@ ui.sound.addEventListener('click', () => {
 const Recognition = globalThis.SpeechRecognition ?? globalThis.webkitSpeechRecognition;
 if (Recognition) {
   const recognition = new Recognition();
-  recognition.lang = 'zh-CN';
+  recognition.lang = words.hearing;
   recognition.interimResults = true;
   ui.listen.hidden = false;
   recognition.addEventListener('result', (event) => {

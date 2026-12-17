@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { dressFigure } from './figure-materials.js';
 import { makeShaderJaw } from './jaw.js';
+import { applyLipDecal } from './lip-decal.js';
 import { refineAround } from './refine.js';
 import { MOUTH } from './mouth.js';
 import { applyRelaxedPose } from '../../temple-pose.js';
@@ -89,9 +90,24 @@ function place(model, figure) {
   return { mouth: mouthAt, face, scale };
 }
 
+/** Both openers in step (赵世子: the bone turns the jaw, the shader lifts the upper lip), or the one there is. */
+function both(first, second) {
+  if (first && second) return (share) => { first(share); second(share); };
+  return first ?? second ?? null;
+}
+
+/** The shader jaw for a scan with a jaw rig; for a figure with a jaw bone, only the lips, and only
+ *  if it is one of the lively figures (deities.js). */
+function shaderFor(model, figure) {
+  const rig = figure.jaw ?? (figure.bone && figure.lively && figure.mouth ? { mouth: figure.mouth, halfWidth: figure.halfWidth, lips: figure.lips } : null);
+  if (!rig) return null;
+  return makeShaderJaw(model, { forward: FORWARD[figure.forward], ...rig }, { turns: !figure.bone });
+}
+
 /**
- * figure: { url, height, forward, bone?, pose?, refine?, mouth?, halfWidth?, jaw? }
- * Returns { model, openJaw(share), face, mouth, scale }, the model standing in a group pivoting at its feet.
+ * figure: { url, height, forward, bone?, pose?, refine?, mouth?, halfWidth?, jaw?, lively?, lips?, decal? }
+ * Returns { model, openJaw(share), shapeLips(spread), face, mouth, scale }, the model standing in a
+ * group pivoting at its feet.
  */
 export function prepareFigure(gltf, figure, name) {
   const model = gltf.scene;
@@ -99,10 +115,12 @@ export function prepareFigure(gltf, figure, name) {
   if (figure.refine && figure.jaw) refineMouth(model, figure.jaw);
   const openBone = figure.bone ? boneJaw(model) : null;
   dressFigure(model);
-  const openShader = !figure.bone && figure.jaw ? makeShaderJaw(model, { forward: FORWARD[figure.forward], ...figure.jaw }) : null;
+  const shader = shaderFor(model, figure);
+  if (figure.decal) applyLipDecal(model, figure.decal);
   castShadows(model);
   const { face, mouth, scale } = place(model, figure);
   const stand = new THREE.Group(); // pivots at the feet, to incline while the deity speaks
   stand.add(model);
-  return { model: stand, openJaw: openBone ?? openShader ?? (() => {}), face, mouth, scale };
+  const still = () => {};
+  return { model: stand, openJaw: both(openBone, shader?.open) ?? still, shapeLips: shader?.shape ?? still, face, mouth, scale };
 }

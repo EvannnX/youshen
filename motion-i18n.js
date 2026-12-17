@@ -73,7 +73,7 @@ const LINKS = {
         procession: 'en/procession.html',
         gallery: 'en/gallery.html',
         temple: 'en/temple-3d-guide.html',
-        chat: 'deity-chat.html',
+        chat: 'deity-chat.html?lang=en',
     },
 };
 

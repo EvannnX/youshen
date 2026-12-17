@@ -28,6 +28,10 @@ const FIGURES = {
   'zhao-shizi': {
     url: 'assets/deity-chat/zhao-shizi.glb', height: STANDING, forward: '+x', bone: true,
     mouth: [0.09, 0.2695, -0.012], halfWidth: 0.0128,
+    // his nostrils sit just over a thin upper lip: the lips' shapes stop short of them (jaw.js LIP_REACH)
+    lips: { bandUp: [0.25, 0.6], liftBand: [0.12, 0.6], proud: [0.5, 1.2] },
+    // his lips again at four times the texture's resolution, laid over their patch of it (lip-decal.js)
+    decal: { url: 'assets/deity-chat/zhao-shizi-lips.webp', rect: [0.837402, 0.625, 0.048828, 0.053711] },
   },
   'zhang-da-shizi': scan('张大世子'),
   'zhang-er-shizi': scan('张二世子'),
@@ -55,8 +59,18 @@ const FIGURES = {
  * Each deity's words (from its persona, cloudflare/deity-words.mjs) with how the page shows it:
  * the figure above, with its fitted mouth and built file where there is one (blender/chat_rigs.mjs).
  */
+// Figures trying the livelier face: lips that take the shape of the sound, and a figure that leans,
+// nods and turns with its own speech (lips.js, bearing.js). The rest keep the jaw alone for now.
+export const LIVELY = new Set(['zhao-shizi', 'guandi']);
+// Their mouths' own adjustments: 关帝's parting closes gradually into the corners, not in a step.
+const LIVELY_JAW = { guandi: { taper: [0.1, 0.85] } };
+const livelyJaw = (id, jaw) => (jaw && LIVELY_JAW[id] ? { ...jaw, ...LIVELY_JAW[id] } : jaw);
+
 export const DEITIES = Object.fromEntries(
-  Object.entries(FIGURES).map(([id, figure]) => [id, { ...DEITY_WORDS[id], figure: { ...figure, ...DEITY_RIGS[id] } }]),
+  Object.entries(FIGURES).map(([id, figure]) => [id, {
+    ...DEITY_WORDS[id],
+    figure: { ...figure, ...DEITY_RIGS[id], jaw: livelyJaw(id, DEITY_RIGS[id]?.jaw ?? figure.jaw), lively: LIVELY.has(id) },
+  }]),
 );
 
 export const DEFAULT_DEITY = 'zhao-shizi';

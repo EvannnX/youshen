@@ -408,9 +408,9 @@ function writeAsk(deity) {
   ask.hidden = !address;
   if (!address) return;
   const chat = Object.values(DEITIES).find((d) => d.name === deity.name);
-  ask.href = address;
+  ask.href = isEnglish ? `${address}&lang=en` : address;
   ask.textContent = ui(`问${chat.short}`, 'Speak with the deity');
-  ask.setAttribute('aria-label', ui(`与${deity.name}对话`, `Speak with ${deityName(deity)} (in Chinese)`));
+  ask.setAttribute('aria-label', ui(`与${deity.name}对话`, `Speak with ${deityName(deity)}`));
 }
 function writeLabel(deity) {
   $('detailName').textContent = deityName(deity);

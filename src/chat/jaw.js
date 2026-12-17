@@ -4,6 +4,10 @@
 // straddles the parting stretches across the opening; those fragments are painted as the inside
 // of the mouth, red at the lips and dark at the middle, and only while it is open.
 //
+// The same shader also shapes the lips (lips.js): drawn wide toward the corners, or gathered in
+// and pushed forward, before the jaw turns them. A figure with a jaw bone of its own (赵世子)
+// takes only the lips from here.
+//
 // The weights follow blender/talking_head.py's jaw_weights, measured in half-widths of the mouth
 // so that one set of proportions fits every face. All positions are in the file's own space, the
 // space of the mesh's position attribute (before skinning), with +Y up.
@@ -23,6 +27,37 @@ const FIELD = { below: -0.78, above: 0.31 };      // away from the lips the weig
 const GIVE = { lip: 0.82, from: -0.078, to: -0.55 }; // the lower lip follows the jaw this much, the chin fully
 const AT_LIPS = { near: 0.31, far: 0.7, depth: [-0.63, -0.31] }; // where the lips take a side
 const INSIDE = { lining: '#661a14', deep: '#2a0504' }; // as figure-materials.js, the lining then the depth
+// The lips' shapes, in half-widths of the mouth. The lips are the band this high about the
+// parting, out to the corners and a little past, near the face's surface.
+export const LIP_SHAPE = {
+  band: [0.4, 1.1],     // below the parting: whole within the first, still beyond the second
+  reach: [0.95, 2.0],   // sideways: whole within the first, still beyond the second (clear of a beard)
+  surface: [-1.6, -0.6], // depth behind the lips' surface: still beyond the first, whole within the second
+  wide: 0.1,            // a wide shape carries each corner out by this share of its distance from the middle
+  gather: 0.34,         // a round one draws the corners in by this share
+  pout: 0.45,           // and pushes the middle of the lips forward this far
+  roundest: 0.6,        // the round shape is held to this much of its full strength: past it the cheek folds
+  poutReach: [0.3, 1.2], // the pout is whole within the first of the middle, gone beyond the second
+  // As the jaw opens the upper lip lifts too, about half as far as the lower lip drops
+  // (at 8 degrees the lower lip falls some 0.4 half-widths): most at the middle, none at the corners.
+  // Its inner face rises with it, so the lip rolls up whole instead of stretching over the gap.
+  lift: 0.2,            // half-widths the upper lip rises with the mouth fully open
+  liftForward: 0.07,    // and comes forward, rolling a little out
+  liftReach: [0.35, 1.3], // sideways: whole within the first, still beyond the second
+  liftSurface: [-2.5, -1.2], // depth: reaches further in than the shapes, to the lip's inner face
+};
+// Where the lips end upward and forward, per face (a rig's `lips` overrides these): above the
+// parting for the shapes (bandUp) and for the lift (liftBand), whole within the first and still
+// beyond the second; and in front of the lips' surface, where the nose is (proud), moved within the
+// first and still beyond the second. A beard hides a generous reach; a bare face with the nostrils
+// just over a thin upper lip (赵世子) needs a tight one, or the nose moves with the mouth.
+export const LIP_REACH = {
+  bandUp: [0.4, 1.1],
+  liftBand: [0.15, 0.95],
+  proud: [50, 51],
+};
+// A figure's own mouth (赵世子's MouthInterior) is moved by its bone alone.
+const OWN_INTERIOR = 'MouthInterior';
 
 /** smoothstep that also accepts falling edges (GLSL's is undefined for them). */
 export function ease(edge0, edge1, x) {
@@ -70,10 +105,10 @@ export function jawWeight(point, resolved) {
 }
 
 const GLSL_COMMON = /* glsl */ `
-uniform float uJawAngle;
+uniform float uJawAngle, uLipSpread, uLipOpen;
 uniform vec3 uJawMouth, uJawForward, uJawAxis, uJawPivot;
 uniform float uJawHalfWidth, uJawDroop;
-uniform vec2 uJawSide, uJawBehind, uJawChin, uJawTaper;
+uniform vec2 uJawSide, uJawBehind, uJawChin, uJawTaper, uLipBandUp, uLipLiftBand, uLipProud;
 varying float vJawCut;
 varying float vJawMouth;
 float jawEase(float a, float b, float x) {
@@ -104,20 +139,65 @@ vec3 jawWeight(vec3 p) {
   float collar = jawEase(-uJawChin.x, -uJawChin.y, v);
   return vec3(clamp(vertical * lateral * depth * collar, 0.0, 1.0), 1.0 - lower, atLips * open * lateral);
 }
+// How far a point of the lips moves for the current shape, in the file's own space.
+vec3 lipShift(vec3 p) {
+  if (uLipSpread == 0.0 && uLipOpen == 0.0) return vec3(0.0);
+  vec3 rel = p - uJawMouth;
+  float u = dot(rel, uJawAxis) / uJawHalfWidth;
+  float h = rel.y / uJawHalfWidth;
+  float d = dot(rel, uJawForward) / uJawHalfWidth;
+  float onSurface = jawEase(${LIP_SHAPE.surface[0].toFixed(3)}, ${LIP_SHAPE.surface[1].toFixed(3)}, d)
+    * (1.0 - jawEase(uLipProud.x, uLipProud.y, d));
+  float cu = min(abs(u), 1.0);
+  float above = h + uJawDroop / uJawHalfWidth * cu * cu; // height above the drooping parting
+  float upper = above > 0.0
+    ? (1.0 - jawEase(uLipLiftBand.x, uLipLiftBand.y, above))
+      * (1.0 - jawEase(${LIP_SHAPE.liftReach[0].toFixed(3)}, ${LIP_SHAPE.liftReach[1].toFixed(3)}, abs(u)))
+      * jawEase(${LIP_SHAPE.liftSurface[0].toFixed(3)}, ${LIP_SHAPE.liftSurface[1].toFixed(3)}, d)
+      * (1.0 - jawEase(uLipProud.x, uLipProud.y, d))
+    : 0.0;
+  vec3 lifted = uLipOpen * upper * uJawHalfWidth
+    * (vec3(0.0, ${LIP_SHAPE.lift.toFixed(3)}, 0.0) + uJawForward * ${LIP_SHAPE.liftForward.toFixed(3)});
+  float lip = (h > 0.0
+      ? 1.0 - jawEase(uLipBandUp.x, uLipBandUp.y, h)
+      : 1.0 - jawEase(${LIP_SHAPE.band[0].toFixed(3)}, ${LIP_SHAPE.band[1].toFixed(3)}, -h))
+    * (1.0 - jawEase(${LIP_SHAPE.reach[0].toFixed(3)}, ${LIP_SHAPE.reach[1].toFixed(3)}, abs(u)))
+    * onSurface;
+  float wide = max(uLipSpread, 0.0) * ${LIP_SHAPE.wide.toFixed(3)};
+  float gather = max(-uLipSpread, 0.0);
+  float sideways = u * uJawHalfWidth * (wide - gather * ${LIP_SHAPE.gather.toFixed(3)});
+  float pout = gather * ${LIP_SHAPE.pout.toFixed(3)} * uJawHalfWidth
+    * (1.0 - jawEase(${LIP_SHAPE.poutReach[0].toFixed(3)}, ${LIP_SHAPE.poutReach[1].toFixed(3)}, abs(u)));
+  return lifted + lip * (uJawAxis * sideways + uJawForward * pout);
+}
 `;
+
+/** The vertex half: the jaw's turn and the lips' shapes. Shared with the shadow pass. */
+function patchVertex(shader, uniforms) {
+  Object.assign(shader.uniforms, uniforms);
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', `#include <common>\n${GLSL_COMMON}`)
+    .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      objectNormal = jawTurn(objectNormal, uJawAngle * jawWeight(position).x);`)
+    .replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec3 jawW = jawWeight(position);
+      transformed += lipShift(position);
+      transformed = uJawPivot + jawTurn(transformed - uJawPivot, uJawAngle * jawW.x);
+      vJawCut = jawW.y;
+      vJawMouth = jawW.z;`);
+}
+
+/** A shadow caster that moves as the face does, or the moved lips fall in their old shadow. */
+function shadowFor(uniforms) {
+  const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  depth.onBeforeCompile = (shader) => patchVertex(shader, uniforms);
+  depth.customProgramCacheKey = () => 'shader-jaw-depth';
+  return depth;
+}
 
 function patch(material, uniforms) {
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\n${GLSL_COMMON}`)
-      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
-        vec3 jawW = jawWeight(position);
-        objectNormal = jawTurn(objectNormal, uJawAngle * jawW.x);`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        transformed = uJawPivot + jawTurn(transformed - uJawPivot, uJawAngle * jawW.x);
-        vJawCut = jawW.y;
-        vJawMouth = jawW.z;`);
+    patchVertex(shader, uniforms);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         uniform float uJawOpen;
@@ -137,12 +217,19 @@ function patch(material, uniforms) {
   material.needsUpdate = true;
 }
 
-/** Give every material of the figure the jaw; returns openJaw(share), share 0 (shut) to 1 (open). */
-export function makeShaderJaw(model, rig) {
+/**
+ * Give every material of the figure the jaw and the lips' shapes.
+ * Returns { open(share), shape(spread) }: share 0 (shut) to 1 (open); spread -1 (round) to 1 (wide).
+ * With turns false the jaw stays still (the figure opens its mouth with a bone) and only the lips move.
+ */
+export function makeShaderJaw(model, rig, { turns = true } = {}) {
   const r = resolveRig(rig);
+  const reach = { ...LIP_REACH, ...rig.lips };
   const linear = (hex) => new THREE.Color(hex); // THREE.Color takes hex as sRGB and keeps it linear
   const uniforms = {
     uJawAngle: { value: 0 },
+    uLipSpread: { value: 0 },
+    uLipOpen: { value: 0 },
     uJawOpen: { value: 0 },
     uJawMouth: { value: r.mouthVec },
     uJawForward: { value: r.forwardVec },
@@ -154,18 +241,32 @@ export function makeShaderJaw(model, rig) {
     uJawBehind: { value: new THREE.Vector2(...r.behind) },
     uJawChin: { value: new THREE.Vector2(...r.chin) },
     uJawTaper: { value: new THREE.Vector2(...r.taper) },
+    uLipBandUp: { value: new THREE.Vector2(...reach.bandUp) },
+    uLipLiftBand: { value: new THREE.Vector2(...reach.liftBand) },
+    uLipProud: { value: new THREE.Vector2(...reach.proud) },
     uJawLining: { value: linear(INSIDE.lining) },
     uJawDeep: { value: linear(INSIDE.deep) },
   };
   const seen = new Set();
+  const shadow = shadowFor(uniforms);
   model.traverse((node) => {
-    if (!node.isMesh || seen.has(node.material)) return;
+    if (!node.isMesh || node.material.name === OWN_INTERIOR) return;
+    node.customDepthMaterial = shadow;
+    if (seen.has(node.material)) return;
     seen.add(node.material);
     patch(node.material, uniforms);
   });
-  return (share) => {
-    const open = Math.min(Math.max(share, 0), 1);
-    uniforms.uJawAngle.value = THREE.MathUtils.degToRad(open * r.maxDegrees);
-    uniforms.uJawOpen.value = open;
+  const clamp = (x, lo, hi) => Math.min(Math.max(x, lo), hi);
+  return {
+    open(share) {
+      const open = clamp(share, 0, 1);
+      // whether the jaw turns here or by a bone, the upper lip lifts and the opening is painted dark
+      uniforms.uLipOpen.value = open;
+      uniforms.uJawOpen.value = open;
+      if (turns) uniforms.uJawAngle.value = THREE.MathUtils.degToRad(open * r.maxDegrees);
+    },
+    shape(spread) {
+      uniforms.uLipSpread.value = clamp(spread, -LIP_SHAPE.roundest, 1);
+    },
   };
 }

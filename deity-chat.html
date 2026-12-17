@@ -17,8 +17,8 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a href="index.html" class="brand" aria-label="游神首页"><span class="cn">游神</span><span class="en">YÓUSHÉN</span></a>
-    <nav><a href="temple-space.html">神殿</a><button id="soundToggle" aria-pressed="true" aria-label="关闭声音">声音开</button></nav>
+    <a href="index.html" class="brand" id="brand" aria-label="游神首页"><span class="cn">游神</span><span class="en">YÓUSHÉN</span></a>
+    <nav><a href="temple-space.html" id="templeLink">神殿</a><a href="deity-chat.html?lang=en" id="langSwitch" lang="en">EN</a><button id="soundToggle" aria-pressed="true" aria-label="关闭声音">声音开</button></nav>
   </header>
 
   <main class="stage">
@@ -29,7 +29,7 @@
       <p class="cast-said" id="castSaid" aria-live="polite"></p>
     </section>
 
-    <p class="disclosure">借神像开口的是人工智能，不代表神意。</p>
+    <p class="disclosure" id="disclosure">借神像开口的是人工智能，不代表神意。</p>
 
     <section class="oracle" id="oracle" aria-live="polite">
       <p class="asked" id="asked"></p>

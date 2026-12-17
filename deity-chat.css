@@ -94,3 +94,17 @@ body:not(.is-loading) .loading { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   #scene, .spoken span, .cast:not(:disabled) { animation: none; }
 }
+
+/* The English page (?lang=en): Latin letters want far less tracking than Chinese characters. */
+html[lang="en"] .topbar nav a, html[lang="en"] .topbar nav button { letter-spacing: .14em; }
+html[lang="en"] #langSwitch { letter-spacing: .3em; }
+html[lang="en"] .invite h1 { --spacing: .08em; font-size: 30px; }
+html[lang="en"] .origin { --spacing: .14em; }
+html[lang="en"] .cast { --spacing: .12em; }
+html[lang="en"] .cast-said { letter-spacing: .04em; }
+html[lang="en"] .asked { letter-spacing: .03em; }
+html[lang="en"] .spoken { max-width: 26em; letter-spacing: .02em; line-height: 1.7; }
+html[lang="en"] .ask input { letter-spacing: .02em; }
+html[lang="en"] .ask button { letter-spacing: .1em; }
+html[lang="en"] #leave { letter-spacing: .06em; }
+html[lang="en"] .loading { letter-spacing: .3em; }

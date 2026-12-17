@@ -8,6 +8,7 @@
 // Sentences are fetched as soon as they arrive and played in order.
 import { loudness, loudnessAt, MOUTH, openness, planDuration, planOpenness, spokenLength, syllablePlan } from './mouth.js';
 import { createHall } from './hall.js';
+import { trackAt, voiceShape } from './lips.js';
 
 export const VOICE_ENDPOINT = 'api/deity-voice';
 // He is a young man: prefer a male mainland voice (Edge, Windows, macOS names), then any male one.
@@ -77,8 +78,10 @@ export function createVoice({ deity, fetchImpl = fetch, speech = globalThis.spee
       source.buffer = buffer;
       source.connect(hall);
       const plan = syllablePlan(text);
-      const levels = loudness(buffer.getChannelData(0), buffer.sampleRate);
-      current = { text, start: context.currentTime, plan, duration: buffer.duration, levels, source };
+      const samples = buffer.getChannelData(0);
+      const levels = loudness(samples, buffer.sampleRate);
+      const { spread } = voiceShape(samples, buffer.sampleRate);
+      current = { text, start: context.currentTime, plan, duration: buffer.duration, levels, spread, source };
       source.onended = resolve;
       source.start();
     });
@@ -187,6 +190,11 @@ export function createVoice({ deity, fetchImpl = fetch, speech = globalThis.spee
         return openness(loudnessAt(current.levels, heard + MOUTH.lead));
       }
       return planOpenness(current.plan, elapsed());
+    },
+    /** The lips' shape now, -1 (round) to 1 (wide); 0 without the cloud voice's audio to read. */
+    spread() {
+      if (!current?.spread) return 0;
+      return trackAt(current.spread, context.currentTime - current.start + MOUTH.lead);
     },
     /** Characters of the current answer already spoken. */
     revealed() {
