@@ -18,11 +18,13 @@ const FACE_ABOVE_MOUTH = 0.94;  // half-widths of the mouth: the middle of the f
 const REFINE = { radius: 2.4, edge: 1 / 12, passes: 4 }; // in half-widths of the mouth
 const BONE_HINGE = new THREE.Vector3(0, 0, -1); // 赵世子's Jaw bone opens about this axis of his file
 
+const MODELS = '20261219-full'; // change when a model file changes, so visitors' saved copies are passed over
+
 export function loadFigure(url, onProgress) {
   const draco = new DRACOLoader().setDecoderPath('assets/vendor/three/draco/');
   const loader = new GLTFLoader().setDRACOLoader(draco);
   return new Promise((resolve, reject) => {
-    loader.load(url, resolve, (event) => {
+    loader.load(`${url}?v=${MODELS}`, resolve, (event) => {
       if (event.total) onProgress?.(event.loaded / event.total);
     }, reject);
   });

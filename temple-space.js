@@ -1,22 +1,22 @@
 import * as THREE from 'three';
-import { columnRows, deityRows, hall } from './temple-layout.js?v=20261215-g2';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261215-g2';
-import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261215-g2';
+import { columnRows, deityRows, hall } from './temple-layout.js?v=20261219-g3';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261219-g3';
+import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261219-g3';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { deities } from './temple-space-data.js?v=20261215-g2';
-import { deityText } from './temple-deity-text.js?v=20261215-g2';
-import { templeProps } from './temple-props.js?v=20261215-g2';
+import { deities } from './temple-space-data.js?v=20261219-g3';
+import { deityText } from './temple-deity-text.js?v=20261219-g3';
+import { templeProps } from './temple-props.js?v=20261219-g3';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261215-g2';
+import { agedTempleMaterial } from './temple-materials.js?v=20261219-g3';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261219-g3';
 import { chatAddressFor, DEITIES } from './src/chat/deities.js?v=20261217-ask';
-import { applyNightEnvironment } from './temple-environment.js?v=20261215-g2';
-import { createGlobeIntro } from './temple-intro.js?v=20261215-g2';
-import { createVR } from './temple-vr.js?v=20261215-g2';
-import { createSoundscape } from './temple-sound.js?v=20261215-g2';
-import { loadBuiltTemple } from './temple-built.js?v=20261215-g2';
-import { stoneMaterial } from './temple-materials.js?v=20261215-g2';
+import { applyNightEnvironment } from './temple-environment.js?v=20261219-g3';
+import { createGlobeIntro } from './temple-intro.js?v=20261219-g3';
+import { createVR } from './temple-vr.js?v=20261219-g3';
+import { createSoundscape } from './temple-sound.js?v=20261219-g3';
+import { loadBuiltTemple } from './temple-built.js?v=20261219-g3';
+import { stoneMaterial } from './temple-materials.js?v=20261219-g3';
 
 const $ = id => document.getElementById(id);
 const USE_BUILT_TEMPLE = new URLSearchParams(location.search).get('temple') !== 'legacy';
@@ -347,7 +347,7 @@ async function pump() {
   if (s.state !== 'idle') { pump(); return; }
   loading++; s.state = 'loading'; updateStatus();
   try {
-    const displayPath = `assets/temple-models/${s.data.model.split('/').pop()}?v=20261215-g2`;
+    const displayPath = `assets/temple-models/${s.data.model.split('/').pop()}?v=20261219-g3`;
     const gltf = await loader.loadAsync(displayPath);
     const model = gltf.scene;
     // The original five scans face -X; current Tripo humanoid exports face +Z.

@@ -39,7 +39,17 @@ const recipes = {
   '.m4a': (from, to) => run('afconvert', ['-f', 'm4af', '-d', 'aach', '-b', '56000', from, to]),
 };
 
-const isHeavy = (path, size) => size > (extname(path) === '.glb' ? HEAVY_MODEL : MAX_FILE);
+/** Whether a .glb is stored with Draco already: compressing it twice would only lose precision. */
+function isDraco(source) {
+  const file = readFileSync(source);
+  const header = file.subarray(20, 20 + file.readUInt32LE(12)).toString('utf8');
+  return (JSON.parse(header).extensionsUsed ?? []).includes('KHR_draco_mesh_compression');
+}
+
+const isHeavy = (path, size, source) => {
+  if (extname(path) !== '.glb') return size > MAX_FILE;
+  return size > HEAVY_MODEL && (size > MAX_FILE || !isDraco(source));
+};
 
 function compressed(source, path) {
   const extension = extname(path);
@@ -57,7 +67,7 @@ function publish(path) {
   const source = join(ROOT, path);
   const target = join(SITE, path);
   const size = statSync(source).size;
-  const file = isHeavy(path, size) ? compressed(source, path) : source;
+  const file = isHeavy(path, size, source) ? compressed(source, path) : source;
   const finalSize = statSync(file).size;
   if (finalSize > MAX_FILE) throw new Error(`${path} is still ${(finalSize / MIB).toFixed(1)} MiB after compression`);
   mkdirSync(dirname(target), { recursive: true });

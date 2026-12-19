@@ -13,8 +13,8 @@
       The page's jaw (src/chat/jaw.js), shut and fully open side by side, close on the mouth:
       writes blender/review/chat/<id>/preview-<n>.png.
   $B -b --python blender/chat_figure.py -- build <name> --mouth X,Y,Z --half-width W
-      Writes assets/deity-chat/<id>.glb: reduced away from the face, made finer around the mouth,
-      Draco-compressed, skeleton kept.
+      Writes assets/deity-chat/<id>.glb: every triangle of the source kept (reducing them tore thin
+      ornaments such as 七爷's crown), made finer around the mouth, Draco-compressed, skeleton kept.
 
 File space is the glTF file's own: the space of the mesh's position attribute, +Y up. The page
 rigs the jaw there (src/chat/jaw.js). Blender holds the same mesh as (x, -z, y).
@@ -48,9 +48,6 @@ FIGURES = {
 }
 SURVEY_PIXELS = 1200
 GRID_LINES = 10            # lines across the frame, labelled with their coordinate
-WEB_FACES = 260_000        # scans are reduced to about this many faces
-REDUCE_ABOVE = 400_000     # only meshes larger than this are reduced
-DETAIL_RADIUS = 6.0        # in half-widths of the mouth: within it every triangle is kept
 FINE_RADIUS = 2.4          # within it, edges are split until no longer than
 FINE_EDGE = 1 / 12         # this share of the half-width
 FINE_PASSES = 4
@@ -234,28 +231,6 @@ def mesh_co(figure):
     return co.reshape(-1, 3)
 
 
-def reduce_away_from_mouth(figure, mouth, half_width):
-    before = len(figure.data.polygons)
-    if before <= REDUCE_ABOVE:
-        return
-    distance = np.linalg.norm(mesh_co(figure) - np.array(mouth), axis=1)
-    radius = DETAIL_RADIUS * half_width
-    keep = 1.0 - np.clip((distance - radius * 0.6) / (radius * 0.4), 0, 1)
-    group = figure.vertex_groups.new(name='Detail')
-    for index in np.nonzero(keep > 0.001)[0]:
-        group.add([int(index)], float(keep[index]), 'REPLACE')
-    modifier = figure.modifiers.new('Web', 'DECIMATE')
-    modifier.decimate_type = 'COLLAPSE'
-    modifier.ratio = min(1.0, WEB_FACES / before)
-    modifier.vertex_group = 'Detail'
-    modifier.invert_vertex_group = True
-    modifier.vertex_group_factor = 1000.0
-    bpy.context.view_layer.objects.active = figure
-    bpy.ops.object.modifier_apply(modifier=modifier.name)
-    figure.vertex_groups.remove(figure.vertex_groups['Detail'])
-    print(f'reduced {before} -> {len(figure.data.polygons)} faces, keeping the face whole')
-
-
 def refine_mouth(figure, mouth, half_width):
     """Split long edges near the mouth, so the parting can be followed closely."""
     limit = FINE_EDGE * half_width
@@ -294,7 +269,6 @@ def build(name, mouth_file, half_width):
         print(f'SKIPPED {name}: skinned; the page loads assets/神殿模型/{name}.glb itself and refines the mouth there')
         return
     mouth = to_blender(mouth_file)
-    reduce_away_from_mouth(figure, mouth, half_width)
     refine_mouth(figure, mouth, half_width)
     limit_textures()
     os.makedirs(OUT_DIR, exist_ok=True)
