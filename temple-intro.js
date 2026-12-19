@@ -183,10 +183,11 @@ function arrivesBy(altitude, [high, low]) {
  * @param {boolean} options.reducedMotion skips the shot entirely
  * @param {Promise<void>} options.soundReady resolves once the browser allows sound;
  *        the shot holds on the Earth until then so it never plays silent
+ * @param {() => boolean} [options.canLand] false while the temple is not ready: the shot rests over Fuzhou
  * @param {() => void} [options.onLoaded] called once the map has loaded, failed, or is not needed
  * @param {(name: 'start'|'stage'|'mark'|'dive'|'arrive', beat?: object) => void} options.onCue
  */
-export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCue, onLoaded = () => {} }) {
+export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCue, canLand = () => true, onLoaded = () => {} }) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#080000');
   const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, .1, 60);
@@ -308,7 +309,7 @@ export function createGlobeIntro({ renderer, ui, reducedMotion, soundReady, onCu
       poster.classList.add('is-leaving');
       poster.addEventListener('transitionend', () => poster.remove(), { once: true });
     }
-    if (state.hasSound) { state.time += dt; cue('start'); }
+    if (state.hasSound) { state.time = canLand() || state.time > timeline.end ? state.time + dt : Math.min(state.time + dt, timeline.end); cue('start'); }
     else state.waited += dt;
     prompt.classList.toggle('is-visible', !state.hasSound && state.waited > PROMPT_DELAY);
     const journey = sampleTimeline(timeline, Math.min(state.time, timeline.end));

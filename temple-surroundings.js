@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
-import { addRoofTier } from './temple-roof.js?v=20261215-g2';
+import { agedTempleMaterial } from './temple-materials.js?v=20261219-warm';
+import { addRoofTier } from './temple-roof.js?v=20261219-warm';
 
 // The night around the temple, kept in the site's black-and-cinnabar key:
 // a walled precinct with bell and drum towers, stone lanterns lining the way

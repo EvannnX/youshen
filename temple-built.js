@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, ashlarMaterial, lawnMaterial, pavingMaterial, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261215-g2';
-import { lightExterior } from './temple-facade.js?v=20261215-g2';
-import { buildBackdrop } from './temple-surroundings.js?v=20261215-g2';
-import { loadBakedLight, withBakedLight } from './temple-baked-light.js?v=20261215-g2';
+import { agedTempleMaterial, ashlarMaterial, foliageMaterial, lawnMaterial, pavingMaterial, scannedMaterial, stoneMaterial } from './temple-materials.js?v=20261219-warm';
+import { lightExterior } from './temple-facade.js?v=20261219-warm';
+import { buildBackdrop } from './temple-surroundings.js?v=20261219-warm';
+import { loadBakedLight, withBakedLight } from './temple-baked-light.js?v=20261219-warm';
 
 // The temple modelled in Blender (blender/build_hall.py, exported by
 // blender/export_glb.py): hall inside and out, gateway, towers, pagoda, garden.
@@ -67,9 +67,9 @@ const SURFACES = {
   Bronze: () => plain('#5a4326', { roughness: .45, metalness: .8 }),
   Cloth: () => plain('#84221b', { roughness: 1 }),
   Dark: () => plain('#100d0b'),
-  Bark: () => plain('#1a120d', { roughness: 1 }),
-  Leaf: () => plain('#14261a', { roughness: 1 }),
-  Needle: () => plain('#10221a', { roughness: 1 }),
+  Bark: () => scannedMaterial('dark_wood', { color: '#6b5240', metres: 1.4, normalStrength: 1 }),
+  Leaf: () => foliageMaterial('#3f6034'),
+  Needle: () => foliageMaterial('#34543a'),
   Glow: () => lit(GLOW.lantern),
   Window: () => lit(GLOW.window),
   Flame: () => lit(GLOW.flame),

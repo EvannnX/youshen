@@ -1,22 +1,25 @@
 import * as THREE from 'three';
-import { columnRows, deityRows, hall } from './temple-layout.js?v=20261215-g2';
-import { buildTempleArchitecture } from './temple-architecture.js?v=20261215-g2';
-import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261215-g2';
+import { columnRows, deityRows, hall } from './temple-layout.js?v=20261219-warm';
+import { buildTempleArchitecture } from './temple-architecture.js?v=20261219-warm';
+import { createEntrance, EXTERIOR_FOG } from './temple-entrance.js?v=20261219-warm';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { deities } from './temple-space-data.js?v=20261215-g2';
-import { deityText } from './temple-deity-text.js?v=20261215-g2';
-import { templeProps } from './temple-props.js?v=20261215-g2';
+import { deities } from './temple-space-data.js?v=20261219-warm';
+import { deityText } from './temple-deity-text.js?v=20261219-warm';
+import { templeProps } from './temple-props.js?v=20261219-warm';
 import { applyRelaxedPose } from './temple-pose.js?v=20260923-clearance-3';
-import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
-import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261215-g2';
+import { agedTempleMaterial } from './temple-materials.js?v=20261219-warm';
+import { TEMPLE_COLORS, lightHall } from './temple-lighting.js?v=20261219-warm';
 import { chatAddressFor, DEITIES } from './src/chat/deities.js?v=20261217-ask';
-import { applyNightEnvironment } from './temple-environment.js?v=20261215-g2';
-import { createGlobeIntro } from './temple-intro.js?v=20261215-g2';
-import { createVR } from './temple-vr.js?v=20261215-g2';
-import { createSoundscape } from './temple-sound.js?v=20261215-g2';
-import { loadBuiltTemple } from './temple-built.js?v=20261215-g2';
-import { stoneMaterial } from './temple-materials.js?v=20261215-g2';
+import { applyNightEnvironment } from './temple-environment.js?v=20261219-warm';
+import { createGlobeIntro } from './temple-intro.js?v=20261219-warm';
+import { createVR } from './temple-vr.js?v=20261219-warm';
+import { createSoundscape } from './temple-sound.js?v=20261219-warm';
+import { loadBuiltTemple } from './temple-built.js?v=20261219-warm';
+import { createWarmup } from './temple-warmup.js?v=20261219-warm';
+import { createResolution } from './temple-resolution.js?v=20261219-warm';
+import { createNames } from './temple-names.js?v=20261219-warm';
+import { stoneMaterial } from './temple-materials.js?v=20261219-warm';
 
 const $ = id => document.getElementById(id);
 const USE_BUILT_TEMPLE = new URLSearchParams(location.search).get('temple') !== 'legacy';
@@ -102,7 +105,11 @@ const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.08, 9
 camera.position.set(0, 2.5, 10);
 camera.rotation.order = 'YXZ';
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Phones have dense screens and small graphics cards: they start from a lighter picture.
+const HIGHEST_PIXEL_RATIO = matchMedia('(pointer: coarse)').matches ? 1.5 : 2;
+const resolution = createResolution(renderer, Math.min(devicePixelRatio, HIGHEST_PIXEL_RATIO));
+// Reading each shader's log back stalls the page; ask for it with ?debug.
+renderer.debug.checkShaderErrors = new URLSearchParams(location.search).has('debug');
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -237,13 +244,27 @@ const raycaster = new THREE.Raycaster();
 const clickTargets = [];
 const stations = [];
 const textureLoader = new THREE.TextureLoader();
-const pictureTextures = [];
-function label(text, width = 2.4, height = .42) {
-  const texture = canvasTexture(768, 128, (c, w, h) => {
-    c.font = '300 52px "Noto Serif SC", "Songti SC", serif'; c.fillStyle = TEMPLE_COLORS.label; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w / 2, h / 2);
-  });
-  return new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: texture, transparent:true, depthWrite:false }));
+/** A figure's photograph stands in for it only when its model cannot be loaded. */
+function showPicture({ picture, isAltar, data }) {
+  textureLoader.load(data.image, (texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    picture.material.map = texture; picture.material.color.set('#ffffff'); picture.material.needsUpdate = true;
+    const aspect = texture.image.width / texture.image.height;
+    picture.scale.x = Math.min(1, (isAltar ? 3.7 : 3.4) * aspect / (isAltar ? 7 : 2.35));
+    picture.visible = true;
+  }, undefined, (error) => console.error('Deity picture failed:', data.name, error));
 }
+function label(text, width = 2.4, height = .42) {
+  let textWidth = width;
+  const texture = canvasTexture(768, 128, (c, w, h) => {
+    c.font = '500 56px "Noto Serif SC", "Songti SC", serif'; c.fillStyle = TEMPLE_COLORS.label; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w / 2, h / 2);
+    textWidth = c.measureText(text).width / w * width;
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ map: texture, transparent:true, depthWrite:false, fog:false, toneMapped:false }));
+  mesh.userData.textWidth = textWidth;
+  return mesh;
+}
+const NAME = { width: 4.2, height: .7 };
 deities.forEach((d, index) => {
   const isAltar = index === deities.length - 1;
   const side = index % 2 === 0 ? -1 : 1;
@@ -283,21 +304,17 @@ deities.forEach((d, index) => {
   }
   const picture = new THREE.Mesh(new THREE.PlaneGeometry(isAltar ? 7 : 2.35, isAltar ? 3.7 : 3.4), new THREE.MeshBasicMaterial({ color: '#56412d', side: THREE.DoubleSide }));
   picture.position.set(0, isAltar ? 4.2 : 3.6, .12); root.add(picture);
-  textureLoader.load(d.image, t => {
-    t.colorSpace = THREE.SRGBColorSpace; picture.material.map = t; picture.material.color.set('#ffffff');
-    picture.material.needsUpdate = true; pictureTextures.push(t);
-    const aspect = t.image.width / t.image.height;
-    picture.scale.x = Math.min(1, (isAltar ? 3.7 : 3.4) * aspect / (isAltar ? 7 : 2.35));
-  }, undefined, () => {});
-  const plaque = label(deityName(d), isAltar ? 3.4 : 2.4);
-  plaque.position.set(0, isAltar ? .94 : .69, isAltar ? 2.3 : 2.2); root.add(plaque);
+  picture.visible = false;
+  const plaque = label(deityName(d), NAME.width, NAME.height);
+  plaque.position.set(0, isAltar ? 8 : 7.3, isAltar ? 2.3 : 0); root.add(plaque);
   picture.userData.index = plaque.userData.index = index;
   clickTargets.push(picture, plaque);
   const ring = new THREE.Mesh(new THREE.RingGeometry(.2, .23, 40), marker);
   ring.rotation.x = -Math.PI / 2; ring.position.set(isAltar ? 0 : side * 3.5, .025, isAltar ? hall.altar + 10 : z);
   ring.userData.index = index; scene.add(ring); clickTargets.push(ring);
-  stations.push({ root, picture, index, data: d, isAltar, state: 'idle', model: null, lastUsed: 0, target: new THREE.Vector3(isAltar ? 0 : side * (hall.statueX - 8.5), isAltar ? 2.7 : 2.5, isAltar ? hall.altar + 13 : z) });
+  stations.push({ root, picture, plaque, textWidth: plaque.userData.textWidth, index, data: d, isAltar, state: 'idle', model: null, lastUsed: 0, target: new THREE.Vector3(isAltar ? 0 : side * (hall.statueX - 8.5), isAltar ? 2.7 : 2.5, isAltar ? hall.altar + 13 : z) });
 });
+const names = createNames(stations);
 function fit(root, maxHeight, maxWidth, maxDepth, ground) {
   const bounds = new THREE.Box3().setFromObject(root);
   const size = bounds.getSize(new THREE.Vector3());
@@ -325,6 +342,7 @@ const queue = new Set();
 // The deity models are tens of megabytes each; they wait until the opening
 // shot's map has loaded so they do not starve it on a slow connection.
 let isHoldingModels = true;
+const warmup = createWarmup({ renderer, scene, camera });
 function updateStatus() {
   const s = stations[selected];
   if (!s) return;
@@ -358,14 +376,16 @@ async function pump() {
     fit(model, s.isAltar ? 6.3 : child ? 3.8 : 5.7, s.isAltar ? 12 : child ? Infinity : 4.725, s.isAltar ? 5.25 : child ? Infinity : 3.75, s.isAltar ? 1.2 : 1.08);
     s.bounds = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).toArray();
     const pivot = new THREE.Group(); pivot.add(model); s.root.add(pivot); s.model = pivot;
+    names.raise(s, (s.isAltar ? 1.2 : 1.08) + s.bounds[1]);
+    await warmup.reveal([pivot]);
     pivot.traverse(o => { if (o.isMesh) { o.userData.index = index; clickTargets.push(o); } });
     s.picture.visible = false; s.state = 'ready'; s.lastUsed = performance.now();
-  } catch (error) { console.error('Deity model failed:', s.data.name, error); s.state = 'error'; }
+  } catch (error) { console.error('Deity model failed:', s.data.name, error); s.state = 'error'; showPicture(s); }
   loading--; updateStatus(); pump();
 }
 async function replaceProps() {
   for (const [type, config] of Object.entries(templeProps)) {
-    if (!config.model) continue;
+    if (!config.model || !propInstances.has(type)) continue; // some fittings belong to the old hall only
     try {
       const gltf = await loader.loadAsync(config.model);
       gltf.scene.rotation.y = config.rotationY || 0;
@@ -382,11 +402,14 @@ async function replaceProps() {
       const aligned = new THREE.Box3().setFromObject(gltf.scene);
       const center = aligned.getCenter(new THREE.Vector3());
       gltf.scene.position.sub(new THREE.Vector3(center.x, aligned.min.y, center.z));
-      for (const instance of propInstances.get(type) || []) {
+      const replacements = [];
+      for (const instance of propInstances.get(type)) {
         const replacement = gltf.scene.clone(true);
-        instance.root.add(replacement); instance.placeholder.visible = false;
+        instance.root.add(replacement); replacements.push(replacement);
         instance.root.userData.asset = config.model;
       }
+      await warmup.reveal(replacements);
+      propInstances.get(type).forEach(({ placeholder }) => { placeholder.visible = false; });
     } catch (e) { console.warn('Prop placeholder retained:', type, e); }
   }
   propsReady = true;
@@ -427,6 +450,8 @@ function writeLabel(deity) {
   writeAsk(deity);
   for (const el of [document.querySelector('.label'), $('detailDesc')]) el.scrollTop = 0;
 }
+const labelAtFoot = matchMedia('(max-width: 559px), (max-width: 700px) and (orientation: portrait)'); // as in temple-label.css
+const LABEL_LIFT = .14; // how far the aim drops, per metre of distance
 function select(index) {
   start(); selected = (index + stations.length) % stations.length;
   const s = stations[selected];
@@ -438,7 +463,10 @@ function select(index) {
     const distance = Math.max(8.5, size[1] * .7 / Math.tan(halfFov), size[0] * .65 / (Math.tan(halfFov) * camera.aspect));
     destination.x = Math.sign(s.root.position.x) * Math.max(0, hall.statueX - distance);
   }
-  desired = { position: destination, look: new THREE.Vector3(s.root.position.x, s.isAltar ? 6 : 3.45, s.root.position.z) };
+  const look = new THREE.Vector3(s.root.position.x, s.isAltar ? 6 : 3.45, s.root.position.z);
+  // On a phone held upright the label covers the foot of the view: aim lower, so the figure stands above it.
+  if (labelAtFoot.matches) look.y -= LABEL_LIFT * Math.hypot(destination.x - look.x, destination.z - look.z);
+  desired = { position: destination, look };
   $('detail').hidden = false; $('directory').hidden = true;
   writeLabel(s.data);
   $('zone').textContent = s.isAltar ? ui('五福主坛', 'Five Emperors Altar') : stageName(s.data.stage);
@@ -518,8 +546,10 @@ addEventListener('resize', () => {
 });
 let previousTime = performance.now(), nearbyCheck = 0;
 function animate(time) {
-  const dt = Math.min((time - previousTime) / 1000, .045); previousTime = time;
+  const frameMs = time - previousTime, dt = Math.min(frameMs / 1000, .045); previousTime = time;
   if (document.hidden) return;
+  warmup.step();
+  if (!intro.active && !vr.isPresenting) resolution.judge(frameMs, warmup.isIdle && loading === 0);
   if (intro.active) {
     // Skipping the prologue skips the globe shot with it.
     if (!entrance.active) intro.skip();
@@ -529,7 +559,7 @@ function animate(time) {
   entrance.update(dt);
   if (vr.isPresenting) {
     // In a headset the visitor's own head and hands drive the view.
-    vr.update(dt); streamNearby(dt, vr.viewpoint);
+    vr.update(dt); streamNearby(dt, vr.viewpoint); names.update(dt, vr.viewpoint, -1);
     renderer.render(scene, camera);
     return;
   }
@@ -554,6 +584,7 @@ function animate(time) {
   camera.rotation.set(pitch, yaw, 0, 'YXZ');
   if (rotationEnabled && stations[selected]?.model) stations[selected].model.rotation.y += dt * .3;
   streamNearby(dt, desired?.position || camera.position);
+  names.update(dt, camera.position, selected);
   vr.update(dt);
   if (isStereoStill) renderStereo(); else renderer.render(scene, camera);
 }
@@ -574,12 +605,21 @@ const vr = createVR({ renderer, scene, camera, stations, pickTargets: clickTarge
   },
   selected: () => selected, select,
   // A session starts inside the hall: the prologue and the walk to the doors are skipped.
-  onEnter: () => { if (intro.active) intro.skip(); document.querySelector('.entrance-skip')?.click(); $('detail').hidden = true; $('directory').hidden = true; },
+  onEnter: () => { if (intro.active) intro.skip(); entrance.finish(); $('detail').hidden = true; $('directory').hidden = true; },
   onExit: (pose) => { camera.position.copy(pose.position); yaw = pose.yaw; pitch = 0; desired = null; },
 });
 vr.addEntryButton(document.querySelector('.topbar nav'));
 if (new URLSearchParams(location.search).get('vr') === 'preview') vr.startPreview();
-const entrance = createEntrance({ scene, camera, box, cylinder, prop, ui, reducedMotion,
+// The hall comes before everything in it: its walls are drawn once their pictures are in, and only
+// then do the figures start to download.
+const TEMPLE_PATIENCE_MS = 90000;
+let isTempleReady = false;
+const templeReady = Promise.race([
+  // Everything standing so far, doors and sky too. A model that failed is reported in temple-built.js.
+  Promise.resolve(built?.ready).catch(() => {}).then(() => warmup.reveal([scene])),
+  new Promise((resolve) => { setTimeout(resolve, TEMPLE_PATIENCE_MS); }),
+]).then(() => { isTempleReady = true; });
+const entrance = createEntrance({ templeReady, scene, camera, box, cylinder, prop, ui, reducedMotion,
   surfaces, exterior: built?.exterior,
   onPitch: (value) => { pitch = value; },
   onDoorsOpen: () => sound.cue('doors'),
@@ -590,17 +630,14 @@ const entrance = createEntrance({ scene, camera, box, cylinder, prop, ui, reduce
 
   }
 });
-const intro = createGlobeIntro({ renderer, ui, reducedMotion, soundReady: sound.ready, onCue: (name, beat) => sound.cue(name, beat),
-  onLoaded: () => { isHoldingModels = false; pump(); pump(); } });
+const intro = createGlobeIntro({ renderer, ui, reducedMotion, soundReady: sound.ready, onCue: (name, beat) => sound.cue(name, beat), canLand: () => isTempleReady });
+templeReady.then(() => { isHoldingModels = false; pump(); pump(); replaceProps(); });
 // Without the globe shot (reduced motion) the hall music simply begins.
 if (!intro.active) sound.enterTemple();
-// Build the hall's shaders while the globe plays, so the hand-over doesn't stutter.
-renderer.compileAsync(scene, camera).catch((error) => console.warn('Temple shader warm-up skipped', error));
 renderer.setAnimationLoop(animate); // also drives frames inside a headset
 updateStatus();
 // Start the entire reveal during narration, with the entrance bays requested first.
 for (const index of [0, 1, 2, 3, stations.length - 1, ...stations.map(s => s.index)]) requestModel(index);
-replaceProps();
 // Still images (shot-tool/portfolio.mjs): exact views instead of walking there by hand.
 const STEREO_EYE_SEPARATION = .1; // 64 mm at the hall's 1.56x scale
 const stereo = new THREE.StereoCamera();

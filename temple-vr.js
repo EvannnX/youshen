@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { createControllerModel, createRay, createTeleportArc } from './temple-vr-controllers.js?v=20261215-g2';
-import { createImmersiveLight } from './temple-vr-light.js?v=20261215-g2';
-import { createPanel, paintDeityCard, paintIndex, paintWristMenu } from './temple-vr-ui.js?v=20261215-g2';
+import { createControllerModel, createRay, createTeleportArc } from './temple-vr-controllers.js?v=20261219-warm';
+import { createImmersiveLight } from './temple-vr-light.js?v=20261219-warm';
+import { createPanel, paintDeityCard, paintIndex, paintWristMenu } from './temple-vr-ui.js?v=20261219-warm';
 
 // The hall in a headset (WebXR, built around Meta Quest's Touch controllers).
 //

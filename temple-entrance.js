@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { hall } from './temple-layout.js?v=20261215-g2';
+import { hall } from './temple-layout.js?v=20261219-warm';
 import { narration } from './temple-narration.js';
-import { agedTempleMaterial } from './temple-materials.js?v=20261215-g2';
-import { buildFacade } from './temple-facade.js?v=20261215-g2';
+import { agedTempleMaterial } from './temple-materials.js?v=20261219-warm';
+import { buildFacade } from './temple-facade.js?v=20261219-warm';
 
 const GATE_Z = 11.8;
 const BUILT_DOORWAY = { z: 12.45, half: 3.9, height: 8 }; // the modelled temple's door opening
@@ -58,7 +58,7 @@ function buildLeaf(hinge, side, box) {
 }
 
 // The doors share the hall's scene, so the camera crosses a real threshold.
-export function createEntrance({ scene, camera, box, cylinder, prop, surfaces, exterior, ui, reducedMotion, readiness, onPitch, onDoorsOpen, onComplete }) {
+export function createEntrance({ scene, camera, box, cylinder, prop, surfaces, exterior, ui, reducedMotion, readiness, templeReady = Promise.resolve(), onPitch, onDoorsOpen, onComplete }) {
   const timber = agedTempleMaterial('timber');
   const gold = agedTempleMaterial('gold');
   const gate = new THREE.Group(); scene.add(gate);
@@ -158,11 +158,18 @@ export function createEntrance({ scene, camera, box, cylinder, prop, surfaces, e
     controls.forEach(el => el.inert = false);
     camera.position.set(0, CAMERA_INSIDE.y, CAMERA_INSIDE.z); onPitch(CAMERA_INSIDE.pitch); setOutdoors(0); onComplete();
   }
-  overlay.querySelector('.entrance-skip').onclick = finish;
+  // Skipping before the hall is ready waits for it, rather than opening onto unfinished walls.
+  const skipButton = overlay.querySelector('.entrance-skip');
+  skipButton.onclick = () => {
+    skipButton.disabled = true; skipButton.textContent = ui('正在点灯，即将入殿', 'Lighting the hall');
+    templeReady.then(finish);
+  };
   const arrivalSeconds = reducedMotion ? 0 : CAMERA_ARRIVAL.seconds;
   camera.position.set(0, CAMERA_START.y, CAMERA_START.z); onPitch(CAMERA_START.pitch);
   return {
     get active() { return !finished; },
+    /** Straight into the hall, ready or not. */
+    finish,
     update(dt) {
       if (finished) {
         closing = Math.min(1, closing + dt / (reducedMotion ? .1 : 4));

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { fbm, makeCanvas, normalMapFromHeight, seededRandom } from './temple-texture-tools.js?v=20261215-g2';
+import { fbm, makeCanvas, normalMapFromHeight, seededRandom } from './temple-texture-tools.js?v=20261219-warm';
 
 // Temple surface materials.
 //
@@ -24,7 +24,13 @@ function tiling(texture, isColor = false) {
   return texture;
 }
 
-const scan = (id, suffix, isColor = false) => tiling(loader.load(`${TEXTURE_DIR}/${id}-${suffix}.jpg`), isColor);
+// Many surfaces share a scan: each picture is fetched and handed to the graphics card once.
+const scans = new Map();
+function scan(id, suffix, isColor = false) {
+  const file = `${TEXTURE_DIR}/${id}-${suffix}.jpg`;
+  if (!scans.has(file)) scans.set(file, tiling(loader.load(file), isColor));
+  return scans.get(file);
+}
 
 const UV_VERTEX_CHUNK = /* glsl */`
   vec4 templeP = vec4(transformed, 1.0);
@@ -224,6 +230,10 @@ export const ashlarMaterial = (mode = 'world') => scannedMaterial('stone_tile_wa
 const LAWN_LUMA_GAIN = 4.1; // see PAINT_LUMA_GAIN
 /** Lawn at night: a scanned grass surface under a deep green. */
 export const lawnMaterial = () => scannedMaterial('leafy_grass', { color: '#2b4424', metres: 5, normalStrength: 1, roughness: 1, detail: { gain: LAWN_LUMA_GAIN, strength: 1 } });
+
+const FOLIAGE_METRES = 2.2;
+/** Trees and shrubs at night: the same scanned leaves over the crown's own green. */
+export const foliageMaterial = (color) => scannedMaterial('leafy_grass', { color, metres: FOLIAGE_METRES, normalStrength: 1.6, roughness: .9, detail: { gain: LAWN_LUMA_GAIN, strength: 1 } });
 
 // ------------------------------------------------------------ glazed roof tile
 const ROOF_TILE_TINT = '#e2bd92'; // warms the clay toward the ochre glaze of Fujian halls

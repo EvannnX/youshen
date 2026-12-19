@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { lawnMaterial } from './temple-materials.js?v=20261215-g2';
+import { lawnMaterial } from './temple-materials.js?v=20261219-warm';
 
 // The temple garden: lawn within and beyond the precinct, crossed by stone
 // paths. One axial way runs from far outside the gateway to the foot of the

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261215-g2';
+import { agedTempleMaterial, roofTileMaterial } from './temple-materials.js?v=20261219-warm';
 
 // Curved Chinese roofs. A tier is a band of tiled slopes between a top
 // rectangle and a wider eave rectangle: each slope sags between top and eave
