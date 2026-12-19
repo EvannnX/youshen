@@ -59,7 +59,7 @@
 .detail #modelStatus { font-size: 12px; letter-spacing: .1em; color: var(--text-muted); }
 
 /* On a short window only the story scrolls; the name and the button stay put. */
-@media (min-width: 701px) {
+@media (min-width: 701px), (min-width: 560px) and (orientation: landscape) {
   .label { display: flex; flex-direction: column; overflow: hidden; }
   .label > * { flex-shrink: 0; }
   .label > .label-text { flex-shrink: 1; min-height: 4em; overflow-y: auto; padding-bottom: 22px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) transparent; mask-image: var(--label-fade); -webkit-mask-image: var(--label-fade); }
@@ -74,7 +74,7 @@
 :lang(en) .detail .label-text { font-size: 14px; line-height: 1.65; letter-spacing: 0; text-align: left; }
 
 /* Narrow screens: the label lies along the foot of the view, above the dock. */
-@media (max-width: 700px) {
+@media (max-width: 559px), (max-width: 700px) and (orientation: portrait) {
   :root { --label-shade: linear-gradient(to bottom, transparent, rgba(8, 0, 0, .88) 22%, var(--bg) 50%); }
   .detail { inset: auto 0 0; width: auto; padding: 104px 24px 96px; justify-content: stretch; }
   .label { width: 100%; max-height: 48dvh; padding-bottom: 26px; box-sizing: border-box; mask-image: var(--label-fade); -webkit-mask-image: var(--label-fade); }
@@ -86,6 +86,33 @@
   .detail-actions { margin-top: 18px; }
   /* The label names the section itself, and takes the walking pad's corner. */
   .detail:not([hidden]) ~ .location, .detail:not([hidden]) ~ .move-pad { visibility: hidden; }
+}
+
+/* On a touch screen the walking pad and the label share a corner: the label has it while open. */
+@media (pointer: coarse) {
+  .detail:not([hidden]) ~ .move-pad { visibility: hidden; }
+  .move-pad button { width: 48px; height: 48px; color: var(--text); opacity: .8; }
+}
+
+/* A phone held sideways: little height, so the bars draw in and the whole label scrolls. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 560px) {
+  :root { --label-measure: 40vw; }
+  .topbar { padding-top: 8px; padding-bottom: 8px; }
+  .dock { bottom: 6px; }
+  .location { bottom: 60px; }
+  .move-pad { bottom: 60px; }
+  .detail { width: 60vw; padding-top: 56px; padding-bottom: 62px; }
+  .label { display: block; overflow-y: auto; padding-bottom: 26px; box-sizing: border-box; mask-image: var(--label-fade); -webkit-mask-image: var(--label-fade); }
+  .label > .label-text { overflow: visible; padding-bottom: 0; mask-image: none; -webkit-mask-image: none; }
+  .label > .detail-actions { margin-top: 16px; }
+  .detail h2, :lang(en) .detail h2 { margin: 4px 0; font-size: 24px; }
+  .label-facts { margin: 10px 0; padding: 8px 0; gap: 2px 20px; }
+  .detail:not([hidden]) ~ .location { visibility: hidden; }
+  .directory { top: 54px; bottom: 56px; width: min(440px, 60vw); padding: 12px 20px; }
+  #deityList { grid-template-columns: 1fr 1fr; }
+  dialog { max-width: min(620px, 90vw); max-height: calc(100dvh - 16px); padding: 20px 32px; }
+  dialog p { margin: 10px 0; font-size: 14px; line-height: 1.75; }
+  .intro-prompt { bottom: 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

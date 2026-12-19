@@ -1,0 +1,168 @@
+/* ========================================
+   游神 YÓUSHÉN — phones and tablets
+   Loaded last on every page that uses style.css. Nothing here applies to a
+   desktop window; the wide layouts stay in their own files.
+   ======================================== */
+
+.nav-toggle { display: none; }
+
+/* ---- up to 900px: the links open over the page, from one word in the header ---- */
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: block;
+    margin: -12px 0;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: 400 14px/1.5 var(--sans, var(--serif-cn));
+    letter-spacing: .12em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-logo, .nav-toggle { position: relative; z-index: 1; }
+
+  .site-nav .nav-links {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: 0;
+    padding: 80px clamp(24px, 6vw, 56px) 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .25s ease, visibility .25s;
+  }
+  .site-nav.is-open .nav-links { visibility: visible; opacity: 1; }
+  .site-nav .nav-links a,
+  .site-nav .nav-links .nav-cta {
+    padding: 11px 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font: 400 24px/1.4 var(--serif-cn);
+    letter-spacing: .06em !important;
+    text-transform: none;
+    opacity: 1;
+  }
+  .site-nav .nav-links a::after { display: none; }
+  /* Auto margins centre the list, yet never push its top out of reach on a short screen. */
+  .site-nav .nav-links a:first-child { margin-top: auto; }
+  .site-nav .nav-links a:last-child { margin-bottom: auto; }
+  html.is-menu-open { overflow: hidden; }
+
+  /* The temple guide has the language link alone: it needs no menu. */
+  .site-nav .nav-links:has(> a:only-child) {
+    position: static;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    visibility: visible;
+    opacity: 1;
+  }
+  .site-nav .nav-links a:only-child { margin: -12px 0; padding: 12px 0 !important; font: 400 14px/1.5 var(--serif-cn); }
+}
+
+/* A tablet wide enough for the row of links: the same look, a taller target for a finger. */
+@media (min-width: 901px) and (pointer: coarse) {
+  .nav-links a:not(.nav-cta) { margin: -12px 0; padding: 12px 0; }
+  .nav-links a:not(.nav-cta)::after { bottom: 8px; }
+}
+
+/* ---- heroes ---- */
+@media (max-width: 900px) {
+  /* svh: the part of the screen the browser's own bars leave free */
+  .hero { height: 100svh; min-height: min(600px, 100svh); }
+
+  /* The banner grows with its words, so they never slide under the header. */
+  .history-hero {
+    display: flex;
+    align-items: flex-end;
+    height: auto;
+    min-height: 50svh;
+    padding: 96px clamp(24px, 6vw, 80px) 48px;
+  }
+  .history-hero-content { position: relative; left: auto; bottom: auto; }
+  .history-hero .scroll-hint { display: none; }
+}
+
+/* ---- home: the chapter cards ---- */
+@media (max-width: 900px) {
+  .chapters { --chapter-lead: 48px; }
+  .chapter-entry { justify-content: stretch; }
+}
+/* Without a pointer there is no hover to bring the link out. */
+@media (hover: none) {
+  .chapter-arrow { opacity: 1; transform: none; }
+}
+
+/* ---- content pages ---- */
+@media (max-width: 900px) {
+  .content-block > *, .content-text { min-width: 0; }
+  .content-text--wide { width: 100%; } /* centred by auto margins, it would otherwise take its table's width */
+
+  /* The section already has its margin; a second one only narrowed the pictures. */
+  .history-section .prince-showcase,
+  .history-section .duo-showcase,
+  .history-section .generals-grid,
+  .history-section .deity-gallery,
+  .history-section .child-trio,
+  .history-section .deities-showcase { padding-left: 0; padding-right: 0; }
+
+  .history-kicker, .hero-kicker, .scroll-hint span, .deity-role, .general-func,
+  .prince-tag, .index-role, .model-card-info small, .footer-right { font-size: 12px; }
+
+  .see-also a, .page-link { display: inline-block; padding: 10px 0 4px; }
+}
+@media (max-width: 600px) {
+  .data-table { font-size: 13px; }
+  .data-table th, .data-table td { padding: 12px 10px 12px 0; white-space: normal; }
+  .data-table th { letter-spacing: .02em; vertical-align: bottom; }
+  /* English needs the width; its table slides sideways inside its own frame. */
+  :lang(en) .data-table { min-width: 560px; }
+}
+
+/* ---- statue gallery: the names slide sideways, right above the figure they change ---- */
+@media (max-width: 900px) {
+  .sanctum-layout > * { min-width: 0; }
+  .statue-viewer .temple-index { background: none; }
+  .statue-viewer .index-heading { padding-right: 0; }
+  .statue-viewer .index-list {
+    display: flex;
+    gap: 24px;
+    padding: 0 0 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+  }
+  .statue-viewer .index-list::-webkit-scrollbar { display: none; }
+  .statue-viewer .index-button { display: block; flex: none; width: auto; padding: 14px 0; border-bottom-color: transparent; }
+  .statue-viewer .index-button.is-active { border-bottom-color: var(--vermilion); }
+  .statue-viewer .index-name { font-size: 16px; white-space: nowrap; }
+  .statue-viewer .index-number, .statue-viewer .index-role { display: none; }
+  .statue-viewer .altar-frame { min-height: min(540px, 76svh); }
+}
+
+/* ---- a phone held sideways ---- */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 560px) {
+  .hero { height: 100svh; min-height: 0; }
+  .hero-content { top: 54%; }
+  .hero-kicker { margin-bottom: .8rem; }
+  .hero-title { display: flex; gap: .12em; }
+  .hero-title .char-you, .hero-title .char-shen { font-size: min(34vh, 15vw); line-height: 1.1; }
+  .history-hero { min-height: 100svh; padding-top: 76px; padding-bottom: 32px; }
+  .history-title-main { font-size: 56px; }
+  .history-title-sub { font-size: 38px; }
+  .site-nav .nav-links a, .site-nav .nav-links .nav-cta { padding: 6px 0 !important; font-size: 19px; }
+  .site-nav .nav-links { padding-top: 64px; padding-bottom: 16px; }
+  .site-nav .nav-links a:only-child { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-links { transition: none; }
+}

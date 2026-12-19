@@ -199,6 +199,7 @@
     renderTempleItems();
     setActiveDeity(0);
 
+    const isStacked = window.matchMedia('(max-width: 900px)');
     const revealEls = document.querySelectorAll('.reveal');
     if (revealEls.length > 0) {
         const revealObserver = new IntersectionObserver((entries) => {
@@ -207,7 +208,8 @@
                     const parent = entry.target.parentElement;
                     const siblings = parent.querySelectorAll('.reveal');
                     const idx = Array.from(siblings).indexOf(entry.target);
-                    const delay = Math.max(idx, 0) * 120;
+                    // On a phone the items stack: waiting for each one's turn would leave a blank screen.
+                    const delay = isStacked.matches ? 0 : Math.max(idx, 0) * 120;
 
                     setTimeout(() => {
                         entry.target.style.transition = 'opacity 0.7s ease, transform 0.7s ease';

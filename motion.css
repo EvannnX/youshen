@@ -292,7 +292,7 @@
 }
 
 /* ---- narrow: the deity on top, then the portraits, then the action ---- */
-@media (max-width: 700px) {
+@media (max-width: 559px), (max-width: 700px) and (orientation: portrait) {
     .motion-page {
         --nav-height: 64px;
         --card: 60px;
@@ -354,6 +354,60 @@
         top: calc(var(--nav-height) + 8px);
         left: var(--edge);
         width: 22vw;
+    }
+}
+
+/* ---- a phone held sideways: everything in one screen, the strip and the words drawn in ---- */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 560px) {
+    .motion-page {
+        --nav-height: 56px;
+        --card: 44px;
+        --gap: 12px;
+        --strip-bottom: 8px;
+        --strip-height: calc(var(--card) + 34px);
+        min-height: 0;
+    }
+
+    :lang(en) .motion-page {
+        --strip-height: calc(var(--card) + 58px);
+    }
+
+    .motion-page .motion-intro {
+        width: 30vw;
+    }
+
+    .motion-page .motion-title {
+        font-size: 28px;
+    }
+
+    .motion-page .motion-text {
+        margin-top: 6px;
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    .deity-track {
+        gap: 22px;
+    }
+
+    /* A long name reaches into the gap; it must not widen its portrait. */
+    .figure-choice {
+        grid-template-columns: 100%;
+    }
+
+    .motion-demo {
+        width: 72px;
+    }
+
+    .motion-enter {
+        margin-top: 4px;
+    }
+}
+
+/* The shortest phones: the title keeps its place, the two sentences give theirs up. */
+@media (max-height: 350px) and (orientation: landscape) and (min-width: 560px) {
+    .motion-page .motion-text {
+        display: none;
     }
 }
 

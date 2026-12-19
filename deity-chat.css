@@ -108,3 +108,15 @@ html[lang="en"] .ask input { letter-spacing: .02em; }
 html[lang="en"] .ask button { letter-spacing: .1em; }
 html[lang="en"] #leave { letter-spacing: .06em; }
 html[lang="en"] .loading { letter-spacing: .3em; }
+
+/* A phone held sideways: the figure takes the left of the screen, the words the right. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 560px) {
+  #scene { width: 60vw; }
+  .vignette { background: linear-gradient(to right, transparent 34%, rgba(8, 0, 0, .9) 58%, var(--bg) 62%); }
+  .topbar { padding-top: 10px; padding-bottom: 10px; }
+  .invite, .oracle { left: auto; right: clamp(24px, 5vw, 48px); bottom: 50%; width: 38vw; transform: translateY(54%); }
+  .spoken { font-size: 18px; line-height: 1.75; }
+  .ask { left: auto; right: clamp(24px, 5vw, 48px); bottom: 48px; width: 40vw; transform: none; gap: 1em; }
+  .disclosure { left: auto; right: clamp(24px, 5vw, 48px); bottom: 10px; width: 40vw; transform: none; }
+  .loading { left: 30vw; }
+}

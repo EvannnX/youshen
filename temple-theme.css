@@ -125,3 +125,16 @@ dialog .primary:hover { color: var(--text); }
 .intro-prompt.is-visible { opacity: .85; animation: intro-breathe 3.2s ease-in-out infinite; }
 @keyframes intro-breathe { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .intro-prompt.is-visible { animation: none; } }
+
+/* ---- the opening shot on a phone ---- */
+@media (max-width: 700px), (max-height: 500px) {
+  /* Out of the row, not only unseen, so the skip link sits in the middle. */
+  .globe-intro .entrance-voice { display: none; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  /* No sea to the east on a narrow screen: the name stands under its mark. */
+  .intro-label.is-led .intro-label-text { left: 0; top: 26px; transform: translateX(-50%); padding: 30px 56px; text-align: center;
+    background: radial-gradient(closest-side, rgba(8, 0, 0, .94) 50%, rgba(8, 0, 0, .78) 74%, transparent); }
+  .intro-label.is-led strong { text-indent: .3em; }
+  .intro-label.is-led::before { left: 0; top: 14px; width: 1px; height: 30px; }
+}
